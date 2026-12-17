@@ -1,0 +1,17 @@
+import { AccessibilityID } from '../accessibility/AccessibilityID';
+import type { TransportMode } from '../../domain/models/TransportMode';
+import { transportModeTitle } from '../presentation/transportModeTitle';
+import type { ChoiceViewModel } from '../viewModels/ChoiceViewModel';
+import { choiceView } from './ChoiceView';
+
+export function transportModeView(
+  viewModel: ChoiceViewModel<TransportMode>,
+): HTMLElement {
+  return choiceView({
+    screen: AccessibilityID.screen.transportMode,
+    title: 'Choose your transport',
+    subtitle: 'Select the option you expect to use for most deliveries.',
+    viewModel,
+    label: transportModeTitle,
+  });
+}

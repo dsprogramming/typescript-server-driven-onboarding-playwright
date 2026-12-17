@@ -27,7 +27,7 @@ composition
 `domain` has no dependency on the browser, the DOM, Node, configuration files, or the application lifecycle.
 `data` cannot construct screens, and `ui` cannot decode transport payloads.
 
-The domain, data, and navigation layers are complete; the six screens follow.
+The domain, data, and navigation layers are complete, and the design system and screen views exist; the composition root follows.
 
 ## Configuration loading
 

@@ -32,8 +32,7 @@ import type { NavigationScreen } from '../../../src/ui/navigation/NavigationScre
 import type { NavigationState } from '../../../src/ui/navigation/NavigationState';
 import type { ScreenPresenter } from '../../../src/ui/navigation/ScreenPresenter';
 import { screenIdentifierForStepKind } from '../../../src/ui/presentation/screenIdentifierForStepKind';
-
-const loadingScreenIdentifier = 'onboarding.screen.loading';
+import { loadingScreenIdentifier } from '../../../src/ui/views/OnboardingLoadingView';
 
 export interface BuiltScreen {
   readonly step: OnboardingStep;
