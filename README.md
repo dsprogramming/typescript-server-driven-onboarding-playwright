@@ -2,16 +2,21 @@
 
 **A one-to-one TypeScript port of the RouteReady iOS onboarding example, built as a worked example of parity, layered browser automation, and engineering workflow.**
 
+[![CI](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml)
+[![Deploy to GitHub Pages](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-open-blue)](https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/)
+[![Version](https://img.shields.io/badge/version-0.0.1-blue)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
+
 The iOS app at tag [`v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) is the specification.
 This repository reproduces its behavior with the same copy, rules, configuration contract, and test identifiers, then adds the browser-only parts: Back and Forward, a 320-pixel viewport, keyboard navigation, and Playwright request interception for configuration fixtures.
 
 ## Status
 
-**Blocks 0 to 7 are complete; Block 8 is in progress.**
+**Blocks 0 to 8 are complete; Block 9 release v0.0.1 is prepared and awaiting its tag.**
 The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain, data, UI, and composition layers are implemented with 210 unit tests.
 The six steps and completion view run end to end through the composition root, and all 15 iOS scenarios plus the browser-only flows pass in Chromium, Firefox, WebKit, and a phone viewport. Focus, keyboard-only completion, 320-pixel, and 200-percent zoom resilience are asserted across all four projects.
-The Pages deployment workflow and tagged release path are in place; the repository, Pages enablement, and first deployment await the person's GitHub setup.
-The live demo is not deployed yet; the intended URL is `https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/`.
+The app is live at <https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/>. The v0.0.1 tag and GitHub release are the remaining release action.
 
 ## What this repository will prove
 
@@ -113,6 +118,12 @@ The browser install is needed once per machine. The suite builds the site, serve
 Useful narrower commands are `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run check:boundaries`, and `npm run test:hooks`.
 The GitHub Actions workflow calls `npm run verify` and `npm run test:e2e` rather than restating their steps.
 
+## Latest Playwright report
+
+Open the latest [CI run](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml), download the `playwright-report` artifact, unzip it, and open `index.html`.
+The Pages deployment run uploads the same report as `release-playwright-report`.
+For a local report, run `npm run test:e2e` and open `playwright-report/index.html`.
+
 ## Status of the verification layers
 
 | Layer | Command | Current state |
@@ -125,6 +136,7 @@ The GitHub Actions workflow calls `npm run verify` and `npm run test:e2e` rather
 | Build | `npm run build` | Passing |
 
 Counts are updated in the same commit as the tests that change them.
+The current test pyramid is 210 Vitest unit tests, 20 Playwright scenarios in four projects (80 runs), 17 hook self-checks, and 7 boundary rule classes.
 
 ## AI-assisted development workspace
 
@@ -155,8 +167,7 @@ This section stays honest at every block.
 
 | Gap | Disposition |
 |---|---|
-| The Pages workflow is in place; repository creation, Pages enablement, and the first deployment require GitHub setup | Block 8 |
-| No live badges, release, or demo link in this README | Block 9 |
+| The v0.0.1 tag and GitHub release have not been published yet | Block 9 final release action |
 | No backend, authentication, persistence, analytics, or localization | Deliberately out of scope, with revisit triggers in [docs/PLAN.md](docs/PLAN.md#5-deferred-work) |
 
 ## License

@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.0.1] — 2026-12-17
+
 ### Added
 
 - A strict TypeScript 6.0.3, Vite 8, Vitest 5, Playwright 1.66, and ESLint 10 toolchain with zero runtime dependencies, Node pinned in `.nvmrc`, and a committed lockfile.
@@ -34,7 +36,3 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - AGENTS.md and CLAUDE.md now describe the implemented Block 0, the canonical npm commands, the layer graph, and the agent workspace.
-
-## [0.0.1] — planned
-
-The first tagged version is planned after Block 9.
