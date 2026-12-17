@@ -1,0 +1,23 @@
+# Changelog
+
+Every notable change to RouteReady for the web is recorded here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- A strict TypeScript 6.0.3, Vite 8, Vitest 5, Playwright 1.66, and ESLint 10 toolchain with zero runtime dependencies, Node pinned in `.nvmrc`, and a committed lockfile.
+- An executable boundary guard that checks the layer graph, package imports from source, raw wire identifiers outside `data`, and browser or Node globals in `domain`, with a self-test that proves each rule class.
+- A Claude Code workspace with four skills, five agents, six commands, three tested hooks, and permissions that ask before package-manager installs.
+- Recorded decisions D1 to D20, the architecture and configuration documents, the B1 to B18 web test table, a Definition of Done, an AI workflow document, and this README.
+- A CI workflow that installs from the lockfile and runs `npm run verify`.
+- The MIT license.
+
+### Changed
+
+- AGENTS.md and CLAUDE.md now describe the implemented Block 0, the canonical npm commands, the layer graph, and the agent workspace.
+
+## [0.0.1] — planned
+
+The first tagged version is planned after Block 9.

@@ -1,0 +1,192 @@
+# Testing
+
+This document says what RouteReady for the web tests, where each test lives, and how to run it.
+Its center is the [behavior table](#2-behavior-coverage): every product rule keeps its iOS ID and names the web tests that prove it, so a gap is visible as an empty cell rather than discovered by a courier.
+
+Coverage percentage is not a target, as decision [D12](PLAN.md#d12--testing) records.
+Behavior at architectural and product boundaries is.
+
+## 1. Layers
+
+| Layer | Framework | Where | How it runs | Size at Block 0 |
+|---|---|---|---|---|
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 0 tests; Block 1 adds the first |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
+| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
+| Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
+
+`npm run verify` runs the hook and boundary self-tests, the boundary check, lint, types, unit tests, and the production build.
+The Playwright suite is a separate command because it costs minutes, as the iOS UI suite is separate from `Scripts/verify.sh`.
+It is required before a block is called complete once it exists, and after changing a screen, an identifier, the coordinator, history behavior, or a configuration fixture.
+
+The iOS specification has 70 Swift Testing tests and 15 end-to-end scenarios.
+This port aims for the same behavior coverage, not the same file count.
+
+## 2. Behavior coverage
+
+IDs are stable: a behavior that changes keeps its ID, and a retired one is not reused.
+The web rows keep the iOS meaning exactly; the differences are recorded in D3, D17, and D19.
+The table is filled as each block lands, and a comparison is part of the release check.
+
+| ID | Behavior | Web unit coverage | Web end-to-end coverage | Block |
+|---|---|---|---|---|
+| B1 | A loading screen shows at once; the loaded flow then starts at Welcome | Not yet ported | Every scenario starts here | 3, 4 |
+| B2 | Configuration may reorder the middle steps | Not yet ported | Reorder scenario through `page.route` | 1, 2, 6 |
+| B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs | Not yet ported | Covered through B4 | 1 |
+| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition | Not yet ported | Unsupported-version scenario with the valid narrow-hours fixture discarded | 2, 6 |
+| B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping | Not yet ported | — | 1, 2 |
+| B6 | A choice step offers Continue only once something is selected | Not yet ported | Two scenarios, transport and service area | 4, 6 |
+| B7 | Every equipment item configured for the transport must be confirmed | Not yet ported | Equipment scenario | 1, 4, 6 |
+| B8 | Changing transport clears equipment readiness | Not yet ported | Transport-change scenario | 1, 6 |
+| B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Not yet ported | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
+| B10 | The estimate is hours × base stops per hour × transport × area, computed exactly and rounded down once | Not yet ported | Exact numbers with arithmetic comments | 1, 6 |
+| B11 | Back, whether the system's or a requested one, rewinds to the visible step and keeps every answer; Start over is such a move to the top | Not yet ported | System Back, Forward, Start over, and reload scenarios | 3, 6 |
+| B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate | Not yet ported | — | 3 |
+| B13 | Finishing the summary replaces the whole stack with the completion screen, which states the estimate and offers no way back, and reports the session once | Not yet ported | Completion, Back from completion, and Plan another week scenarios | 3, 6 |
+| B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Not yet ported | Plan-another-week scenario | 1, 3, 6 |
+| B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel viewport scenarios | 7 |
+| B16 | Counted copy uses the singular for exactly one | Not yet ported | — | 4 |
+| B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Not yet ported | Exercised by every scenario | 3, 6 |
+| B18 | Only automation replaces a configuration section, through the same validation | Not yet ported | Every fixture scenario | 2, 6 |
+
+Mapping notes:
+
+- B15's iOS accessibility text sizes become browser zoom to 200 percent and a 320-pixel viewport, both from WCAG, as D19 records.
+- B17's UIKit adapter becomes the browser-history adapter, as D3 records.
+- B18's debug launch override becomes Playwright request interception, as D17 records, so production code has no test hook at all.
+
+A dash means the behavior is fully decided below the user interface, so an end-to-end scenario would repeat a unit test at a much higher cost.
+
+## 3. Unit tests
+
+Unit tests port the iOS package tests rule for rule:
+
+- flow validation and ordering;
+- typed option mapping and config validation;
+- atomic fallback;
+- weekly-hours parsing;
+- capacity and exact decimals;
+- coordinator staleness and completion;
+- view-model completion;
+- composition.
+
+They use fakes for the navigation seam and keep test helpers with the test that needs them.
+They render no DOM; browser behavior is Playwright's job.
+
+Test names are descriptive English behaviors.
+Use plain `describe`/`it` or `test` blocks with clear names rather than an additional BDD layer.
+Assert typed values and exact results, not display strings.
+No test sleeps.
+
+## 4. End-to-end tests
+
+The Playwright suite keeps the iOS layering:
+
+```text
+tests/e2e/
+├── scenarios/   the courier's vocabulary; no locator
+├── steps/       that vocabulary and the expectations a scenario states
+├── pages/       one class per screen, holding locators
+├── base/        the fixture that launches the app and serves configuration
+└── fixtures/    JSON configuration sections
+```
+
+Scenarios read as what a courier does and what they should see.
+Pages know how to reach controls on a screen and assert nothing about intent.
+Elements are found by the shared structural test identifiers, never by display copy.
+The suite runs on Chromium, Firefox, and WebKit, plus a phone-sized viewport.
+
+The base fixture launches the built site, optionally after installing `page.route` handlers that fulfill `flow.json` or `config.json` with fixture text.
+The app then uses its real loading, validation, and fallback pipeline.
+
+### Test identifiers
+
+The identifiers come from the iOS accessibility contract and become plain `data-testid` values:
+
+| iOS identifier | Purpose |
+|---|---|
+| `onboarding.screen.welcome` | Identifies the Welcome screen |
+| `onboarding.screen.transportMode` | Identifies the transport screen |
+| `onboarding.screen.equipmentReadiness` | Identifies the equipment screen |
+| `onboarding.screen.serviceArea` | Identifies the service-area screen |
+| `onboarding.screen.weeklyHours` | Identifies the weekly-hours screen |
+| `onboarding.screen.capacitySummary` | Identifies the summary screen |
+| `onboarding.screen.setupComplete` | Identifies the completion screen |
+| `onboarding.primaryAction` | The primary action on a screen |
+| `onboarding.secondaryAction` | The secondary action on a screen |
+| `onboarding.capacityEstimate` | The whole-stop estimate |
+| `onboarding.option.<index>` | A selectable row, counted from the top |
+
+The identifiers are defined once in the app and imported by the tests.
+
+### Configuration fixtures
+
+A scenario that needs a different configuration serves one of the files in `tests/e2e/fixtures` through `page.route`:
+
+| Fixture | Section | What it changes | Used by |
+|---|---|---|---|
+| `flow-area-first.json` | flow | Service area before transport | B2 |
+| `flow-unsupported-version.json` | flow | Contract version 2, which the client rejects | B4, together with `config-narrow-hours.json`, to prove the valid section is discarded too |
+| `config-narrow-hours.json` | config | At most 10 hours, one equipment item each, every coefficient 1 | B9, B10 |
+
+The fixtures are the iOS JSON files, unchanged, so another client of the same contract can reuse them.
+
+### What a scenario asserts
+
+- The estimate's number, with the arithmetic in a comment beside it.
+- An unavailable action, then the input that makes it available, so a broken control cannot pass as a correctly disabled one.
+- A rejected value, then an accepted one on the same step, so a field that ignores input cannot pass as one that validates it.
+- The exact screen reached after Back, Forward, Start over, Plan another week, and completion.
+
+No fixed waits are used.
+Assertions rely on Playwright's auto-waiting, and a failed expectation points at the scenario rather than a helper.
+
+### Web-only coverage
+
+The suite covers what only the browser has:
+
+- browser Back and Forward, including Back from completion;
+- a reload in the middle of the flow;
+- a 320-pixel viewport;
+- 200-percent browser zoom;
+- keyboard-only completion;
+- focus placement after each step.
+
+### Reports
+
+Reports are the HTML report, traces on first retry, and screenshots and videos on failure.
+CI uploads them whatever the test result.
+Playwright retries a failed test once in CI only, and the report records the retry.
+
+## 5. Guards for the agent
+
+`npm run test:hooks` drives each Claude Code hook with the payload Claude Code sends:
+
+- the Bash guard proves its own rules and refuses chained and wrapped forms of commits, pushes, network clients, secret reads, and GitHub writes, and asks before package-manager installs and registry queries;
+- the ESLint hook returns a violating TypeScript file to the agent against a real ESLint run, passes a clean one, ignores other files, and reports missing dependencies instead of passing silently;
+- the Stop hook blocks on a violated boundary and names the rule, lets a clean tree through, and does not block a stop that is already continuing.
+
+The boundary guard's `--self-test` builds a broken tree and proves that every rule class fires.
+Both self-tests run first in `npm run verify`.
+
+## 6. Running
+
+| Command | What runs | When |
+|---|---|---|
+| `npm run test:unit` | Every Vitest unit test | While editing |
+| `npm run test:e2e` | The Playwright suite, once Block 5 adds it | Before a block is done, and after changing a screen, identifier, coordinator, history behavior, or fixture |
+| `npm run test:hooks` | Every hook and the Bash guard | After touching `.claude/hooks/` |
+| `npm run check:boundaries` | The layer, wire, and domain-purity guard | After changing imports, ownership, or configuration identifiers |
+| `npm run check:boundaries -- --self-test` | The broken-tree proof for that guard | After changing the guard |
+| `npm run verify` | Hooks, boundaries, lint, types, unit tests, and build | Before calling any change done |
+
+The browser matrix and its report upload are added by Block 5.
+
+## 7. Not automated
+
+| What | Why | How it is checked instead |
+|---|---|---|
+| Visual regressions | Snapshot testing would add a dependency decision D13 excludes | By eye, in the release check |
+| Coverage percentage | Not a target under D12 | The behavior table above |
+| Screen-reader announcements | A browser-driven suite cannot hear them reliably | Manual review with a screen reader in the release check |
+| A real deployed Pages smoke test | It needs a public URL and credentials | Optional manual smoke test after deployment |

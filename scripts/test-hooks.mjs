@@ -7,8 +7,10 @@
  */
 
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -54,6 +56,27 @@ function hookOutput(result) {
 const scratch = mkdtempSync(join(tmpdir(), 'routeready-hooks-'));
 
 try {
+  // The settings file wires each event to the hook that implements it.
+  let settings = null;
+  try {
+    settings = JSON.parse(readFileSync(join(root, '.claude', 'settings.json'), 'utf8'));
+  } catch {
+    settings = null;
+  }
+  expect('the Claude settings file parses', settings !== null);
+  for (const [event, file] of [
+    ['PreToolUse', 'guard-bash.mjs'],
+    ['PostToolUse', 'lint-changed-file.mjs'],
+    ['Stop', 'check-boundaries-on-stop.mjs'],
+  ]) {
+    const eventHooks = JSON.stringify(settings?.hooks?.[event] ?? null);
+    expect(
+      `the settings file wires ${event} to ${file}`,
+      eventHooks.includes(file) && existsSync(join(hooks, file)),
+      eventHooks,
+    );
+  }
+
   // PreToolUse: the Bash guard proves its own rules.
   const guardSelfTest = spawnSync(process.execPath, [guard, '--self-test'], {
     encoding: 'utf8',
