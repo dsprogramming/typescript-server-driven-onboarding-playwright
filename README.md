@@ -9,6 +9,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-open-blue)](https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/)
 [![Version](https://img.shields.io/badge/version-0.0.1-blue)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.1)
 [![iOS source](https://img.shields.io/badge/iOS%20source-v0.0.1-blue)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1)
+[![Tests passing](https://img.shields.io/github/actions/workflow/status/dsprogramming/typescript-server-driven-onboarding-playwright/ci.yml?branch=main&label=tests)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Vitest-210%20tests-green)](#test-pyramid)
 [![Playwright](https://img.shields.io/badge/Playwright-80%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#test-pyramid)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -101,6 +102,7 @@ The current iOS reference itself is described in its [README](https://github.com
 | [Work blocks](docs/PLAN.md#4-work-blocks) | 0 to 9 implemented |
 | Unit tests | 210 Vitest tests, passing |
 | Browser tests | 20 Playwright scenarios × 4 projects = 80 runs, passing |
+| Latest test result | **All 210 unit tests and 80 browser runs passed** in CI run `50084097702` and the `v0.0.1` tag run; the live `tests passing` badge at the top follows the latest CI run |
 | CI | `verify` and `end-to-end` jobs green on `main` |
 | [CI run `50084097702`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50084097702) | Both jobs passed on the release-preparation commit |
 | Manual Pages deployment | [Run `50081805119`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50081805119) passed |
@@ -693,6 +695,7 @@ The first run of the split workflow passed: [run `50081805119`](https://github.c
 - CI run [`50084097702`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50084097702): both jobs passed on `2740980`.
 - Manual deploy run [`50081805119`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50081805119): both jobs passed.
 - Tag deploy run [`50085488200`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50085488200): passed after the `v*` tag policy was added.
+- The tag run's build job passed `npm run verify` and `npm run test:e2e`: all 210 unit tests and 80 browser runs passed before the site and release were published.
 - GitHub release: [`v0.0.1`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.1).
 - Live site: <https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/> returns HTTP 200.
 
@@ -776,13 +779,16 @@ The release check is also recorded in [`.claude/commands/release-check.md`](.cla
 <a id="test-pyramid"></a>
 ## 🧮 Test pyramid
 
-| Layer | Framework | Where | Command | Current size |
-|---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit` | 210 tests |
-| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 20 scenarios × 4 projects = 80 runs |
-| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries` | 7 rule classes |
-| Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks` | 17 checks |
-| Production build | Vite | `src` | `npm run build` | 1 build |
+**Latest result: all 210 unit tests and all 80 browser runs passed.**
+The live `tests passing` badge at the top is the current CI status; the [CI workflow page](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml) shows the latest run.
+
+| Layer | Framework | Where | Command | Current size | Latest result |
+|---|---|---|---|---|---|
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit` | 210 tests | Passing |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 20 scenarios × 4 projects = 80 runs | Passing |
+| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries` | 7 rule classes | Self-test passed; real tree clear |
+| Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks` | 17 checks | Passing |
+| Production build | Vite | `src` | `npm run build` | 1 build | Passing |
 
 The unit suite covers the pure rules, mapping, loading, navigation, view models, copy, composition, and release notes.
 The browser suite covers the 15 iOS scenarios plus browser-only flows: Back and Forward, Back from completion, reload, keyboard-only completion, 320-pixel, and 200-percent zoom.
