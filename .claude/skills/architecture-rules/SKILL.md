@@ -24,6 +24,7 @@ ESLint enforces layer direction and restricted globals while editing.
 ## Code rules
 
 1. Domain values validate themselves at construction and use closed typed values instead of wire strings.
+   Domain option values use internal namespaced identifiers (for example `transport.car`); the wire spellings appear only in `data`.
 2. Fractional hours, rates, and multipliers use the exact decimal type; binary floating point never touches a coefficient.
 3. Configuration JSON numbers are read losslessly from their tokens inside `data`.
 4. `OnboardingFlow` is a synchronous value type with no DOM, loading, or navigation dependency.

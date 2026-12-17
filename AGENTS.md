@@ -10,7 +10,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 ## Status
 
 Block 0 is implemented: the repository, the TypeScript toolchain, the executable boundary guard, the recorded decisions, the Claude Code workspace, and the blocking CI workflow exist.
-Block 1 is in progress: the exact decimal and weekly-hours rules exist with their tests; the remaining domain rules, the screens, and the Playwright suite land in the blocks ahead.
+Block 1 is in progress: the decimal, weekly-hours, equipment, and capacity rules exist with their tests; the flow rules, screens, and Playwright suite land in the blocks ahead.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.

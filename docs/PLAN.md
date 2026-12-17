@@ -83,6 +83,8 @@ An unrecognized equipment identifier fails mapping, because ignoring it would si
 Two wire identifiers that collapse onto the same domain key fail mapping instead of overwriting an entry.
 Raw wire identifiers stay inside `data`.
 
+The domain uses its own namespaced identifiers, such as `transport.car`, so the raw-wire guard can be literal: the wire spelling appears only in `data`.
+
 ### D8 — Transport-specific equipment
 
 Equipment readiness requires a selected transport.
