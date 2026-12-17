@@ -26,7 +26,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 ## At a glance
 
-- **Documentation first.** 18 behaviors (B1 to B18) from the iOS `docs/TESTING.md`, each traced to the unit tests and Playwright scenarios that prove it; a missing test is an empty cell, not a surprise.
+- **Documentation first.** 18 behaviors (B1 to B18) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.1/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
 - **Playwright across engines.** 20 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 80 runs on every push, with traces, screenshots, and videos on failure.
 - **A layered harness.** Scenarios read like a courier's story; steps hold the vocabulary; pages hold the locators; fixtures inject configuration through `page.route`, never through a test hook in production code.
 - **Exact results.** Every estimate is asserted as a number, with its arithmetic in a comment beside it, against the same production build that is deployed.
