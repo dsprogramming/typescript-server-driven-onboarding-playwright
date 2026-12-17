@@ -282,7 +282,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | Implemented |
 | 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | Implemented |
 | 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Implemented |
-| 4 | Design system and the six screens, with view models | In progress |
+| 4 | Design system and the six screens, with view models | Implemented |
 | 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Not started |
 | 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Not started |
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Not started |
