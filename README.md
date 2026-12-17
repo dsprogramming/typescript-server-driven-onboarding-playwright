@@ -116,7 +116,7 @@ The GitHub Actions workflow calls `npm run verify` rather than restating its ste
 | Layer | Command | Current state |
 |---|---|---|
 | Hook self-tests | `npm run test:hooks` | 17 checks, passing |
-| Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Six rule classes proved; real tree clear |
+| Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Seven rule classes proved; real tree clear |
 | Lint and types | `npm run lint`, `npm run typecheck` | Passing |
 | Unit tests | `npm run test:unit` | 203 tests across domain, data, navigation, view models, presentation copy, and the session-to-capacity seam |
 | End-to-end tests | `npm run test:e2e` | Zero scenarios; Block 5 adds the first |

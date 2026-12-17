@@ -137,13 +137,14 @@ The executable part is checked by `npm run check:boundaries`; judgement calls re
 - each relative import stays inside the allowed layer direction;
 - no raw wire identifier appears outside `data`;
 - no browser or Node global appears in `domain`;
+- a view model under `src/ui/viewModels/` does not import navigation, the coordinator, the flow, the session, or a definition loader;
 - source files live under a known layer, the start-up file, or an ambient declaration.
 
 The guard has a self-test that builds a deliberately broken tree and proves each class is detected.
 The same layer and global rules are in ESLint so an editor can return them as the agent types.
 The Stop hook runs the guard, and `npm run verify` runs it before lint, types, and tests.
 
-The view-model ownership rule is added to the guard together with the first view-model code.
+The view-model ownership rule is enforced by the guard, so a screen-state model cannot grow navigation or loading responsibilities unnoticed.
 
 ## Deliberately absent abstractions
 

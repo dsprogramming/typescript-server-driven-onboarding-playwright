@@ -2,11 +2,14 @@
 /**
  * Checks the source architecture that the compiler cannot see.
  *
- * It reports four classes of violation:
- * - a runtime dependency in package.json, or any package import from src;
- * - an import that crosses the layer graph in docs/ARCHITECTURE.md;
- * - a raw configuration identifier outside src/data;
- * - a browser or Node global inside src/domain.
+ * It reports seven rule codes:
+ * - BOUND-0: a runtime dependency in package.json;
+ * - BOUND-1: a package import from src;
+ * - BOUND-2: an import that crosses the layer graph in docs/ARCHITECTURE.md;
+ * - BOUND-3: a raw configuration identifier outside src/data;
+ * - BOUND-4: a browser or Node global inside src/domain;
+ * - BOUND-5: a source file outside the known layers;
+ * - BOUND-6: a view-model import of navigation, coordinator, flow, session, or loader.
  *
  * Run `node scripts/check-boundaries.mjs --self-test` to prove that every class is detected
  * and that a clean tree produces no findings.
@@ -93,6 +96,15 @@ const DOM_AND_NODE_GLOBALS = new Set([
   'global',
   'globalThis',
 ]);
+
+const VIEW_MODEL_FORBIDDEN_TARGETS = [
+  'src/ui/OnboardingCoordinator.ts',
+  'src/ui/OnboardingScreenFactory.ts',
+  'src/ui/navigation/',
+  'src/domain/flow/',
+  'src/domain/useCases/LoadOnboardingUseCase.ts',
+  'src/domain/useCases/OnboardingDefinitionProviding.ts',
+];
 
 function lineOf(sourceFile, node) {
   return sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
@@ -237,6 +249,7 @@ export function collectFindings(root) {
     const text = readFileSync(file, 'utf8');
     const sourceFile = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
     const relativePath = displayPath(root, file);
+    const isViewModel = relativePath.startsWith('src/ui/viewModels/');
 
     const report = (code, node, message) => {
       findings.push({
@@ -268,8 +281,23 @@ export function collectFindings(root) {
           'BOUND-2',
           node,
           `"${specifier}" crosses from ${fromLayer} to ${targetLayer}. ` +
-            `Allowed targets for ${fromLayer}: ${[...ALLOWED_IMPORTS[fromLayer]].join(', ')}.`,
+          `Allowed targets for ${fromLayer}: ${[...ALLOWED_IMPORTS[fromLayer]].join(', ')}.`,
         );
+      }
+      if (isViewModel) {
+        const targetPath = displayPath(root, target);
+        if (
+          VIEW_MODEL_FORBIDDEN_TARGETS.some(
+            (forbidden) =>
+              targetPath === forbidden || targetPath.startsWith(forbidden),
+          )
+        ) {
+          report(
+            'BOUND-6',
+            node,
+            'View models may not import navigation, a coordinator, a flow, a session, or a definition loader; they receive values and callbacks instead.',
+          );
+        }
       }
     };
 
@@ -333,6 +361,7 @@ function selfTest() {
       'src/domain/value.ts': 'export const value = 1;\n',
       'src/data/value.ts': "import { value } from '../domain/value';\nexport { value };\n",
       'src/ui/value.ts': "import { value } from '../domain/value';\nexport { value };\n",
+      'src/ui/viewModels/clean.ts': "import { value } from '../../domain/value';\nexport const model = value;\n",
       'src/composition/app.ts': [
         "import { value as fromDomain } from '../domain/value';",
         "import { value as fromData } from '../data/value';",
@@ -362,12 +391,14 @@ function selfTest() {
       'src/domain/bad-wire.ts': "export const mode = 'bicycle';\n",
       'src/domain/bad-global.ts': 'export const element = document;\n',
       'src/ui/bad-package.ts': "import leftPad from 'left-pad';\nexport default leftPad;\n",
+      'src/domain/flow/OnboardingFlow.ts': 'export const flow = 1;\n',
+      'src/ui/viewModels/bad-ownership.ts': "import { flow } from '../../domain/flow/OnboardingFlow';\nexport const model = flow;\n",
       'src/stranded/thing.ts': 'export const thing = 1;\n',
     });
 
     const brokenFindings = collectFindings(brokenRoot);
     const codes = new Set(brokenFindings.map((finding) => finding.code));
-    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5']) {
+    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5', 'BOUND-6']) {
       if (!codes.has(expected)) {
         failures.push(`rule ${expected} was not detected in the deliberately broken tree`);
       }
@@ -384,7 +415,7 @@ function selfTest() {
     return 1;
   }
 
-  console.log('Boundary self-test passed: six rule classes detected, clean tree clear.');
+  console.log('Boundary self-test passed: seven rule classes detected, clean tree clear.');
   return 0;
 }
 

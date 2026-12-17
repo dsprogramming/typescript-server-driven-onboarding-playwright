@@ -12,7 +12,7 @@ Behavior at architectural and product boundaries is.
 |---|---|---|---|---|
 | Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 203 tests; domain, data, navigation, view models, presentation copy, and the capacity-input seam |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
-| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
+| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
 
 `npm run verify` runs the hook and boundary self-tests, the boundary check, lint, types, unit tests, and the production build.
