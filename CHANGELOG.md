@@ -7,7 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Expanded the README into a full manual: centered masthead with CI, Pages, live-demo, live tests-passing, test-count, toolchain, and source badges, a linked contents table, installation and run steps, every local and browser-watching command, report instructions, the reusable Playwright harness guide, CI/CD and Pages setup, release runbook, and the exact iOS v0.0.1 source tag and commit.
+- Rewrote the README as a showcase: a documentation-driven Playwright pitch, the iOS specification and the contracts that carry over, the path from a documented behavior to its tests, the Playwright layers with real scenario code, the governed AI workflow, one results table, a reusable harness checklist, known gaps, and the author.
+- Linked the author's Mobile Team Handbook as the source of the method: one platform-neutral specification adapted only where a platform differs, shared scenarios, fixtures, and identifiers for the web, and the six agent mechanisms of its AI chapter.
+- Moved the CI, reports, GitHub Pages setup, release runbook, v0.0.1 evidence, and troubleshooting from the README into the new docs/DELIVERY.md.
+- Corrected the reasons given for no visual-regression screenshots and no deployed-site smoke test, and recorded the missing accessibility scanner as a known gap.
 
 ## [0.0.1] — 2026-12-17
 

@@ -246,7 +246,7 @@ Follow the iOS CI pattern: workflows call the repository's own npm scripts rathe
 - Action majors are pinned and were checked against current releases when the workflow was written: `actions/checkout@v7`, `actions/setup-node@v6`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
 - Node comes from `.nvmrc`. Vite's `base` matches the proposed repository name, `typescript-server-driven-onboarding-playwright`.
 - Playwright retries a failed test once in CI only, so a flake is visible in the report.
-- The README carries the live demo link, CI and Pages badges, and how to open the latest report once the repository exists.
+- The README carries the live demo link and the CI and Pages badges; [DELIVERY.md](DELIVERY.md) says how to open the latest report and operate the pipeline.
 
 Rejected alternatives: restating every step in YAML (CI and the scripts can drift), deploying before the tests pass, and a hosting provider that needs credentials a reviewer cannot see.
 

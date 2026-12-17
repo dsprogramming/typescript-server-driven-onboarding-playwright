@@ -11,7 +11,7 @@ Behavior at architectural and product boundaries is.
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
 | Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 210 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, composition, and release notes |
-| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 20 scenarios in 4 projects (80 runs) |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 20 tests in 5 spec files, in 4 projects (80 runs) |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
 
@@ -193,7 +193,8 @@ On macOS 27, the test configuration gives the bundled Firefox a scratch CoreFoun
 
 | What | Why | How it is checked instead |
 |---|---|---|
-| Visual regressions | Snapshot testing would add a dependency decision D13 excludes | By eye, in the release check |
+| Visual regressions | Playwright's `toHaveScreenshot` needs a baseline per browser and operating system, and D13 rejects a snapshot stack for that ownership and update cost | Layout is asserted structurally (overflow, clipping, overlap); appearance is checked by eye in the release check |
+| Automated accessibility scanning | D13 admits no accessibility scanner without a recorded decision | Focus, keyboard-only completion, 320 pixels, and 200-percent zoom are asserted directly |
 | Coverage percentage | Not a target under D12 | The behavior table above |
 | Screen-reader announcements | A browser-driven suite cannot hear them reliably | Manual review with a screen reader in the release check |
-| A real deployed Pages smoke test | It needs a public URL and credentials | Optional manual smoke test after deployment |
+| A real deployed Pages smoke test | The suite runs offline against the same `dist/` that is deployed; checking the public URL would be a network call outside the suite | Manual smoke test after deployment |

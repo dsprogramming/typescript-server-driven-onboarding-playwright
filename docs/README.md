@@ -1,6 +1,6 @@
 # Documentation index
 
-Seven documents, including this one. Each answers a different question, and none repeats another.
+Eight documents, including this one. Each answers a different question, and none repeats another.
 
 Start with whichever question you actually have.
 
@@ -14,8 +14,9 @@ Start with whichever question you actually have.
 | Which test proves a behavior, and how to run each suite | [TESTING.md](TESTING.md) |
 | What has to be true before work is called done | [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md) |
 | How the agent workspace and the scripts fit together | [AI-WORKFLOW.md](AI-WORKFLOW.md) |
+| How CI, reports, Pages, and releases are operated | [DELIVERY.md](DELIVERY.md) |
 
-The product overview, stack, and commands live in the [repository README](../README.md).
+The product overview, the Playwright framework, and the quick start live in the [repository README](../README.md).
 The rules an agent has to follow live in [AGENTS.md](../AGENTS.md).
 The iOS app at [tag `v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) is the behavioral specification.
 
@@ -51,3 +52,7 @@ The global criteria that apply to every change, followed by a checklist for each
 ### [AI-WORKFLOW.md](AI-WORKFLOW.md)
 
 How project instructions, skills, agents, commands, hooks, permissions, and verification scripts relate, and why each hook is attached to the event it is attached to.
+
+### [DELIVERY.md](DELIVERY.md)
+
+The runbook for the CI and deploy workflows, where the Playwright reports are, the first-time GitHub Pages setup, the release steps, the v0.0.1 evidence, and troubleshooting.
