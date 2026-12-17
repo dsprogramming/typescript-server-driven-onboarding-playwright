@@ -29,6 +29,7 @@ export class Decimal {
   }
 
   static readonly ZERO = new Decimal(0n, 0);
+  static readonly ONE = new Decimal(1n, 0);
 
   /**
    * Reads a finite decimal from text, including a decimal point and a scientific

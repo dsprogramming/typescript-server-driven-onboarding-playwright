@@ -99,5 +99,6 @@ describe('Exact decimal', () => {
     expect(parse('-0.01').isPositive()).toBe(false);
     expect(parse('0.000').isZero()).toBe(true);
     expect(parse('0.001').isZero()).toBe(false);
+    expect(Decimal.ONE.toString()).toBe('1');
   });
 });
