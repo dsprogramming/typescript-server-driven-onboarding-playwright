@@ -7,9 +7,9 @@ This repository reproduces its behavior with the same copy, rules, configuration
 
 ## Status
 
-**Blocks 0 to 2 are complete; Block 3 is next.**
+**Blocks 0 to 2 are complete; Block 3 is in progress.**
 The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain and data layers are implemented with 143 unit tests.
-Browser navigation and the six screens land in Blocks 3 and 4, the Playwright suite in Blocks 5 to 7, and the Pages deployment in Block 8.
+The browser-history seam and adapter now exist; the coordinator follows. The six screens land in Block 4, the Playwright suite in Blocks 5 to 7, and the Pages deployment in Block 8.
 The live demo is not deployed yet; the intended URL is `https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/`.
 
 ## What this repository will prove
@@ -118,7 +118,7 @@ The GitHub Actions workflow calls `npm run verify` rather than restating its ste
 | Hook self-tests | `npm run test:hooks` | 17 checks, passing |
 | Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Six rule classes proved; real tree clear |
 | Lint and types | `npm run lint`, `npm run typecheck` | Passing |
-| Unit tests | `npm run test:unit` | 143 tests in the domain and data suites |
+| Unit tests | `npm run test:unit` | 147 tests across domain, data, and navigation |
 | End-to-end tests | `npm run test:e2e` | Zero scenarios; Block 5 adds the first |
 | Build | `npm run build` | Passing |
 

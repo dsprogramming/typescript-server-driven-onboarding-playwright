@@ -10,7 +10,7 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 143 tests; domain and data rules |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 147 tests; domain, data, and navigation |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
@@ -46,7 +46,7 @@ The table is filled as each block lands, and a comparison is part of the release
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Flow restart test; coordinator tests pending | Plan-another-week scenario | 1, 3, 6 |
 | B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel viewport scenarios | 7 |
 | B16 | Counted copy uses the singular for exactly one | Not yet ported | — | 4 |
-| B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Not yet ported | Exercised by every scenario | 3, 6 |
+| B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Browser-history adapter tests; coordinator tests pending | Exercised by every scenario | 3, 6 |
 | B18 | Only automation replaces a configuration section, through the same validation | Not yet ported | Every fixture scenario | 2, 6 |
 
 Mapping notes:

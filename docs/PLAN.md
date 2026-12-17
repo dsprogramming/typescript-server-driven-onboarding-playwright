@@ -37,10 +37,11 @@ The flow lives in memory; the browser's History API mirrors the visible step.
 Every history entry carries only navigation metadata:
 
 ```text
-{ app: "routeready", run: <number>, index: <step index>, screen: <screen identity> }
+{ app: "routeready", run: <run token>, index: <step index>, screen: <screen identity>, completed: <boolean> }
 ```
 
 Answers are never stored in history or URL state.
+A run token is unique per page load and per run, so a reload cannot match an old run's entries.
 
 Navigation rules:
 
@@ -55,7 +56,9 @@ Navigation rules:
 - An entry with no app state or a different run id is ignored and never changes the visible screen.
 
 The history adapter is the web counterpart of the iOS `UINavigationController` adapter: the coordinator owns the flow and the navigation seam, while the adapter owns `pushState`, `replaceState`, `go`, and the `popstate` subscription.
-The seam reports the index now shown, the same way UIKit reports the top of the stack, so a system Back and a requested Back converge on one rewind path.
+The seam reports the state now on top, including its index, so a system Back and a requested Back converge on one rewind path.
+
+Browser history keeps only metadata, not the old screen objects the way a UIKit stack does. The coordinator therefore rebuilds the screen for the shown step and hands it to a separate screen presenter. That presenter seam keeps the coordinator's tests free of the DOM.
 
 Rejected alternatives: one URL path or hash per step (reload would resume instead of restarting and needs server redirects); answers in `history.state` (reload must discard them, and navigation state should not carry user input); trying to clear history (the browser does not allow it); intercepting every Back by immediately re-pushing the current state (that removes the browser's own Back semantics and breaks leaving the app).
 
@@ -278,7 +281,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 0 | Repository, toolchain, boundary guard, Claude workspace, decisions, documentation, CI for the fast gate | Implemented |
 | 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | Implemented |
 | 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | Implemented |
-| 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Not started |
+| 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | In progress |
 | 4 | Design system and the six screens, with view models | Not started |
 | 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Not started |
 | 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Not started |

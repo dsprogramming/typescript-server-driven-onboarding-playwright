@@ -9,8 +9,8 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 ## Status
 
-Blocks 0 to 2 are implemented: the complete domain and data layers exist with their unit tests, including lossless JSON, mapping, atomic fallback, and loading.
-Navigation, the six screens, and the Playwright suite land in the blocks ahead.
+Blocks 0 to 2 are implemented, and Block 3 is in progress: the complete domain and data layers exist, and the browser-history seam and adapter are in place.
+The coordinator, six screens, and Playwright suite land in the blocks ahead.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.

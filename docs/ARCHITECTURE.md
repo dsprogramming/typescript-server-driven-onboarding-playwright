@@ -81,9 +81,11 @@ Each asynchronous load and each built screen receives an identity.
 Only the active identity may replace the loading state, finish a step, or request navigation.
 This protects against late responses, repeated actions, callbacks from screens the user has left, and stale browser history events.
 
-Browser navigation belongs to the history adapter behind the same kind of seam as the iOS `NavigationRouter`.
+Browser navigation belongs to a history seam with replace, push, go, and a `popstate` subscription; the concrete adapter wraps the browser's History API.
 Screens never call `history` themselves.
-The adapter pushes, replaces, and moves through entries, listens to `popstate`, and reports the index now shown so the coordinator can align its cursor.
+The adapter reports the state now on top, including its index, so the coordinator can align its cursor.
+Because browser history does not retain the old view objects the way a UIKit stack does, the coordinator rebuilds the screen for the shown step and hands it to a separate screen presenter.
+That presenter is the only DOM-facing seam the coordinator needs.
 The complete design, including reload, Start over, completion, Forward, and Plan another week, is decision D3 in [PLAN.md](PLAN.md#d3--browser-history-navigation).
 
 The views communicate with the coordinator through an output callback and a navigation request callback.
