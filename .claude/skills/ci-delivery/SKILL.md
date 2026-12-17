@@ -28,7 +28,7 @@ The majors recorded when the workflows were first written are:
 `.github/workflows/ci.yml` runs on every push to `main`, every pull request, and `workflow_dispatch`.
 It installs from the lockfile and runs `npm run verify`.
 
-Once Block 5 adds the Playwright suite, CI:
+CI:
 
 - builds the site once and serves it with `vite preview` for the end-to-end job;
 - runs the suite in Chromium, Firefox, and WebKit, plus the phone viewport;
@@ -37,7 +37,7 @@ Once Block 5 adds the Playwright suite, CI:
 
 ## Pages
 
-`.github/workflows/deploy.yml` is added by Block 8.
+`.github/workflows/deploy.yml` runs on a version tag and on manual dispatch.
 It runs the same gate on a version tag and on manual dispatch and publishes the built site with the pages actions only after the gate passes.
 A version tag also publishes a GitHub release whose notes are that version's section of `CHANGELOG.md`; relative links are rewritten to the tag.
 A failed gate publishes nothing.

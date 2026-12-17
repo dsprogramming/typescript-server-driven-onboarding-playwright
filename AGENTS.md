@@ -10,7 +10,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 ## Status
 
 Blocks 0 to 7 are implemented: the complete domain, data, UI, and composition layers exist, and all 15 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, with focus, keyboard-only completion, and 320-pixel and 200-percent zoom resilience asserted.
-Deployment and release work land in the blocks ahead.
+Block 8's Pages workflow and tagged release path are in place; the first deployment awaits GitHub repository and Pages setup. Release documentation is the remaining work.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.

@@ -7,9 +7,10 @@ This repository reproduces its behavior with the same copy, rules, configuration
 
 ## Status
 
-**Blocks 0 to 7 are complete; Block 8 is next.**
-The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain, data, UI, and composition layers are implemented with 205 unit tests.
-The six steps and completion view run end to end through the composition root, and all 15 iOS scenarios plus the browser-only flows pass in Chromium, Firefox, WebKit, and a phone viewport. Focus, keyboard-only completion, 320-pixel, and 200-percent zoom resilience are asserted across all four projects. The Pages deployment lands in Block 8.
+**Blocks 0 to 7 are complete; Block 8 is in progress.**
+The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain, data, UI, and composition layers are implemented with 210 unit tests.
+The six steps and completion view run end to end through the composition root, and all 15 iOS scenarios plus the browser-only flows pass in Chromium, Firefox, WebKit, and a phone viewport. Focus, keyboard-only completion, 320-pixel, and 200-percent zoom resilience are asserted across all four projects.
+The Pages deployment workflow and tagged release path are in place; the repository, Pages enablement, and first deployment await the person's GitHub setup.
 The live demo is not deployed yet; the intended URL is `https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/`.
 
 ## What this repository will prove
@@ -119,7 +120,7 @@ The GitHub Actions workflow calls `npm run verify` and `npm run test:e2e` rather
 | Hook self-tests | `npm run test:hooks` | 17 checks, passing |
 | Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Seven rule classes proved; real tree clear |
 | Lint and types | `npm run lint`, `npm run typecheck` | Passing |
-| Unit tests | `npm run test:unit` | 205 tests across domain, data, navigation, view models, presentation copy, the session-to-capacity seam, and composition |
+| Unit tests | `npm run test:unit` | 210 tests across domain, data, navigation, view models, presentation copy, the session-to-capacity seam, composition, and release notes |
 | End-to-end tests | `npm run test:e2e` | 20 scenarios in four projects (80 runs), passing; HTML report and failure artifacts in CI |
 | Build | `npm run build` | Passing |
 
@@ -154,7 +155,7 @@ This section stays honest at every block.
 
 | Gap | Disposition |
 |---|---|
-| No published demo or Pages workflow | Block 8 |
+| The Pages workflow is in place; repository creation, Pages enablement, and the first deployment require GitHub setup | Block 8 |
 | No live badges, release, or demo link in this README | Block 9 |
 | No backend, authentication, persistence, analytics, or localization | Deliberately out of scope, with revisit triggers in [docs/PLAN.md](docs/PLAN.md#5-deferred-work) |
 

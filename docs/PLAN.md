@@ -288,7 +288,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Implemented |
 | 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Implemented |
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
-| 8 | GitHub Pages deployment on tags and manual dispatch | Not started |
+| 8 | GitHub Pages deployment on tags and manual dispatch | In progress |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Not started |
 
 ## 5. Deferred work

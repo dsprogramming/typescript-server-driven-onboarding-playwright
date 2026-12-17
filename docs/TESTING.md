@@ -10,7 +10,7 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 205 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, and composition |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 210 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, composition, and release notes |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 20 scenarios in 4 projects (80 runs) |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
@@ -72,6 +72,7 @@ Unit tests port the iOS package tests rule for rule:
 - coordinator staleness and completion;
 - view-model completion;
 - composition.
+- release-note extraction and link rewriting.
 
 They use fakes for the navigation seam and keep test helpers with the test that needs them.
 They render no DOM; browser behavior is Playwright's job.

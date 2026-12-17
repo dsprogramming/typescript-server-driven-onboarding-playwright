@@ -1,6 +1,6 @@
 # Runs the fast gates and the Playwright browser matrix on every change through
-# the repository's own scripts. The Pages deployment is added by a later block;
-# decision D20 records the full design.
+# the repository's own scripts. deploy.yml publishes the built site after the
+# same gates; decision D20 records the full design.
 name: CI
 
 on:
