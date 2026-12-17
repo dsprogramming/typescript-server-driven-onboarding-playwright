@@ -10,7 +10,7 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 123 tests; domain rules and data decoding |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 143 tests; domain and data rules |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
@@ -30,11 +30,11 @@ The table is filled as each block lands, and a comparison is part of the release
 
 | ID | Behavior | Web unit coverage | Web end-to-end coverage | Block |
 |---|---|---|---|---|
-| B1 | A loading screen shows at once; the loaded flow then starts at Welcome | Not yet ported | Every scenario starts here | 3, 4 |
-| B2 | Configuration may reorder the middle steps | Flow reorder validation test | Reorder scenario through `page.route` | 1, 2, 6 |
+| B1 | A loading screen shows at once; the loaded flow then starts at Welcome | Deployed configuration loading test; coordinator pending | Every scenario starts here | 3, 4 |
+| B2 | Configuration may reorder the middle steps | Flow mapping and validation tests | Reorder scenario through `page.route` | 1, 2, 6 |
 | B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs | Flow validation tests, including empty, count, duplicates, lifecycle, and prerequisites | Covered through B4 | 1 |
-| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition | Not yet ported | Unsupported-version scenario with the valid narrow-hours fixture discarded | 2, 6 |
-| B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping | Not yet ported | — | 1, 2 |
+| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition | Lossless loading, mapping, and atomic fallback tests | Unsupported-version scenario with the valid narrow-hours fixture discarded | 2, 6 |
+| B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping | Flow and wire mapping tests | — | 1, 2 |
 | B6 | A choice step offers Continue only once something is selected | Not yet ported | Two scenarios, transport and service area | 4, 6 |
 | B7 | Every equipment item configured for the transport must be confirmed | Equipment requirement, readiness, and product-configuration tests | Equipment scenario | 1, 4, 6 |
 | B8 | Changing transport clears equipment readiness | Flow transport-change test | Transport-change scenario | 1, 6 |

@@ -277,7 +277,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 |---|---|---|
 | 0 | Repository, toolchain, boundary guard, Claude workspace, decisions, documentation, CI for the fast gate | Implemented |
 | 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | Implemented |
-| 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | In progress |
+| 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | Implemented |
 | 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Not started |
 | 4 | Design system and the six screens, with view models | Not started |
 | 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Not started |

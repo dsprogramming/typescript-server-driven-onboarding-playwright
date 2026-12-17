@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Equipment, service-area, and transport option values, validated equipment requirements and readiness, capacity configuration, and the exact delivery-capacity use case, covered by 18 tests.
 - The flow contract, including step IDs and kinds, session keys, typed outputs, validation errors, a validated flow, session application, and synchronous flow advancement with rewind, forward, and restart, covered by 13 tests; the domain layer is complete.
 - A lossless JSON reader that preserves every number token as an exact decimal, the flow and configuration DTOs, and shape decoders that reject malformed documents, covered by 33 tests.
+- Flow and configuration mapping from wire identifiers, the compiled built-in fallback, the deployed `flow.json` and `config.json`, a site resource loader, the onboarding definition repository, and the domain load use case, covered by 20 tests; the data layer is complete.
 - An executable boundary guard that checks the layer graph, package imports from source, raw wire identifiers outside `data`, and browser or Node globals in `domain`, with a self-test that proves each rule class.
 - A Claude Code workspace with four skills, five agents, six commands, three tested hooks, and permissions that ask before package-manager installs.
 - Recorded decisions D1 to D20, the architecture and configuration documents, the B1 to B18 web test table, a Definition of Done, an AI workflow document, and this README.
