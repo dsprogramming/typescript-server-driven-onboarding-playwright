@@ -10,7 +10,7 @@
 - [ ] No secrets, local user state, build output, or runtime dependency appears unintentionally.
 - [ ] AI tooling has not committed or pushed; the person receives the command.
 - [ ] CI passes once the repository exists on GitHub.
-- [ ] `npm run test:e2e` passes once Block 5 creates the suite.
+- [ ] `npm run test:e2e` passes in Chromium, Firefox, WebKit, and the phone viewport.
 
 ## Block 0 — Repository foundation
 

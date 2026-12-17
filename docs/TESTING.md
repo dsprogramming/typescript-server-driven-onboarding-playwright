@@ -11,7 +11,7 @@ Behavior at architectural and product boundaries is.
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
 | Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 205 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, and composition |
-| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 2 scenarios in 4 projects (8 runs); happy path |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
 
@@ -21,6 +21,7 @@ It is required before a block is called complete once it exists, and after chang
 
 The iOS specification has 70 Swift Testing tests and 15 end-to-end scenarios.
 This port aims for the same behavior coverage, not the same file count.
+The first two iOS happy-path scenarios are ported; the remaining 13 arrive in Block 6.
 
 ## 2. Behavior coverage
 
@@ -39,14 +40,14 @@ The table is filled as each block lands, and a comparison is part of the release
 | B7 | Every equipment item configured for the transport must be confirmed | Equipment requirement, readiness, product-configuration, and view-model tests | Equipment scenario | 1, 4, 6 |
 | B8 | Changing transport clears equipment readiness | Flow transport-change test | Transport-change scenario | 1, 6 |
 | B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Weekly-hours bounds, parser, view-model, and message tests | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
-| B10 | The estimate is hours × base stops per hour × transport × area, computed exactly and rounded down once | Exact-decimal and delivery-capacity tests, including the `0.29 × 100` trap | Exact numbers with arithmetic comments | 1, 6 |
+| B10 | The estimate is hours × base stops per hour × transport × area, computed exactly and rounded down once | Exact-decimal and delivery-capacity tests, including the `0.29 × 100` trap | Happy path asserts 48 with arithmetic; remaining exact cases in Block 6 | 1, 5, 6 |
 | B11 | Back, whether the system's or a requested one, rewinds to the visible step and keeps every answer; Start over is such a move to the top | Flow, coordinator, and browser-history tests | System Back, Forward, Start over, and reload scenarios | 3, 6 |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate | Coordinator stale-callback tests | — | 3 |
-| B13 | Finishing the summary replaces the whole stack with the completion screen, which states the estimate and offers no way back, and reports the session once | Coordinator completion tests | Completion, Back from completion, and Plan another week scenarios | 3, 6 |
+| B13 | Finishing the summary replaces the whole stack with the completion screen, which states the estimate and offers no way back, and reports the session once | Coordinator completion tests | Completion happy path in Block 5; Back from completion and Plan another week in Block 6 | 3, 5, 6 |
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Flow restart and coordinator plan-again tests | Plan-another-week scenario | 1, 3, 6 |
 | B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel viewport scenarios | 7 |
 | B16 | Counted copy uses the singular for exactly one | Counted-noun tests for numbers and bigints | — | 4 |
-| B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Browser-history adapter and coordinator tests | Exercised by every scenario | 3, 6 |
+| B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Browser-history adapter and coordinator tests | Exercised by every scenario | 3, 5, 6 |
 | B18 | Only automation replaces a configuration section, through the same validation | Not yet ported | Every fixture scenario | 2, 6 |
 
 Mapping notes:
@@ -174,13 +175,14 @@ Both self-tests run first in `npm run verify`.
 | Command | What runs | When |
 |---|---|---|
 | `npm run test:unit` | Every Vitest unit test | While editing |
-| `npm run test:e2e` | The Playwright suite, once Block 5 adds it | Before a block is done, and after changing a screen, identifier, coordinator, history behavior, or fixture |
+| `npm run test:e2e` | Builds the site, serves it with `vite preview`, and runs Chromium, Firefox, WebKit, and phone projects | Before a block is done, and after changing a screen, identifier, coordinator, history behavior, or fixture |
 | `npm run test:hooks` | Every hook and the Bash guard | After touching `.claude/hooks/` |
 | `npm run check:boundaries` | The layer, wire, and domain-purity guard | After changing imports, ownership, or configuration identifiers |
 | `npm run check:boundaries -- --self-test` | The broken-tree proof for that guard | After changing the guard |
 | `npm run verify` | Hooks, boundaries, lint, types, unit tests, and build | Before calling any change done |
 
-The browser matrix and its report upload are added by Block 5.
+Playwright browsers are installation setup, not package dependencies. Run `npx playwright install` once locally; CI runs `npx playwright install --with-deps`.
+On macOS 27, the test configuration gives the bundled Firefox a scratch CoreFoundation home and disables its content sandbox, because that OS protects Firefox's default app-data directory and the bundled build exits before loading a page. CI runs Firefox on Linux and does not need the workaround.
 
 ## 7. Not automated
 

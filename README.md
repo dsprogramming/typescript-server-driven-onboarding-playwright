@@ -7,9 +7,9 @@ This repository reproduces its behavior with the same copy, rules, configuration
 
 ## Status
 
-**Blocks 0 to 4 are complete; Block 5 is next.**
+**Blocks 0 to 5 are complete; Block 6 is next.**
 The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain, data, UI, and composition layers are implemented with 205 unit tests.
-The six steps and completion view run end to end through the composition root. The Playwright suite lands in Blocks 5 to 7, and the Pages deployment in Block 8.
+The six steps and completion view run end to end through the composition root, and the Playwright happy path passes in Chromium, Firefox, WebKit, and a phone viewport. The full scenario and accessibility coverage lands in Blocks 6 and 7, and the Pages deployment in Block 8.
 The live demo is not deployed yet; the intended URL is `https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/`.
 
 ## What this repository will prove
@@ -29,7 +29,7 @@ This is a demonstration project, not a production service: there is no backend, 
 | Application runtime | Plain DOM; no framework |
 | Build | Vite 8.4.4 |
 | Unit tests | Vitest 5.1.2 |
-| End-to-end tests | Playwright 1.66.0, once Block 5 lands |
+| End-to-end tests | Playwright 1.66.0, Chromium, Firefox, WebKit, and a phone viewport |
 | Lint | ESLint 10.17.0 with typescript-eslint 8.76.0, strict type-aware rules |
 | Node | 24.22.3, pinned in `.nvmrc` |
 | Runtime dependencies | None |
@@ -103,13 +103,14 @@ npm run verify
 The Playwright suite is separate because it costs more, as it is in iOS:
 
 ```bash
+npx playwright install
 npm run test:e2e
 ```
 
-The first Playwright tests arrive in Block 5.
+The browser install is needed once per machine. The suite builds the site, serves it with `vite preview`, and writes the HTML report to `playwright-report/index.html`.
 
 Useful narrower commands are `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run check:boundaries`, and `npm run test:hooks`.
-The GitHub Actions workflow calls `npm run verify` rather than restating its steps.
+The GitHub Actions workflow calls `npm run verify` and `npm run test:e2e` rather than restating their steps.
 
 ## Status of the verification layers
 
@@ -119,7 +120,7 @@ The GitHub Actions workflow calls `npm run verify` rather than restating its ste
 | Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Seven rule classes proved; real tree clear |
 | Lint and types | `npm run lint`, `npm run typecheck` | Passing |
 | Unit tests | `npm run test:unit` | 205 tests across domain, data, navigation, view models, presentation copy, the session-to-capacity seam, and composition |
-| End-to-end tests | `npm run test:e2e` | Zero scenarios; Block 5 adds the first |
+| End-to-end tests | `npm run test:e2e` | 2 scenarios in four projects (8 runs), passing; HTML report and failure artifacts in CI |
 | Build | `npm run build` | Passing |
 
 Counts are updated in the same commit as the tests that change them.
@@ -153,7 +154,7 @@ This section stays honest at every block.
 
 | Gap | Disposition |
 |---|---|
-| The Playwright suite, cross-browser CI, and reports do not exist yet | Blocks 5 to 7 |
+| The full scenario set, browser-only flows, and accessibility coverage are not automated yet | Blocks 6 to 7 |
 | Accessibility coverage for zoom, 320-pixel viewport, keyboard, and focus | Block 7 |
 | No published demo or Pages workflow | Block 8 |
 | No live badges, release, or demo link in this README | Block 9 |

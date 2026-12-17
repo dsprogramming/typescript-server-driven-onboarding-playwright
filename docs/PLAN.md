@@ -237,7 +237,7 @@ Rejected alternatives: fixed pixel layouts (they fail zoom and small screens), c
 
 Follow the iOS CI pattern: workflows call the repository's own npm scripts rather than restating their steps, so a green CI run means what a green local run means.
 
-- `ci.yml` runs on every push to `main`, every pull request, and `workflow_dispatch`. It installs from the lockfile and runs `npm run verify`; the browser matrix then runs `npm run test:e2e` against the built site served by `vite preview` once Block 5 adds it.
+- `ci.yml` runs on every push to `main`, every pull request, and `workflow_dispatch`. It installs from the lockfile, runs `npm run verify`, runs `npm run test:e2e` against the built site served by `vite preview`, and uploads the browser report whatever the result.
 - The workflow uploads the Playwright report, traces, screenshots, and videos as artifacts whatever the result.
 - `deploy.yml`, added in Block 8, runs on a version tag and on manual dispatch, repeats the gate, and publishes the built site with the GitHub Pages actions only after the gate passes. A tag also gets a GitHub release whose notes come from that version's section of `CHANGELOG.md`; a failed gate publishes nothing.
 - Action majors are pinned and were checked against current releases when the workflow was written: `actions/checkout@v7`, `actions/setup-node@v6`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
@@ -283,7 +283,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | Implemented |
 | 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Implemented |
 | 4 | Design system and the six screens, with view models | Implemented |
-| 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Not started |
+| 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Implemented |
 | 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Not started |
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Not started |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Not started |

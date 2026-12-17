@@ -9,8 +9,8 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 ## Status
 
-Blocks 0 to 4 are implemented: the complete domain, data, UI, and composition layers exist, including the coordinator, browser-history adapter, view models, design system, all six screens, completion, and the running composition root.
-The Playwright suite and remaining browser work land in the blocks ahead.
+Blocks 0 to 5 are implemented: the complete domain, data, UI, and composition layers exist, and the Playwright happy path runs in Chromium, Firefox, WebKit, and a phone viewport.
+The full scenario suite, browser-only flows, accessibility coverage, deployment, and release work land in the blocks ahead.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.
@@ -71,7 +71,7 @@ Installing or changing dependencies needs the person's approval.
 | `npm run check:boundaries -- --self-test` | Prove the boundary guard detects every rule class |
 | `npm run test:unit` | Run the Vitest unit suite |
 | `npm run test:hooks` | Prove every Claude Code hook blocks and passes what it should |
-| `npm run test:e2e` | Run the Playwright suite once Block 5 installs it |
+| `npm run test:e2e` | Build the site and run the Playwright suite against `vite preview` |
 
 ## Engineering constitution
 
