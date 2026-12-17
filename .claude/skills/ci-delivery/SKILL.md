@@ -39,10 +39,15 @@ CI:
 
 `.github/workflows/deploy.yml` runs on a version tag and on manual dispatch.
 It runs the same gate on a version tag and on manual dispatch and publishes the built site with the pages actions only after the gate passes.
+The build and deploy jobs are separate so the uploaded Pages artifact is indexed before `deploy-pages` queries it.
 A version tag also publishes a GitHub release whose notes are that version's section of `CHANGELOG.md`; relative links are rewritten to the tag.
 A failed gate publishes nothing.
 
 Vite's `base` must match the repository name, and the built page must load from that path.
+
+The `github-pages` environment uses custom deployment policies.
+It must allow `main` as a branch and the release tag pattern `v*` as a tag; an environment that permits only `main` rejects a tag deployment with `Tag "v..." is not allowed to deploy to github-pages due to environment protection rules`.
+That happened to the first `v0.0.1` run; adding the `v*` tag policy and rerunning the failed job fixed it.
 
 ## Release commands
 

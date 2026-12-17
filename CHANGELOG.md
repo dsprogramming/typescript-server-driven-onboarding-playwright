@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Expanded the README into a full manual: centered masthead with CI, Pages, live-demo, test, toolchain, and source badges, a linked contents table, installation and run steps, every local and browser-watching command, report instructions, the reusable Playwright harness guide, CI/CD and Pages setup, release runbook, and the exact iOS v0.0.1 source tag and commit.
+
 ## [0.0.1] — 2026-12-17
 
 ### Added

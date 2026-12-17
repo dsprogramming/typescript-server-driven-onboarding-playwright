@@ -241,7 +241,8 @@ Follow the iOS CI pattern: workflows call the repository's own npm scripts rathe
 
 - `ci.yml` runs on every push to `main`, every pull request, and `workflow_dispatch`. It installs from the lockfile, runs `npm run verify`, runs `npm run test:e2e` against the built site served by `vite preview`, and uploads the browser report whatever the result.
 - The workflow uploads the Playwright report, traces, screenshots, and videos as artifacts whatever the result.
-- `deploy.yml`, added in Block 8, runs on a version tag and on manual dispatch, repeats the gate, and publishes the built site with the GitHub Pages actions only after the gate passes. A tag also gets a GitHub release whose notes come from that version's section of `CHANGELOG.md`; a failed gate publishes nothing.
+- `deploy.yml`, added in Block 8, runs on a version tag and on manual dispatch, repeats the gate, and publishes the built site with the GitHub Pages actions only after the gate passes. Its build and deploy jobs are separate so the Pages artifact is indexed before the deploy action queries it. A tag also gets a GitHub release whose notes come from that version's section of `CHANGELOG.md`; a failed gate publishes nothing.
+- The `github-pages` environment must allow the release tag pattern (`v*`) as well as `main`; that is repository environment protection, not a workflow change. The first tag deployment was blocked until the tag policy was added.
 - Action majors are pinned and were checked against current releases when the workflow was written: `actions/checkout@v7`, `actions/setup-node@v6`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
 - Node comes from `.nvmrc`. Vite's `base` matches the proposed repository name, `typescript-server-driven-onboarding-playwright`.
 - Playwright retries a failed test once in CI only, so a flake is visible in the report.
@@ -289,7 +290,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Implemented |
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
-| 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | In progress |
+| 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
 
 ## 5. Deferred work
 
