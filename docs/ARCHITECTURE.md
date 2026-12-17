@@ -27,7 +27,7 @@ composition
 `domain` has no dependency on the browser, the DOM, Node, configuration files, or the application lifecycle.
 `data` cannot construct screens, and `ui` cannot decode transport payloads.
 
-At Block 0 the only source file with behavior is `src/main.ts`, a minimal shell. The layers and their rules are in place for Blocks 1 to 4.
+The application shell is still minimal; the domain begins with the exact decimal module, and the layers and their rules are filled in through Block 4.
 
 ## Configuration loading
 

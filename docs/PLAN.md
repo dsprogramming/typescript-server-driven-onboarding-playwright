@@ -102,6 +102,7 @@ using an exact finite decimal type, then round down once to a whole number of st
 
 The decimal type is a small module written here: a signed `BigInt` coefficient and a base-10 scale, with exact multiplication and one floor operation.
 Binary floating point is never used for hours, rates, multipliers, or the estimate.
+The implementation lives in `src/domain/decimal/Decimal.ts`.
 
 Configuration numbers are read from their JSON tokens without passing through `number`, so the shared JSON contract itself is the source of the decimal value.
 The weekly-hours parser turns the courier's text, with a point or a comma, directly into the same decimal type.
@@ -273,7 +274,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | Block | Scope | Status |
 |---|---|---|
 | 0 | Repository, toolchain, boundary guard, Claude workspace, decisions, documentation, CI for the fast gate | Implemented |
-| 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | Not started |
+| 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | In progress |
 | 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | Not started |
 | 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Not started |
 | 4 | Design system and the six screens, with view models | Not started |

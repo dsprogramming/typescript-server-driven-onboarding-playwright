@@ -8,9 +8,9 @@ Behavior at architectural and product boundaries is.
 
 ## 1. Layers
 
-| Layer | Framework | Where | How it runs | Size at Block 0 |
+| Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 0 tests; Block 1 adds the first |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 34 tests; exact decimal first |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |

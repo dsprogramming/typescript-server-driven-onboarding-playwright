@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - A strict TypeScript 6.0.3, Vite 8, Vitest 5, Playwright 1.66, and ESLint 10 toolchain with zero runtime dependencies, Node pinned in `.nvmrc`, and a committed lockfile.
+- An exact finite decimal type backed by `BigInt`, with parsing, comparison, multiplication, and one floor operation, covered by a 34-test suite that includes a binary floating-point trap.
 - An executable boundary guard that checks the layer graph, package imports from source, raw wire identifiers outside `data`, and browser or Node globals in `domain`, with a self-test that proves each rule class.
 - A Claude Code workspace with four skills, five agents, six commands, three tested hooks, and permissions that ask before package-manager installs.
 - Recorded decisions D1 to D20, the architecture and configuration documents, the B1 to B18 web test table, a Definition of Done, an AI workflow document, and this README.
