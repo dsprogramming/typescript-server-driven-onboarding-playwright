@@ -1,0 +1,421 @@
+#!/usr/bin/env node
+/**
+ * Checks the source architecture that the compiler cannot see.
+ *
+ * It reports four classes of violation:
+ * - a runtime dependency in package.json, or any package import from src;
+ * - an import that crosses the layer graph in docs/ARCHITECTURE.md;
+ * - a raw configuration identifier outside src/data;
+ * - a browser or Node global inside src/domain.
+ *
+ * Run `node scripts/check-boundaries.mjs --self-test` to prove that every class is detected
+ * and that a clean tree produces no findings.
+ */
+
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+
+const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+const ALLOWED_IMPORTS = {
+  domain: new Set(['domain']),
+  data: new Set(['data', 'domain']),
+  ui: new Set(['ui', 'domain']),
+  composition: new Set(['composition', 'domain', 'data', 'ui']),
+  entry: new Set(['composition']),
+};
+
+const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts'];
+
+/**
+ * Option, equipment, and step-type identifiers from the iOS configuration contract.
+ * Step IDs are intentionally absent: they are configuration data, but generic strings such as
+ * "plan" appear in other legitimate contexts. The wire vocabulary that a mapper must own is here.
+ */
+const WIRE_IDENTIFIERS = new Set([
+  'welcome',
+  'transport_mode',
+  'equipment_readiness',
+  'service_area',
+  'weekly_hours',
+  'capacity_summary',
+  'bicycle',
+  'scooter',
+  'car',
+  'city_center',
+  'residential',
+  'mixed',
+  'insulated_delivery_bag',
+  'phone_mount',
+  'protective_helmet',
+  'reflective_gear',
+  'vehicle_documents',
+]);
+
+const DOM_AND_NODE_GLOBALS = new Set([
+  'window',
+  'document',
+  'navigator',
+  'location',
+  'history',
+  'localStorage',
+  'sessionStorage',
+  'console',
+  'fetch',
+  'setTimeout',
+  'clearTimeout',
+  'setInterval',
+  'clearInterval',
+  'requestAnimationFrame',
+  'cancelAnimationFrame',
+  'HTMLElement',
+  'Element',
+  'Event',
+  'CustomEvent',
+  'URL',
+  'URLSearchParams',
+  'AbortController',
+  'AbortSignal',
+  'process',
+  'Buffer',
+  'global',
+  'globalThis',
+]);
+
+function lineOf(sourceFile, node) {
+  return sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
+}
+
+function displayPath(root, file) {
+  return relative(root, file).split(sep).join('/');
+}
+
+function sourceFiles(root) {
+  const src = join(root, 'src');
+  if (!existsSync(src)) {
+    return [];
+  }
+
+  const files = [];
+  const visit = (directory) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        visit(path);
+      } else if (SOURCE_EXTENSIONS.some((extension) => entry.name.endsWith(extension))) {
+        files.push(path);
+      }
+    }
+  };
+  visit(src);
+  return files;
+}
+
+function layerOf(root, file) {
+  const pathFromSrc = relative(join(root, 'src'), file);
+  if (pathFromSrc.startsWith('..')) {
+    return 'external';
+  }
+
+  const parts = pathFromSrc.split(sep);
+  if (parts.length === 1) {
+    if (parts[0] === 'main.ts') {
+      return 'entry';
+    }
+    if (parts[0] === 'vite-env.d.ts') {
+      return 'ambient';
+    }
+    return 'unknown';
+  }
+
+  const [first] = parts;
+  return Object.hasOwn(ALLOWED_IMPORTS, first) ? first : 'unknown';
+}
+
+function resolveRelativeImport(fromFile, specifier) {
+  const withoutSuffix = specifier.split(/[?#]/, 1)[0];
+  const base = resolve(dirname(fromFile), withoutSuffix);
+  const candidates = [
+    base,
+    ...SOURCE_EXTENSIONS.map((extension) => `${base}${extension}`),
+    ...SOURCE_EXTENSIONS.map((extension) => join(base, `index${extension}`)),
+  ];
+  return candidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile()) ?? null;
+}
+
+function isPropertyName(node) {
+  const parent = node.parent;
+  if (parent === undefined) {
+    return false;
+  }
+  return (
+    (ts.isPropertyAccessExpression(parent) && parent.name === node) ||
+    (ts.isQualifiedName(parent) && parent.right === node) ||
+    (ts.isPropertyAssignment(parent) && parent.name === node) ||
+    (ts.isMethodDeclaration(parent) && parent.name === node) ||
+    (ts.isPropertyDeclaration(parent) && parent.name === node) ||
+    (ts.isPropertySignature(parent) && parent.name === node) ||
+    (ts.isBindingElement(parent) && parent.propertyName === node)
+  );
+}
+
+function isStringLiteralNode(node) {
+  return ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node);
+}
+
+function checkRuntimeDependencies(root) {
+  const packagePath = join(root, 'package.json');
+  if (!existsSync(packagePath)) {
+    return [];
+  }
+
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(packagePath, 'utf8'));
+  } catch {
+    return [
+      {
+        code: 'BOUND-0',
+        file: 'package.json',
+        line: 1,
+        message: 'package.json could not be parsed, so the dependency rule cannot be verified.',
+      },
+    ];
+  }
+
+  const findings = [];
+  for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
+    const entries = manifest[field];
+    if (entries && typeof entries === 'object') {
+      const names = Object.keys(entries);
+      if (names.length > 0) {
+        findings.push({
+          code: 'BOUND-0',
+          file: 'package.json',
+          line: 1,
+          message:
+            `Runtime dependencies are forbidden; ${field} contains ${names.join(', ')}. ` +
+            'Add a recorded decision and change the architecture together if that must change.',
+        });
+      }
+    }
+  }
+  return findings;
+}
+
+export function collectFindings(root) {
+  const findings = checkRuntimeDependencies(root);
+  const files = sourceFiles(root);
+
+  for (const file of files) {
+    const fromLayer = layerOf(root, file);
+    if (fromLayer === 'ambient') {
+      continue;
+    }
+    if (fromLayer === 'unknown') {
+      findings.push({
+        code: 'BOUND-5',
+        file: displayPath(root, file),
+        line: 1,
+        message: 'Source files live under domain, data, ui, or composition; the entry point is src/main.ts.',
+      });
+      continue;
+    }
+
+    const text = readFileSync(file, 'utf8');
+    const sourceFile = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+    const relativePath = displayPath(root, file);
+
+    const report = (code, node, message) => {
+      findings.push({
+        code,
+        file: relativePath,
+        line: lineOf(sourceFile, node),
+        message,
+      });
+    };
+
+    const checkSpecifier = (node) => {
+      const specifier = node.text;
+      if (!specifier.startsWith('.')) {
+        report(
+          'BOUND-1',
+          node,
+          `Source cannot import the package "${specifier}"; the app has zero runtime dependencies.`,
+        );
+        return;
+      }
+
+      const target = resolveRelativeImport(file, specifier);
+      if (target === null) {
+        return;
+      }
+      const targetLayer = layerOf(root, target);
+      if (!ALLOWED_IMPORTS[fromLayer].has(targetLayer)) {
+        report(
+          'BOUND-2',
+          node,
+          `"${specifier}" crosses from ${fromLayer} to ${targetLayer}. ` +
+            `Allowed targets for ${fromLayer}: ${[...ALLOWED_IMPORTS[fromLayer]].join(', ')}.`,
+        );
+      }
+    };
+
+    const visit = (node) => {
+      if (
+        (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+        node.moduleSpecifier !== undefined &&
+        ts.isStringLiteral(node.moduleSpecifier)
+      ) {
+        checkSpecifier(node.moduleSpecifier);
+      } else if (
+        ts.isCallExpression(node) &&
+        node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        node.arguments.length === 1 &&
+        ts.isStringLiteral(node.arguments[0])
+      ) {
+        checkSpecifier(node.arguments[0]);
+      } else if (fromLayer !== 'data' && isStringLiteralNode(node) && WIRE_IDENTIFIERS.has(node.text)) {
+        report(
+          'BOUND-3',
+          node,
+          `"${node.text}" is a raw configuration identifier; it belongs in src/data.`,
+        );
+      } else if (
+        fromLayer === 'domain' &&
+        ts.isIdentifier(node) &&
+        DOM_AND_NODE_GLOBALS.has(node.text) &&
+        !isPropertyName(node)
+      ) {
+        report(
+          'BOUND-4',
+          node,
+          `The domain layer may not use the browser or Node global "${node.text}".`,
+        );
+      }
+
+      ts.forEachChild(node, visit);
+    };
+    visit(sourceFile);
+  }
+
+  return findings;
+}
+
+function writeTree(root, files) {
+  for (const [path, contents] of Object.entries(files)) {
+    const absolute = join(root, path);
+    mkdirSync(dirname(absolute), { recursive: true });
+    writeFileSync(absolute, contents);
+  }
+}
+
+function selfTest() {
+  const scratch = mkdtempSync(join(tmpdir(), 'routeready-boundaries-'));
+  const failures = [];
+
+  try {
+    const cleanRoot = join(scratch, 'clean');
+    writeTree(cleanRoot, {
+      'package.json': JSON.stringify({ private: true, devDependencies: { vite: '0.0.0' } }),
+      'src/domain/value.ts': 'export const value = 1;\n',
+      'src/data/value.ts': "import { value } from '../domain/value';\nexport { value };\n",
+      'src/ui/value.ts': "import { value } from '../domain/value';\nexport { value };\n",
+      'src/composition/app.ts': [
+        "import { value as fromDomain } from '../domain/value';",
+        "import { value as fromData } from '../data/value';",
+        "import { value as fromUi } from '../ui/value';",
+        'export const values = [fromDomain, fromData, fromUi];',
+        '',
+      ].join('\n'),
+      'src/main.ts': "import { values } from './composition/app';\nexport { values };\n",
+    });
+    const cleanFindings = collectFindings(cleanRoot);
+    if (cleanFindings.length > 0) {
+      failures.push(
+        `expected a clean tree, got:\n${cleanFindings
+          .map((finding) => `${finding.code} ${finding.file}:${finding.line}`)
+          .join('\n')}`,
+      );
+    }
+
+    const brokenRoot = join(scratch, 'broken');
+    writeTree(brokenRoot, {
+      'package.json': JSON.stringify({ private: true, dependencies: { 'left-pad': '1.0.0' } }),
+      'src/domain/value.ts': 'export const value = 1;\n',
+      'src/data/value.ts': 'export const value = 2;\n',
+      'src/ui/value.ts': 'export const value = 3;\n',
+      'src/domain/bad-layer.ts': "import { value } from '../data/value';\nexport { value };\n",
+      'src/data/bad-layer.ts': "import { value } from '../ui/value';\nexport { value };\n",
+      'src/domain/bad-wire.ts': "export const mode = 'bicycle';\n",
+      'src/domain/bad-global.ts': 'export const element = document;\n',
+      'src/ui/bad-package.ts': "import leftPad from 'left-pad';\nexport default leftPad;\n",
+      'src/stranded/thing.ts': 'export const thing = 1;\n',
+    });
+
+    const brokenFindings = collectFindings(brokenRoot);
+    const codes = new Set(brokenFindings.map((finding) => finding.code));
+    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5']) {
+      if (!codes.has(expected)) {
+        failures.push(`rule ${expected} was not detected in the deliberately broken tree`);
+      }
+    }
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+
+  if (failures.length > 0) {
+    console.error('Boundary self-test failed:');
+    for (const failure of failures) {
+      console.error(`  ${failure}`);
+    }
+    return 1;
+  }
+
+  console.log('Boundary self-test passed: six rule classes detected, clean tree clear.');
+  return 0;
+}
+
+function main() {
+  const argumentsFromCli = process.argv.slice(2);
+  if (argumentsFromCli.length === 1 && argumentsFromCli[0] === '--self-test') {
+    return selfTest();
+  }
+  if (argumentsFromCli.length > 0) {
+    console.error(`Unknown argument(s): ${argumentsFromCli.join(' ')}`);
+    return 2;
+  }
+
+  const files = sourceFiles(projectRoot);
+  if (files.length === 0) {
+    console.error('No source files found under src.');
+    return 1;
+  }
+
+  const findings = collectFindings(projectRoot);
+  if (findings.length > 0) {
+    for (const finding of findings) {
+      console.error(`${finding.file}:${finding.line}: error: [${finding.code}] ${finding.message}`);
+    }
+    return 1;
+  }
+
+  console.log(`Architecture boundaries: OK (${files.length} source files checked).`);
+  return 0;
+}
+
+if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main();
+}

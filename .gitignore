@@ -1,0 +1,25 @@
+# Local kickoff brief, never published
+PORTING-BRIEF.md
+
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Package-manager logs
+npm-debug.log*
+
+# Local tool settings
+.claude/settings.local.json
+.env
+.env.*
+
+# Operating system
+.DS_Store
