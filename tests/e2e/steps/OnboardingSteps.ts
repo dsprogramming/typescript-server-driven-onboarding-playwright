@@ -169,13 +169,29 @@ export class OnboardingSteps {
     await expect(page.secondaryAction).toHaveCount(0);
   }
 
-  async expectNoHorizontalOverflow(on: string): Promise<void> {
+  async expectFocusedScreen(on: string): Promise<void> {
     const page = await new ScreenPage(this.page, on).awaitAppearance();
+    await expect(page.heading, `${on} should hold focus.`).toBeFocused();
+  }
+
+  async expectStepUsable(on: string): Promise<void> {
+    const page = await new ScreenPage(this.page, on).awaitAppearance();
+    await expect(page.heading, `${on} should hold focus.`).toBeFocused();
     await expect
       .poll(async () => page.hasHorizontalOverflow(), {
         message: `The ${on} step overflows horizontally.`,
       })
       .toBe(false);
+    await expect
+      .poll(async () => page.hasClippedContent(), {
+        message: `The ${on} step clips or overlaps its content.`,
+      })
+      .toBe(false);
+    await expect
+      .poll(async () => page.primaryActionIsReachable(), {
+        message: `The primary action on ${on} is not reachable.`,
+      })
+      .toBe(true);
   }
 
   async startPlanningByKeyboard(): Promise<void> {

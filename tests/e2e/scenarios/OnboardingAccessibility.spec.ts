@@ -9,31 +9,31 @@ async function walkEveryScreen(
   onboarding: OnboardingSteps,
 ): Promise<void> {
   await onboarding.launchTheApp();
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.welcome,
   );
   await onboarding.startPlanning();
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.transportMode,
   );
   await onboarding.chooseTransport(BundledOption.bicycle);
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.equipmentReadiness,
   );
   await onboarding.confirmEveryEquipmentItem();
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.serviceArea,
   );
   await onboarding.chooseServiceArea(BundledOption.cityCenter);
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.weeklyHours,
   );
   await onboarding.enterWeeklyHours('20');
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.capacitySummary,
   );
   await onboarding.finishSetup();
-  await onboarding.expectNoHorizontalOverflow(
+  await onboarding.expectStepUsable(
     AccessibilityID.screen.setupComplete,
   );
   await onboarding.expectEstimatedStops(
@@ -69,12 +69,27 @@ test('the whole flow can be completed with the keyboard alone', async ({
   onboarding,
 }) => {
   await onboarding.launchTheApp();
+  await onboarding.expectFocusedScreen(AccessibilityID.screen.welcome);
   await onboarding.startPlanningByKeyboard();
+  await onboarding.expectFocusedScreen(
+    AccessibilityID.screen.transportMode,
+  );
   await onboarding.chooseTransportByKeyboard(BundledOption.bicycle);
+  await onboarding.expectFocusedScreen(
+    AccessibilityID.screen.equipmentReadiness,
+  );
   await onboarding.confirmEveryEquipmentItemByKeyboard();
+  await onboarding.expectFocusedScreen(AccessibilityID.screen.serviceArea);
   await onboarding.chooseServiceAreaByKeyboard(BundledOption.cityCenter);
+  await onboarding.expectFocusedScreen(AccessibilityID.screen.weeklyHours);
   await onboarding.enterWeeklyHoursByKeyboard('20');
+  await onboarding.expectFocusedScreen(
+    AccessibilityID.screen.capacitySummary,
+  );
   await onboarding.finishSetupByKeyboard();
+  await onboarding.expectFocusedScreen(
+    AccessibilityID.screen.setupComplete,
+  );
   await onboarding.expectEstimatedStops(
     48,
     AccessibilityID.screen.setupComplete,

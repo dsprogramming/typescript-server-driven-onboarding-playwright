@@ -47,7 +47,7 @@ The table is filled as each block lands, and a comparison is part of the release
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate | Coordinator stale-callback tests | — | 3 |
 | B13 | Finishing the summary replaces the whole stack with the completion screen, which states the estimate and offers no way back, and reports the session once | Coordinator completion tests | Completion, browser Back from completion, and Plan another week scenarios | 3, 5, 6 |
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Flow restart and coordinator plan-again tests | Plan-another-week scenario | 1, 3, 6 |
-| B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel walkthroughs; Block 7 adds the scroll and reachability assertions | 6, 7 |
+| B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel walkthroughs assert focus, no horizontal overflow, no clipping or overlap, and primary-action reachability | 6, 7 |
 | B16 | Counted copy uses the singular for exactly one | Counted-noun tests for numbers and bigints | — | 4 |
 | B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Browser-history adapter and coordinator tests | Exercised by every scenario | 3, 5, 6 |
 | B18 | Only automation replaces a configuration section, through the same validation | Configuration loading and fallback tests | Every fixture scenario through `page.route` | 2, 6 |
@@ -153,7 +153,7 @@ The suite covers what only the browser has:
 - a 320-pixel viewport;
 - 200-percent browser zoom;
 - keyboard-only completion;
-- focus placement after each step, completed in Block 7.
+- focus placement after each step.
 
 The 200-percent zoom scenario uses a 640x360 CSS viewport at double device scale, which is what a 1280x720 window exposes to CSS at 200-percent zoom.
 

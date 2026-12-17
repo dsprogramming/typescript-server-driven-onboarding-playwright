@@ -13,6 +13,9 @@ test.describe('Onboarding history', () => {
 
     await onboarding.goBack();
 
+    await onboarding.expectFocusedScreen(
+      AccessibilityID.screen.transportMode,
+    );
     await onboarding.expectContinueAvailable(
       AccessibilityID.screen.transportMode,
     );
@@ -30,7 +33,11 @@ test.describe('Onboarding history', () => {
 
     await onboarding.startOver();
     await onboarding.expectStep(AccessibilityID.screen.welcome);
+    await onboarding.expectFocusedScreen(AccessibilityID.screen.welcome);
     await onboarding.startPlanning();
+    await onboarding.expectFocusedScreen(
+      AccessibilityID.screen.transportMode,
+    );
 
     await onboarding.expectContinueAvailable(
       AccessibilityID.screen.transportMode,
@@ -49,7 +56,11 @@ test.describe('Onboarding history', () => {
     await onboarding.finishSetup();
 
     await onboarding.planAnotherWeek();
+    await onboarding.expectFocusedScreen(AccessibilityID.screen.welcome);
     await onboarding.startPlanning();
+    await onboarding.expectFocusedScreen(
+      AccessibilityID.screen.transportMode,
+    );
 
     await onboarding.expectContinueUnavailable(
       AccessibilityID.screen.transportMode,
@@ -73,7 +84,13 @@ test.describe('Onboarding history', () => {
 
     await onboarding.goBack();
     await onboarding.expectStep(AccessibilityID.screen.weeklyHours);
+    await onboarding.expectFocusedScreen(
+      AccessibilityID.screen.weeklyHours,
+    );
     await onboarding.goForward();
+    await onboarding.expectFocusedScreen(
+      AccessibilityID.screen.capacitySummary,
+    );
 
     // The same answers still produce 20 × 2.4 × 0.85 × 1.2 = 48.96, rounded down once.
     await onboarding.expectEstimatedStops(
@@ -100,6 +117,9 @@ test.describe('Onboarding history', () => {
     await onboarding.goBack();
 
     await onboarding.expectStep(AccessibilityID.screen.setupComplete);
+    await onboarding.expectFocusedScreen(
+      AccessibilityID.screen.setupComplete,
+    );
     await onboarding.expectEstimatedStops(
       48,
       AccessibilityID.screen.setupComplete,
@@ -119,6 +139,7 @@ test.describe('Onboarding history', () => {
     );
 
     await onboarding.reloadTheApp();
+    await onboarding.expectFocusedScreen(AccessibilityID.screen.welcome);
     await onboarding.startPlanning();
 
     await onboarding.expectContinueUnavailable(

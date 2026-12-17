@@ -74,4 +74,49 @@ export class ScreenPage {
         document.documentElement.clientWidth,
     );
   }
+
+  async hasClippedContent(): Promise<boolean> {
+    return this.page.evaluate(() => {
+      const screen = document.querySelector<HTMLElement>('.screen');
+      const content = document.querySelector<HTMLElement>('.screen__content');
+      const footer = document.querySelector<HTMLElement>('.screen__footer');
+      if (screen === null || content === null || footer === null) {
+        return true;
+      }
+
+      const style = getComputedStyle(screen);
+      if (
+        (style.overflowY === 'hidden' || style.overflowY === 'clip') &&
+        screen.scrollHeight > screen.clientHeight + 1
+      ) {
+        return true;
+      }
+      return (
+        content.getBoundingClientRect().bottom >
+        footer.getBoundingClientRect().top + 1
+      );
+    });
+  }
+
+  async primaryActionIsReachable(): Promise<boolean> {
+    await this.primaryAction.scrollIntoViewIfNeeded();
+    await expect(this.primaryAction).toBeVisible();
+    return this.primaryAction.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      const withinViewport =
+        rect.left >= 0 &&
+        rect.top >= 0 &&
+        rect.right <= window.innerWidth &&
+        rect.bottom <= window.innerHeight;
+      const hit = document.elementFromPoint(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+      );
+      return (
+        withinViewport &&
+        hit !== null &&
+        (hit === element || element.contains(hit))
+      );
+    });
+  }
 }
