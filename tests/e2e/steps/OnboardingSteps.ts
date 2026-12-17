@@ -1,8 +1,9 @@
 import { expect, type Page } from '@playwright/test';
 import { AccessibilityID } from '../../../src/ui/accessibility/AccessibilityID';
+import type { ConfigurationFixture } from '../base/ConfigurationFixture';
+import { configurationSection } from '../base/ConfigurationFixture';
 import {
   launchApp,
-  type ConfigurationSection,
 } from '../base/launchApp';
 import { ChoicePage } from '../pages/ChoicePage';
 import { EquipmentPage } from '../pages/EquipmentPage';
@@ -60,9 +61,12 @@ export class OnboardingSteps {
   }
 
   async launchTheApp(
-    configuration: readonly ConfigurationSection[] = [],
+    configuration: readonly ConfigurationFixture[] = [],
   ): Promise<void> {
-    await launchApp(this.page, configuration);
+    await launchApp(
+      this.page,
+      configuration.map(configurationSection),
+    );
     await this.welcome.awaitAppearance();
   }
 
@@ -129,6 +133,11 @@ export class OnboardingSteps {
     await this.page.goForward();
   }
 
+  async reloadTheApp(): Promise<void> {
+    await this.page.reload();
+    await this.welcome.awaitAppearance();
+  }
+
   async expectStep(screen: string): Promise<void> {
     await new ScreenPage(this.page, screen).awaitAppearance();
   }
@@ -158,5 +167,67 @@ export class OnboardingSteps {
   async expectNoSecondaryAction(on: string): Promise<void> {
     const page = await new ScreenPage(this.page, on).awaitAppearance();
     await expect(page.secondaryAction).toHaveCount(0);
+  }
+
+  async expectNoHorizontalOverflow(on: string): Promise<void> {
+    const page = await new ScreenPage(this.page, on).awaitAppearance();
+    await expect
+      .poll(async () => page.hasHorizontalOverflow(), {
+        message: `The ${on} step overflows horizontally.`,
+      })
+      .toBe(false);
+  }
+
+  async startPlanningByKeyboard(): Promise<void> {
+    await this.welcome.awaitAppearance();
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.press('Enter');
+  }
+
+  async chooseTransportByKeyboard(index: number): Promise<void> {
+    await this.chooseByKeyboard(this.transport, index);
+  }
+
+  async chooseServiceAreaByKeyboard(index: number): Promise<void> {
+    await this.chooseByKeyboard(this.serviceArea, index);
+  }
+
+  async confirmEveryEquipmentItemByKeyboard(): Promise<void> {
+    const page = await this.equipment.awaitAppearance();
+    const count = await page.requiredItemCount();
+    for (let index = 0; index < count; index += 1) {
+      await this.page.keyboard.press('Tab');
+      await this.page.keyboard.press('Space');
+    }
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.press('Enter');
+  }
+
+  async enterWeeklyHoursByKeyboard(value: string): Promise<void> {
+    await this.weeklyHours.awaitAppearance();
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.type(value);
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.press('Enter');
+  }
+
+  async finishSetupByKeyboard(): Promise<void> {
+    await this.plan.awaitAppearance();
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.press('Enter');
+  }
+
+  private async chooseByKeyboard(
+    page: ChoicePage,
+    index: number,
+  ): Promise<void> {
+    await page.awaitAppearance();
+    await this.page.keyboard.press('Tab');
+    for (let step = 0; step < index; step += 1) {
+      await this.page.keyboard.press('ArrowDown');
+    }
+    await this.page.keyboard.press('Space');
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.press('Enter');
   }
 }

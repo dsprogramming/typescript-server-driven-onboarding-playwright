@@ -7,9 +7,9 @@ This repository reproduces its behavior with the same copy, rules, configuration
 
 ## Status
 
-**Blocks 0 to 5 are complete; Block 6 is next.**
+**Blocks 0 to 6 are complete; Block 7 is next.**
 The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain, data, UI, and composition layers are implemented with 205 unit tests.
-The six steps and completion view run end to end through the composition root, and the Playwright happy path passes in Chromium, Firefox, WebKit, and a phone viewport. The full scenario and accessibility coverage lands in Blocks 6 and 7, and the Pages deployment in Block 8.
+The six steps and completion view run end to end through the composition root, and all 15 iOS scenarios plus the browser-only flows pass in Chromium, Firefox, WebKit, and a phone viewport. The remaining accessibility and resilience checks land in Block 7, and the Pages deployment in Block 8.
 The live demo is not deployed yet; the intended URL is `https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/`.
 
 ## What this repository will prove
@@ -120,7 +120,7 @@ The GitHub Actions workflow calls `npm run verify` and `npm run test:e2e` rather
 | Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Seven rule classes proved; real tree clear |
 | Lint and types | `npm run lint`, `npm run typecheck` | Passing |
 | Unit tests | `npm run test:unit` | 205 tests across domain, data, navigation, view models, presentation copy, the session-to-capacity seam, and composition |
-| End-to-end tests | `npm run test:e2e` | 2 scenarios in four projects (8 runs), passing; HTML report and failure artifacts in CI |
+| End-to-end tests | `npm run test:e2e` | 20 scenarios in four projects (80 runs), passing; HTML report and failure artifacts in CI |
 | Build | `npm run build` | Passing |
 
 Counts are updated in the same commit as the tests that change them.
@@ -154,8 +154,7 @@ This section stays honest at every block.
 
 | Gap | Disposition |
 |---|---|
-| The full scenario set, browser-only flows, and accessibility coverage are not automated yet | Blocks 6 to 7 |
-| Accessibility coverage for zoom, 320-pixel viewport, keyboard, and focus | Block 7 |
+| The remaining accessibility and resilience assertions for scroll, focus, and all-browser walkthroughs | Block 7 |
 | No published demo or Pages workflow | Block 8 |
 | No live badges, release, or demo link in this README | Block 9 |
 | No backend, authentication, persistence, analytics, or localization | Deliberately out of scope, with revisit triggers in [docs/PLAN.md](docs/PLAN.md#5-deferred-work) |

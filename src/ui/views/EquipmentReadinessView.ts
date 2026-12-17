@@ -35,6 +35,7 @@ export function equipmentReadinessView(
   viewModel.requiredItems.forEach((item, index) => {
     const input = document.createElement('input');
     input.type = 'checkbox';
+    input.tabIndex = 0;
     input.className = 'option__input';
     input.checked = viewModel.isConfirmed(item);
     input.addEventListener('change', () => {

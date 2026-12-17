@@ -30,14 +30,27 @@ export function choiceView<Option>(
   group.setAttribute('aria-labelledby', options.screen);
 
   const groupName = `${options.screen}-choice`;
+  const selectedOption = options.viewModel.selected;
+  const hasSelectedOption =
+    selectedOption !== null &&
+    options.viewModel.options.includes(selectedOption);
   options.viewModel.options.forEach((option, index) => {
     const input = document.createElement('input');
     input.type = 'radio';
     input.name = groupName;
     input.className = 'option__input';
     input.checked = options.viewModel.selected === option;
+    input.tabIndex =
+      (hasSelectedOption ? selectedOption === option : index === 0)
+        ? 0
+        : -1;
     input.addEventListener('change', () => {
       options.viewModel.select(option);
+      for (const radio of group.querySelectorAll<HTMLInputElement>(
+        'input[type="radio"]',
+      )) {
+        radio.tabIndex = radio.checked ? 0 : -1;
+      }
       continueButton.disabled = false;
     });
 

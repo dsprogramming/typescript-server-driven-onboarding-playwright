@@ -9,8 +9,8 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 ## Status
 
-Blocks 0 to 5 are implemented: the complete domain, data, UI, and composition layers exist, and the Playwright happy path runs in Chromium, Firefox, WebKit, and a phone viewport.
-The full scenario suite, browser-only flows, accessibility coverage, deployment, and release work land in the blocks ahead.
+Blocks 0 to 6 are implemented: the complete domain, data, UI, and composition layers exist, and all 15 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport.
+The remaining accessibility and resilience checks, deployment, and release work land in the blocks ahead.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.

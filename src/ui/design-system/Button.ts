@@ -11,6 +11,7 @@ function createButton(
 ): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
+  button.tabIndex = 0;
   button.className = `button button--${variant}`;
   button.textContent = options.title;
   button.disabled = options.isEnabled === false;

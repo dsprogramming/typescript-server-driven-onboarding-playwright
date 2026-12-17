@@ -223,8 +223,10 @@ Rejected alternatives: relying on permissions alone (prefix rules miss chains an
 
 The layout, hierarchy, copy, and spacing should feel like the iOS app, but the web does not imitate UIKit chrome.
 Controls are native HTML elements with semantic labels, visible focus, and the browser's own keyboard behavior.
+Each control carries an explicit tab index and radio groups keep one tab stop, so Safari's default Tab policy cannot skip buttons or choice rows.
 
 The iOS large-text behavior B15 becomes the two WCAG checks the port was asked for: the flow stays usable at 200-percent browser zoom and at a 320-pixel-wide viewport.
+The zoom test emulates a 1280x720 window at 200 percent with a 640x360 CSS viewport at double device scale.
 Every screen scrolls instead of compressing, keeps its action reachable, and moves focus to the step heading after navigation.
 A courier can complete the whole flow with the keyboard alone.
 
@@ -284,7 +286,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Implemented |
 | 4 | Design system and the six screens, with view models | Implemented |
 | 5 | Playwright foundation: config, base fixture, pages, steps, the happy path in three browsers, CI matrix | Implemented |
-| 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Not started |
+| 6 | All 15 ported scenarios, web-only scenarios, and configuration fixtures through `page.route` | Implemented |
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Not started |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Not started |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Not started |

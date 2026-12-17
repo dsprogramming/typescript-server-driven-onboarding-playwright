@@ -28,6 +28,7 @@ export function formField(options: FormFieldOptions): FormField {
   input.id = options.id;
   input.className = 'form-field__input';
   input.type = 'text';
+  input.tabIndex = 0;
   input.inputMode = options.inputMode;
   input.autocomplete = 'off';
   input.placeholder = options.placeholder;

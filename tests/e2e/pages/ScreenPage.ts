@@ -66,4 +66,12 @@ export class ScreenPage {
     }
     return stops;
   }
+
+  async hasHorizontalOverflow(): Promise<boolean> {
+    return this.page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
+    );
+  }
 }
