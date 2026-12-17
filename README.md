@@ -8,7 +8,12 @@
 [![Version](https://img.shields.io/badge/version-0.0.1-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 
-The iOS app at tag [`v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) is the specification.
+## Source of truth
+
+The specification is the RouteReady iOS app at tag [`v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) of [`dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code).
+That tag resolves to commit [`0f6f634876186bf246989ee0448f72d8f867d660`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/0f6f634876186bf246989ee0448f72d8f867d660), released on 2026-12-17.
+Use that exact snapshot, not a later commit on the iOS branch, as the specification.
+
 This repository reproduces its behavior with the same copy, rules, configuration contract, and test identifiers, then adds the browser-only parts: Back and Forward, a 320-pixel viewport, keyboard navigation, and Playwright request interception for configuration fixtures.
 
 ## Status
@@ -115,8 +120,39 @@ npm run test:e2e
 
 The browser install is needed once per machine. The suite builds the site, serves it with `vite preview`, and writes the HTML report to `playwright-report/index.html`.
 
-Useful narrower commands are `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run check:boundaries`, and `npm run test:hooks`.
-The GitHub Actions workflow calls `npm run verify` and `npm run test:e2e` rather than restating their steps.
+The full local command list, including watching the browser, is in [Test commands](#test-commands).
+
+## Test commands
+
+Run these from the repository root after the one-time `npm ci` and `npx playwright install`.
+The normal suite is headless; the watching commands use visible browsers.
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Installs the exact locked dependencies. |
+| `npx playwright install` | Downloads Chromium, Firefox, WebKit, and the phone browser binary once per machine. |
+| `npm run verify` | Fast gate: hook self-tests, boundary self-test and check, ESLint, TypeScript, the 210 unit tests, and the production build. |
+| `npm run test:unit` | Only the 210 Vitest unit tests. |
+| `npm run test:hooks` | Proves every Claude Code hook, including the Bash guard. |
+| `npm run lint` | Strict ESLint with every warning treated as a failure. |
+| `npm run typecheck` | TypeScript with no emit. |
+| `npm run check:boundaries -- --self-test` | Proves the boundary guard detects every rule class. |
+| `npm run check:boundaries` | Checks the layer graph, package rules, raw wire identifiers, domain purity, and view-model ownership. |
+| `npm run build` | Builds the static site into `dist/`. |
+| `npm run test:e2e` | Builds the site, serves it with `vite preview`, and runs all 20 scenarios in all four projects (80 runs), headless. |
+| `npm run verify && npm run test:e2e` | The complete local equivalent of the CI gate. |
+| `npm run test:e2e -- --project=chromium` | Runs all 20 scenarios in Chromium only. Replace `chromium` with `firefox`, `webkit`, or `phone`. |
+| `npm run test:e2e -- --project=chromium tests/e2e/scenarios/OnboardingHappyPath.spec.ts` | Runs one scenario file in one browser. |
+| `npm run test:e2e -- --ui --project=chromium` | Opens Playwright UI mode with the test tree, browser view, time travel, DOM snapshots, console, and network. |
+| `npm run test:e2e -- --headed --project=chromium --workers=1` | Runs all 20 flows in visible Chromium windows, one at a time. |
+| `npm run test:e2e -- --headed --workers=1` | Runs all 80 project runs in visible browser windows, one at a time. |
+| `npm run test:e2e -- --headed --project=chromium --workers=1 tests/e2e/scenarios/OnboardingHappyPath.spec.ts` | Watches one file in a visible browser. |
+| `npm run test:e2e -- --debug --project=chromium` | Opens the Playwright Inspector, pauses for inspection, and uses a headed browser with one worker. |
+| `npm run test:e2e -- --project=chromium --trace on` | Forces a trace for every passing test as well as failures. |
+| `npx playwright show-report` | Opens the latest HTML report locally, including any recorded traces, screenshots, and videos. |
+
+The `--` passes the remaining flags to Playwright after the repository's npm script.
+The Playwright commands build the site first; the config starts `vite preview` on port 4173.
 
 ## Latest Playwright report
 
@@ -137,6 +173,64 @@ For a local report, run `npm run test:e2e` and open `playwright-report/index.htm
 
 Counts are updated in the same commit as the tests that change them.
 The current test pyramid is 210 Vitest unit tests, 20 Playwright scenarios in four projects (80 runs), 17 hook self-checks, and 7 boundary rule classes.
+
+## CI, CD, and releases
+
+The repository has two GitHub Actions workflows:
+
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `main`, pull requests, and manual dispatch.
+  Its `verify` job runs the hook and boundary self-tests, ESLint, TypeScript, the unit tests, and the production build.
+  Its separate `end-to-end` job installs the three Playwright engines and runs all 20 scenarios in four projects.
+  Playwright retries a failed test once in CI only, so a flake is visible in the report.
+  The HTML report, traces, screenshots, and videos are uploaded as workflow artifacts whether the run passes or fails.
+- [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on version tags and manual dispatch.
+  Its `build` job repeats both gates, uploads the Pages artifact, and cannot publish before they pass.
+  Its dependent `deploy` job publishes the site with the GitHub Pages actions.
+  A version tag also creates a GitHub release whose notes come from that version's `CHANGELOG.md` section, with relative links rewritten to the tag.
+  The build and deploy jobs are separate so the Pages artifact is indexed before `deploy-pages` queries it.
+  A failed gate publishes neither the site nor the release.
+
+The workflows have been exercised end to end:
+
+- [CI run `50084097702`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50084097702) passed both jobs for the v0.0.1 release-preparation commit `2740980`, including all 210 unit tests and 80 browser runs.
+- [Deploy run `50081805119`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/runs/50081805119) passed both jobs and published the site.
+- The live URL returns HTTP 200: <https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/>.
+
+### Release v0.0.1
+
+The release is prepared at version `0.0.1`, with the `[0.0.1]` section in [CHANGELOG.md](CHANGELOG.md).
+The tag push is the final release action. Do not tag until CI is green on the exact commit being tagged.
+
+```bash
+git push origin main
+```
+
+Wait for the CI workflow on that commit to pass:
+
+```bash
+gh run list --workflow ci.yml --limit 3
+```
+
+```bash
+gh run watch <ci-run-id>
+```
+
+Then create and push the tag:
+
+```bash
+git tag -a v0.0.1 -m "RouteReady for the web 0.0.1"
+```
+
+```bash
+git push origin v0.0.1
+```
+
+The tag reruns both gates, deploys the tagged build, and creates the GitHub release from the `[0.0.1]` section.
+To deploy the default branch without a release, dispatch the workflow manually:
+
+```bash
+gh workflow run deploy.yml --ref main
+```
 
 ## AI-assisted development workspace
 
