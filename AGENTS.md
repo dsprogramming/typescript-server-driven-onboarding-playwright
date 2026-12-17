@@ -9,7 +9,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 ## Status
 
-Blocks 0 to 3 are implemented: the complete domain, data, and navigation layers exist with their unit tests, including the coordinator, browser-history adapter, stale-callback protection, and completion behavior.
+Blocks 0 to 3 are implemented, and Block 4 is in progress: the complete domain, data, and navigation layers exist, and the screen view models and shared presentation copy are in place.
 The six screens and Playwright suite land in the blocks ahead.
 Update this section as each block lands.
 

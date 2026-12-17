@@ -2,10 +2,7 @@ import { builtInDefinition } from '../../../src/data/repository/BuiltInDefinitio
 import { Decimal } from '../../../src/domain/decimal/Decimal';
 import { OnboardingDefinition } from '../../../src/domain/flow/OnboardingDefinition';
 import { OnboardingFlowValidator } from '../../../src/domain/flow/OnboardingFlowValidator';
-import {
-  StepKind,
-  type OnboardingStep,
-} from '../../../src/domain/flow/OnboardingStep';
+import type { OnboardingStep } from '../../../src/domain/flow/OnboardingStep';
 import { onboardingStepID } from '../../../src/domain/flow/OnboardingStepID';
 import type { OnboardingSession } from '../../../src/domain/flow/OnboardingSession';
 import {
@@ -34,6 +31,7 @@ import type {
 import type { NavigationScreen } from '../../../src/ui/navigation/NavigationScreen';
 import type { NavigationState } from '../../../src/ui/navigation/NavigationState';
 import type { ScreenPresenter } from '../../../src/ui/navigation/ScreenPresenter';
+import { screenIdentifierForStepKind } from '../../../src/ui/presentation/screenIdentifierForStepKind';
 
 const loadingScreenIdentifier = 'onboarding.screen.loading';
 
@@ -65,23 +63,6 @@ export function makeDefinition(prefix = ''): OnboardingDefinition {
   return new OnboardingDefinition(result.value, builtInDefinition.config);
 }
 
-function screenIdentifier(step: OnboardingStep): string {
-  switch (step.kind.type) {
-    case StepKind.Welcome:
-      return AccessibilityID.screen.welcome;
-    case StepKind.TransportMode:
-      return AccessibilityID.screen.transportMode;
-    case StepKind.EquipmentReadiness:
-      return AccessibilityID.screen.equipmentReadiness;
-    case StepKind.ServiceArea:
-      return AccessibilityID.screen.serviceArea;
-    case StepKind.WeeklyHours:
-      return AccessibilityID.screen.weeklyHours;
-    case StepKind.CapacitySummary:
-      return AccessibilityID.screen.capacitySummary;
-  }
-}
-
 export class ScreenFactory {
   readonly built: BuiltScreen[] = [];
   readonly completions: CompletionScreen[] = [];
@@ -100,7 +81,7 @@ export class ScreenFactory {
     navigate,
   ) => {
     const screen: NavigationScreen<string> = {
-      identifier: screenIdentifier(step),
+      identifier: screenIdentifierForStepKind(step.kind),
       content: step.id,
     };
     this.built.push({ step, session, config, screen, finish, navigate });

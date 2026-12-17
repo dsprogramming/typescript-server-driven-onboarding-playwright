@@ -10,7 +10,7 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 170 tests; domain, data, and navigation |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 201 tests; domain, data, navigation, view models, and presentation copy |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
@@ -35,17 +35,17 @@ The table is filled as each block lands, and a comparison is part of the release
 | B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs | Flow validation tests, including empty, count, duplicates, lifecycle, and prerequisites | Covered through B4 | 1 |
 | B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition | Lossless loading, mapping, and atomic fallback tests | Unsupported-version scenario with the valid narrow-hours fixture discarded | 2, 6 |
 | B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping | Flow and wire mapping tests | — | 1, 2 |
-| B6 | A choice step offers Continue only once something is selected | Not yet ported | Two scenarios, transport and service area | 4, 6 |
-| B7 | Every equipment item configured for the transport must be confirmed | Equipment requirement, readiness, and product-configuration tests | Equipment scenario | 1, 4, 6 |
+| B6 | A choice step offers Continue only once something is selected | Choice view-model tests; screen tests pending | Two scenarios, transport and service area | 4, 6 |
+| B7 | Every equipment item configured for the transport must be confirmed | Equipment requirement, readiness, product-configuration, and view-model tests | Equipment scenario | 1, 4, 6 |
 | B8 | Changing transport clears equipment readiness | Flow transport-change test | Transport-change scenario | 1, 6 |
-| B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Weekly-hours bounds and parser tests | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
+| B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Weekly-hours bounds, parser, view-model, and message tests | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
 | B10 | The estimate is hours × base stops per hour × transport × area, computed exactly and rounded down once | Exact-decimal and delivery-capacity tests, including the `0.29 × 100` trap | Exact numbers with arithmetic comments | 1, 6 |
 | B11 | Back, whether the system's or a requested one, rewinds to the visible step and keeps every answer; Start over is such a move to the top | Flow, coordinator, and browser-history tests | System Back, Forward, Start over, and reload scenarios | 3, 6 |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate | Coordinator stale-callback tests | — | 3 |
 | B13 | Finishing the summary replaces the whole stack with the completion screen, which states the estimate and offers no way back, and reports the session once | Coordinator completion tests | Completion, Back from completion, and Plan another week scenarios | 3, 6 |
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Flow restart and coordinator plan-again tests | Plan-another-week scenario | 1, 3, 6 |
 | B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel viewport scenarios | 7 |
-| B16 | Counted copy uses the singular for exactly one | Not yet ported | — | 4 |
+| B16 | Counted copy uses the singular for exactly one | Counted-noun tests for numbers and bigints | — | 4 |
 | B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Browser-history adapter and coordinator tests | Exercised by every scenario | 3, 6 |
 | B18 | Only automation replaces a configuration section, through the same validation | Not yet ported | Every fixture scenario | 2, 6 |
 

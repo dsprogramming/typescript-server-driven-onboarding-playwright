@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Flow and configuration mapping from wire identifiers, the compiled built-in fallback, the deployed `flow.json` and `config.json`, a site resource loader, the onboarding definition repository, and the domain load use case, covered by 20 tests; the data layer is complete.
 - The browser-history seam and adapter, including entry validation, replace, push, move, popstate reporting, and subscriptions, covered by 4 tests.
 - The onboarding coordinator, completion flow, stale callbacks, browser Back and Forward alignment, Start over, reload, and Plan another week over browser history, covered by 23 tests; the navigation layer is complete.
+- The choice, equipment-readiness, and weekly-hours view models; transport, service-area, equipment, counted-noun, and weekly-hours error copy mappings; and the shared step-to-screen identity mapping, covered by 31 tests.
 - An executable boundary guard that checks the layer graph, package imports from source, raw wire identifiers outside `data`, and browser or Node globals in `domain`, with a self-test that proves each rule class.
 - A Claude Code workspace with four skills, five agents, six commands, three tested hooks, and permissions that ask before package-manager installs.
 - Recorded decisions D1 to D20, the architecture and configuration documents, the B1 to B18 web test table, a Definition of Done, an AI workflow document, and this README.
