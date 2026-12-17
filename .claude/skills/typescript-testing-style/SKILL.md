@@ -19,10 +19,13 @@ describe('Onboarding flow', () => {
   it('clears incompatible equipment readiness when transport changes', () => {
     const flow = flowWithBicycleReadiness();
 
-    flow.rewindTo(1);
-    flow.advanceWith({ kind: 'transport', value: 'car' });
+    flow.moveTo(1);
+    flow.advanceWith({
+      kind: StepOutputKind.TransportMode,
+      value: TransportMode.Car,
+    });
 
-    expect(flow.session.transportMode).toBe('car');
+    expect(flow.session.transportMode).toBe(TransportMode.Car);
     expect(flow.session.equipmentReadiness).toBeNull();
   });
 });

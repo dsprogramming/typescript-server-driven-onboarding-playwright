@@ -2,6 +2,7 @@ import { Decimal } from '../../../src/domain/decimal/Decimal';
 import { CapacityConfiguration } from '../../../src/domain/models/CapacityConfiguration';
 import { EquipmentConfiguration } from '../../../src/domain/models/EquipmentConfiguration';
 import { EquipmentItem } from '../../../src/domain/models/EquipmentItem';
+import { EquipmentReadiness } from '../../../src/domain/models/EquipmentReadiness';
 import { OnboardingConfig } from '../../../src/domain/models/OnboardingConfig';
 import { ServiceArea } from '../../../src/domain/models/ServiceArea';
 import { TransportMode } from '../../../src/domain/models/TransportMode';
@@ -61,6 +62,23 @@ export function equipmentConfiguration(): EquipmentConfiguration {
     throw new Error('The test equipment fixture is not valid.');
   }
   return configuration;
+}
+
+export function equipmentReadiness(
+  transportMode: TransportMode,
+): EquipmentReadiness {
+  const configuration = equipmentConfiguration();
+  const readiness = EquipmentReadiness.create(
+    transportMode,
+    new Set(configuration.itemsFor(transportMode)),
+    configuration,
+  );
+  if (readiness === null) {
+    throw new Error(
+      `The test readiness fixture for ${transportMode} is not valid.`,
+    );
+  }
+  return readiness;
 }
 
 export function capacityConfiguration(

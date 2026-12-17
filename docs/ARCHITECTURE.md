@@ -27,7 +27,7 @@ composition
 `domain` has no dependency on the browser, the DOM, Node, configuration files, or the application lifecycle.
 `data` cannot construct screens, and `ui` cannot decode transport payloads.
 
-The application shell is still minimal; the domain now has its option, decimal, weekly-hours, equipment, and capacity rules, and the layers and their rules are filled in through Block 4.
+The domain is complete; the data, navigation, and UI layers follow through Block 4.
 
 ## Configuration loading
 

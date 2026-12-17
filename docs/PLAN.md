@@ -276,7 +276,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | Block | Scope | Status |
 |---|---|---|
 | 0 | Repository, toolchain, boundary guard, Claude workspace, decisions, documentation, CI for the fast gate | Implemented |
-| 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | In progress |
+| 1 | Domain: steps, session, flow, validation, decimals, capacity, weekly-hours parsing | Implemented |
 | 2 | Data: DTOs, lossless JSON numbers, mapping, validation, loading, built-in fallback, iOS resources | Not started |
 | 3 | Navigation seam, history adapter, coordinator, stale-callback protection, completion | Not started |
 | 4 | Design system and the six screens, with view models | Not started |

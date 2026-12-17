@@ -10,7 +10,7 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 77 tests; domain rules |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 90 tests; domain rules |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
@@ -31,19 +31,19 @@ The table is filled as each block lands, and a comparison is part of the release
 | ID | Behavior | Web unit coverage | Web end-to-end coverage | Block |
 |---|---|---|---|---|
 | B1 | A loading screen shows at once; the loaded flow then starts at Welcome | Not yet ported | Every scenario starts here | 3, 4 |
-| B2 | Configuration may reorder the middle steps | Not yet ported | Reorder scenario through `page.route` | 1, 2, 6 |
-| B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs | Not yet ported | Covered through B4 | 1 |
+| B2 | Configuration may reorder the middle steps | Flow reorder validation test | Reorder scenario through `page.route` | 1, 2, 6 |
+| B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs | Flow validation tests, including empty, count, duplicates, lifecycle, and prerequisites | Covered through B4 | 1 |
 | B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition | Not yet ported | Unsupported-version scenario with the valid narrow-hours fixture discarded | 2, 6 |
 | B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping | Not yet ported | — | 1, 2 |
 | B6 | A choice step offers Continue only once something is selected | Not yet ported | Two scenarios, transport and service area | 4, 6 |
 | B7 | Every equipment item configured for the transport must be confirmed | Equipment requirement, readiness, and product-configuration tests | Equipment scenario | 1, 4, 6 |
-| B8 | Changing transport clears equipment readiness | Not yet ported | Transport-change scenario | 1, 6 |
+| B8 | Changing transport clears equipment readiness | Flow transport-change test | Transport-change scenario | 1, 6 |
 | B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Weekly-hours bounds and parser tests | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
 | B10 | The estimate is hours × base stops per hour × transport × area, computed exactly and rounded down once | Exact-decimal and delivery-capacity tests, including the `0.29 × 100` trap | Exact numbers with arithmetic comments | 1, 6 |
-| B11 | Back, whether the system's or a requested one, rewinds to the visible step and keeps every answer; Start over is such a move to the top | Not yet ported | System Back, Forward, Start over, and reload scenarios | 3, 6 |
+| B11 | Back, whether the system's or a requested one, rewinds to the visible step and keeps every answer; Start over is such a move to the top | Flow rewind and forward tests; browser-history tests pending | System Back, Forward, Start over, and reload scenarios | 3, 6 |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate | Not yet ported | — | 3 |
 | B13 | Finishing the summary replaces the whole stack with the completion screen, which states the estimate and offers no way back, and reports the session once | Not yet ported | Completion, Back from completion, and Plan another week scenarios | 3, 6 |
-| B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Not yet ported | Plan-another-week scenario | 1, 3, 6 |
+| B14 | Planning another week starts at Welcome with no answers, once per tap, and not at all after the coordinator stops | Flow restart test; coordinator tests pending | Plan-another-week scenario | 1, 3, 6 |
 | B15 | Every screen scrolls instead of compressing, and keeps its action reachable, at accessibility text sizes | — | 200-percent zoom and 320-pixel viewport scenarios | 7 |
 | B16 | Counted copy uses the singular for exactly one | Not yet ported | — | 4 |
 | B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Not yet ported | Exercised by every scenario | 3, 6 |
