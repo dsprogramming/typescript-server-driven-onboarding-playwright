@@ -7,9 +7,9 @@ This repository reproduces its behavior with the same copy, rules, configuration
 
 ## Status
 
-**Blocks 0 to 2 are complete; Block 3 is in progress.**
-The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain and data layers are implemented with 143 unit tests.
-The browser-history seam and adapter now exist; the coordinator follows. The six screens land in Block 4, the Playwright suite in Blocks 5 to 7, and the Pages deployment in Block 8.
+**Blocks 0 to 3 are complete; Block 4 is next.**
+The repository, TypeScript toolchain, boundary guard, documented decisions, Claude Code workspace, and CI job exist, and the complete domain, data, and navigation layers are implemented with 170 unit tests.
+The six screens land in Block 4, the Playwright suite in Blocks 5 to 7, and the Pages deployment in Block 8.
 The live demo is not deployed yet; the intended URL is `https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/`.
 
 ## What this repository will prove
@@ -118,7 +118,7 @@ The GitHub Actions workflow calls `npm run verify` rather than restating its ste
 | Hook self-tests | `npm run test:hooks` | 17 checks, passing |
 | Boundary guard | `npm run check:boundaries -- --self-test` then `npm run check:boundaries` | Six rule classes proved; real tree clear |
 | Lint and types | `npm run lint`, `npm run typecheck` | Passing |
-| Unit tests | `npm run test:unit` | 147 tests across domain, data, and navigation |
+| Unit tests | `npm run test:unit` | 170 tests across domain, data, and navigation |
 | End-to-end tests | `npm run test:e2e` | Zero scenarios; Block 5 adds the first |
 | Build | `npm run build` | Passing |
 
@@ -153,7 +153,7 @@ This section stays honest at every block.
 
 | Gap | Disposition |
 |---|---|
-| The browser navigation, six screens, and completion screen do not exist yet | Blocks 3 to 4 |
+| The six screens and completion view do not exist yet | Block 4 |
 | The Playwright suite, cross-browser CI, and reports do not exist yet | Blocks 5 to 7 |
 | Accessibility coverage for zoom, 320-pixel viewport, keyboard, and focus | Block 7 |
 | No published demo or Pages workflow | Block 8 |
