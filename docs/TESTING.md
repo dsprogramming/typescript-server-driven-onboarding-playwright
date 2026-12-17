@@ -10,7 +10,7 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 34 tests; exact decimal first |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 59 tests; decimal and weekly hours |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e` | 0 scenarios; Block 5 adds the first |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 6 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
@@ -38,7 +38,7 @@ The table is filled as each block lands, and a comparison is part of the release
 | B6 | A choice step offers Continue only once something is selected | Not yet ported | Two scenarios, transport and service area | 4, 6 |
 | B7 | Every equipment item configured for the transport must be confirmed | Not yet ported | Equipment scenario | 1, 4, 6 |
 | B8 | Changing transport clears equipment readiness | Not yet ported | Transport-change scenario | 1, 6 |
-| B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Not yet ported | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
+| B9 | Weekly hours accept a point or a comma and must fall within the configured bounds | Weekly-hours bounds and parser tests | Below-minimum, above-maximum, fractional, and configured-bound scenarios | 1, 4, 6 |
 | B10 | The estimate is hours × base stops per hour × transport × area, computed exactly and rounded down once | Not yet ported | Exact numbers with arithmetic comments | 1, 6 |
 | B11 | Back, whether the system's or a requested one, rewinds to the visible step and keeps every answer; Start over is such a move to the top | Not yet ported | System Back, Forward, Start over, and reload scenarios | 3, 6 |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate | Not yet ported | — | 3 |
