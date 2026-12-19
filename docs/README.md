@@ -20,7 +20,7 @@ Start with whichever question you actually have.
 
 The product overview, the Playwright framework, and the quick start live in the [repository README](../README.md).
 The rules an agent has to follow live in [AGENTS.md](../AGENTS.md).
-The iOS app at [tag `v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) is the behavioral specification.
+The iOS app at [tag `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2) is the behavioral specification.
 
 ## The documents
 
@@ -57,7 +57,7 @@ How project instructions, skills, agents, commands, hooks, permissions, and veri
 
 ### [DELIVERY.md](DELIVERY.md)
 
-The runbook for the CI and deploy workflows, where the Playwright reports are, the first-time GitHub Pages setup, the release steps, the v0.0.1 evidence, and troubleshooting.
+The runbook for the CI and deploy workflows, where the Playwright reports are, the first-time GitHub Pages setup, the release steps, the v0.0.2 evidence, and troubleshooting.
 
 ### [REVIEW-TODO.md](REVIEW-TODO.md)
 

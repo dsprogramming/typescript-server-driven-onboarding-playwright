@@ -35,14 +35,14 @@ Five task-specific agents live in `.claude/agents/`:
 
 - [`architecture-guard`](../.claude/agents/architecture-guard.md) reviews layer boundaries, package usage, raw-wire containment, and the product-flow contracts. It has Bash only to run read-only checks, and its instructions forbid writes.
 - [`decision-auditor`](../.claude/agents/decision-auditor.md) compares proposals with recorded decisions and revisit triggers, with read and search tools only.
-- [`parity-auditor`](../.claude/agents/parity-auditor.md) compares the web B1 to B18 table with the iOS table at tag `v0.0.1` and reports gaps.
+- [`parity-auditor`](../.claude/agents/parity-auditor.md) compares the web B1 to B18 table with the iOS table at tag `v0.0.2` and reports gaps.
 - [`unit-test-writer`](../.claude/agents/unit-test-writer.md) writes Vitest tests through the domain, data, and UI seams.
 - [`e2e-test-writer`](../.claude/agents/e2e-test-writer.md) writes Playwright scenarios through the scenario, step, and page layers, and is not done until the suite passes.
 
 The three reviewers report and the two writers write, so a finding and its fix are never the same agent's unchecked decision.
 
 The iOS specification is the constraint the parity auditor checks against.
-It reads a sibling checkout at `../RouteReady` when one exists (using the tag `v0.0.1`), and otherwise asks the person for the iOS `docs/TESTING.md` rather than guessing.
+It reads a sibling checkout at `../RouteReady` when one exists (using the tag `v0.0.2`), and otherwise asks the person for the iOS `docs/TESTING.md` rather than guessing.
 
 ## 4. Commands
 

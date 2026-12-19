@@ -3,14 +3,14 @@
 These are the rules for any coding agent working in this repository, whichever tool runs it.
 Claude Code reads them through [CLAUDE.md](CLAUDE.md), which imports this file and adds only what is specific to Claude Code.
 
-RouteReady for the web is a one-to-one TypeScript port of the RouteReady iOS app at tag `v0.0.1` of [the iOS repository](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1).
+RouteReady for the web is a one-to-one TypeScript port of the RouteReady iOS app at tag `v0.0.2` of [the iOS repository](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2).
 It is a six-step, configuration-driven onboarding flow for independent couriers, followed by a completion screen, and it estimates weekly delivery stops from transport, equipment, service area, and weekly hours.
 It is published as a static site on GitHub Pages and covered end to end by Playwright.
 
 ## Status
 
 Blocks 0 to 9 are implemented: the complete domain, data, UI, and composition layers exist, all 15 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, and the app is live on GitHub Pages.
-Release v0.0.1 is tagged and published.
+Release v0.0.2 is tagged and published.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.
@@ -36,7 +36,7 @@ The shared Claude Code policy is the `sandbox` block in `.claude/settings.json`;
 
 ## Specification
 
-- The iOS app at tag `v0.0.1` is the specification; later iOS commits are not.
+- The iOS app at tag `v0.0.2` is the specification; later iOS commits are not.
 - Behavior IDs B1 to B18 come from the iOS `docs/TESTING.md` and keep their meaning here.
 - Copy, rules, the estimate, the configuration contract, and the test identifiers match iOS exactly.
 - Every deliberate difference from iOS is a recorded decision in [docs/PLAN.md](docs/PLAN.md), never a silent choice.
@@ -165,4 +165,4 @@ A reviewer's agent can check the repository's claims without changing anything:
 1. Run `npm run verify`, then `npm run test:e2e` once the suite exists.
 2. Compare the counts and statuses in `README.md` and `docs/TESTING.md` with what those runs printed.
 3. Pick behaviors from the table in `docs/TESTING.md` and confirm that the named tests assert them.
-4. Check the decisions in `docs/PLAN.md` against the source layers and the iOS specification at tag `v0.0.1`.
+4. Check the decisions in `docs/PLAN.md` against the source layers and the iOS specification at tag `v0.0.2`.

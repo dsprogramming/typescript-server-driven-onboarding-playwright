@@ -2,11 +2,11 @@
 description: Compare the RouteReady web behavior table with the iOS specification and report every gap
 ---
 
-Check parity with the RouteReady iOS app at tag `v0.0.1`.
+Check parity with the RouteReady iOS app at tag `v0.0.2`.
 
 1. Read the web behavior table in `docs/TESTING.md`.
-2. Locate the iOS `docs/TESTING.md` at tag `v0.0.1`:
-   - if a sibling checkout exists at `../RouteReady`, read it read-only with `git -C ../RouteReady show v0.0.1:docs/TESTING.md`;
+2. Locate the iOS `docs/TESTING.md` at tag `v0.0.2`:
+   - if a sibling checkout exists at `../RouteReady`, read it read-only with `git -C ../RouteReady show v0.0.2:docs/TESTING.md`;
    - otherwise ask the person for the file and stop.
 3. Compare every B1 to B18 row:
    - the ID and behavior,

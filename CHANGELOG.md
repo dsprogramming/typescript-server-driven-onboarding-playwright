@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.0.2] — 2026-12-19
+
 ### Added
 
 - A `docs/REVIEW-TODO.md` backlog records the four open review findings with severity and acceptance criteria, and the `/fix-review` command takes the first open finding, a named one, or a whole severity group.

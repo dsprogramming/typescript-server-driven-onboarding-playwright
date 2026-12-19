@@ -4,7 +4,7 @@
 
 ### A documentation-driven Playwright framework, built with a governed AI agent
 
-A one-to-one TypeScript port of the [RouteReady iOS app](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) at tag `v0.0.1`.<br/>
+A one-to-one TypeScript port of the [RouteReady iOS app](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2) at tag `v0.0.2`.<br/>
 The iOS documentation is the specification: each of its 18 documented behaviors maps to the tests that prove it here.<br/>
 Same rules, same copy, same test identifiers, same configuration files: a second platform and a second test framework against one written spec.
 
@@ -12,12 +12,12 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 **[Behavior → test map](docs/TESTING.md#2-behavior-coverage)** ·
 **[Playwright framework](#the-playwright-framework)** ·
 **[AI workflow](#ai-assisted-engineering)** ·
-**[iOS specification](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1)**
+**[iOS specification](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2)**
 
 [![CI](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml)
 [![Deploy](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml)
-[![Playwright](https://img.shields.io/badge/Playwright-80%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#results)
-[![iOS specification](https://img.shields.io/badge/iOS%20spec-v0.0.1-blue?logo=apple)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1)
+[![Playwright](https://img.shields.io/badge/Playwright-84%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#results)
+[![iOS specification](https://img.shields.io/badge/iOS%20spec-v0.0.2-blue?logo=apple)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-agent%20config%20in%20Git-D97757)](#ai-assisted-engineering)
 [![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](#architecture-and-stack)
 [![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
@@ -26,7 +26,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 ## At a glance
 
-- **Documentation first.** 18 behaviors (B1 to B18) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.1/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
+- **Documentation first.** 18 behaviors (B1 to B18) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
 - **Playwright across engines.** 21 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 84 runs on every push, with traces, screenshots, and videos on failure.
 - **A layered harness.** Scenarios read like a courier's story; steps hold the vocabulary; pages hold the locators; fixtures inject configuration through `page.route`, never through a test hook in production code.
 - **Exact results.** Every estimate is asserted as a number, with its arithmetic in a comment beside it, against the same production build that is deployed.
@@ -55,15 +55,15 @@ It walks a courier through Welcome, transport, equipment, service area, weekly h
 The product was first built for iOS in SwiftUI and UIKit, with Swift unit tests and a UI-test suite.
 This repository ports it to the browser in strict TypeScript, with Playwright, and changes nothing about what the product does.
 
-**The source of truth is the iOS release `v0.0.1` as its documentation writes it down**: the behavior contract B1 to B18, the configuration contract, the copy, and the test identifiers.
+**The source of truth is the iOS release `v0.0.2` as its documentation writes it down**: the behavior contract B1 to B18, the configuration contract, the copy, and the test identifiers.
 The web port is built and tested against those documents; a later iOS commit is not part of the specification.
 
 | Role | Exact reference |
 |---|---|
-| Specification | [iOS repository at tag `v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1), commit [`0f6f634`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/0f6f634876186bf246989ee0448f72d8f867d660) |
-| Behavior contract | [iOS `docs/TESTING.md` at `v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.1/docs/TESTING.md): behavior IDs, scenarios, and coverage |
-| Product and architecture | [iOS `README.md` at `v0.0.1`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.1/README.md) |
-| Web implementation | This repository at [`v0.0.1`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.1) |
+| Specification | [iOS repository at tag `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2), commit [`928daea`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/928daea36764587d212706dd91d17451ac7dbf2e) |
+| Behavior contract | [iOS `docs/TESTING.md` at `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md): behavior IDs, scenarios, and coverage |
+| Product and architecture | [iOS `README.md` at `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/README.md) |
+| Web implementation | This repository at [`v0.0.2`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.2) |
 
 What carries over unchanged:
 
@@ -84,7 +84,7 @@ Every test in this repository starts from a documented behavior, not from the co
 
 ```mermaid
 flowchart LR
-    spec["iOS v0.0.1<br/>docs/TESTING.md"] -->|"B1 … B18"| table["Web behavior table<br/>docs/TESTING.md"]
+    spec["iOS v0.0.2<br/>docs/TESTING.md"] -->|"B1 … B18"| table["Web behavior table<br/>docs/TESTING.md"]
     table --> unit["Vitest<br/>rules, mapping, navigation"]
     table --> e2e["Playwright<br/>courier scenarios"]
     unit --> gate["CI gate<br/>verify + end-to-end"]
@@ -332,7 +332,7 @@ CI runs headless; the HTML report, with its traces, screenshots, and videos, is 
 
 This is the one place the counts are kept; the [CI badge](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml) shows the live status.
 
-| Layer | Framework | Size | Result at `v0.0.1` |
+| Layer | Framework | Size | Result at `v0.0.2` |
 |---|---|---|---|
 | End-to-end flow | Playwright | 21 tests in 6 spec files × 4 projects = **84 runs** | Passing |
 | Domain, data, and UI logic | Vitest | **210 tests** | Passing |
@@ -340,7 +340,7 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 | Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |
 
-Release [`v0.0.1`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.1) was published on 2026-12-17 only after its tag run passed every gate.
+Release [`v0.0.2`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.2) was published on 2026-12-19 only after its tag run passed every gate.
 The CI runs, the deployment history, and the release runbook are in [docs/DELIVERY.md](docs/DELIVERY.md).
 
 Coverage percentage is deliberately not a target ([D12](docs/PLAN.md#d12--testing)): the behavior table is the measure.
@@ -404,7 +404,7 @@ What is not covered is listed here rather than hidden.
 
 ## Author
 
-Built by [@dsprogramming](https://github.com/dsprogramming), who also built the [iOS specification](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.1) it ports.
+Built by [@dsprogramming](https://github.com/dsprogramming), who also built the [iOS specification](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2) it ports.
 The two repositories are meant to be read together: one documented product, two platforms, two test frameworks.
 
 The approach behind both is written up in the author's [Mobile Team Handbook](https://github.com/dsprogramming/mobile-team-handbook): one specification shared by every client and adapted only where a platform differs, automated tests for iOS, Android, and the web, and AI-assisted development with checks that check themselves.

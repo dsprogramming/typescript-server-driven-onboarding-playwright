@@ -2,7 +2,7 @@
 
 This document records the current design so future changes do not silently replace earlier trade-offs.
 
-The iOS app at tag `v0.0.1` is the behavioral specification.
+The iOS app at tag `v0.0.2` is the behavioral specification.
 Most decisions below are the web counterpart of an iOS decision, with the differences called out where the browser needs a different answer.
 
 ## 1. Decisions

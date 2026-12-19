@@ -99,7 +99,7 @@
 - [ ] The README explains how to open the latest Playwright report.
 - [ ] `CHANGELOG.md` has a release section that matches the tag.
 - [ ] Counts in README and this document match the last runs.
-- [ ] Release `v0.0.1` is tagged, the live demo works, and the iOS behavior table maps row for row.
+- [ ] Release `v0.0.2` is tagged, the live demo works, and the iOS behavior table maps row for row.
 
 ## Release-readiness check
 

@@ -1,6 +1,6 @@
 # Configuration
 
-The web app uses the same versioned configuration contract as the iOS app at tag `v0.0.1`.
+The web app uses the same versioned configuration contract as the iOS app at tag `v0.0.2`.
 Two static files, `flow.json` and `config.json`, are deployed with the site and fetched at start-up.
 There is no backend and no credentials.
 

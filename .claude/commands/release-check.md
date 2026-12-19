@@ -1,5 +1,5 @@
 ---
-description: Check that RouteReady web is ready to be tagged as a release and print the tag command without running it (usage — /release-check 0.0.1)
+description: Check that RouteReady web is ready to be tagged as a release and print the tag command without running it (usage — /release-check 0.0.2)
 ---
 
 Check release readiness for version $ARGUMENTS.
