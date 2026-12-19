@@ -384,6 +384,7 @@ The working examples are [`ci.yml`](.github/workflows/ci.yml), [`deploy.yml`](.g
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
 | [docs/DELIVERY.md](docs/DELIVERY.md) | CI, reports, GitHub Pages setup, releases, and troubleshooting |
 | [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | The review backlog, with acceptance criteria and resolution per finding |
+| [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | What is exposed, who might attack it, and what protects the public site |
 | [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | What has to be true before each block is done |
 | [CHANGELOG.md](CHANGELOG.md) | What each version contains |
 

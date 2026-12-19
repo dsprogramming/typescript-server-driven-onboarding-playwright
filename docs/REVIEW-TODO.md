@@ -12,7 +12,7 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 |---|---|---|---|
 | R1 | Put the data policy and a Bash sandbox into the agent rules | Blocker | Done |
 | R2 | Audit accessibility with axe on every screen | Serious | Done |
-| R3 | Add a Content Security Policy and a threat model | Minor | Open |
+| R3 | Add a Content Security Policy and a threat model | Minor | Done |
 | R4 | Attest the provenance of the built site | Minor | Open |
 
 ---
@@ -71,6 +71,8 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 - `docs/THREAT-MODEL.md` covers the static site with no backend or personal data, the threats of dependency substitution, workflow substitution, and XSS through configuration data, and what closes each.
 
 **Verification.** `npm run build`, preview the built site and read the console, then `npm run test:e2e`.
+
+**Resolution.** [index.html](../index.html) carries the meta Content Security Policy, and the built site loads in Chromium with no console or CSP violations. [THREAT-MODEL.md](THREAT-MODEL.md) records the assets, attackers, controls, and remaining risks in the handbook template.
 
 ---
 

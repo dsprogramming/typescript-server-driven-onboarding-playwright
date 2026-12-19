@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Added a `Content-Security-Policy` meta tag to `index.html` and a one-page threat model covering dependency and workflow substitution and XSS through configuration data.
 - Added an axe WCAG 2.1 AA audit of every screen to the Playwright suite and made the contrast tokens pass it; `@axe-core/playwright` is a test-only dependency under D21.
 - The agent rules carry the data policy and a sandbox block in the Claude settings, with the npm registry as the only allowed network host; the hook self-test now checks those settings.
 - Workflow actions are pinned to the full commit SHA of their release, and Dependabot checks `github-actions` and npm weekly, grouping development dependencies into one pull request.

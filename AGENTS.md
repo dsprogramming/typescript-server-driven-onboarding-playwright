@@ -155,6 +155,7 @@ Read the matching guide before starting the task.
 | [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and per-block acceptance criteria |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
 | [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | Review findings with acceptance criteria |
+| [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | What the public site exposes, who might attack it, and the controls |
 | [docs/DELIVERY.md](docs/DELIVERY.md) | CI, reports, GitHub Pages setup, releases, and troubleshooting |
 
 ## Reviewing this repository

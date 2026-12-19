@@ -1,6 +1,6 @@
 # Documentation index
 
-Nine documents, including this one. Each answers a different question, and none repeats another.
+Ten documents, including this one. Each answers a different question, and none repeats another.
 
 Start with whichever question you actually have.
 
@@ -16,6 +16,7 @@ Start with whichever question you actually have.
 | How the agent workspace and the scripts fit together | [AI-WORKFLOW.md](AI-WORKFLOW.md) |
 | How CI, reports, Pages, and releases are operated | [DELIVERY.md](DELIVERY.md) |
 | What a review found, and whether it was closed | [REVIEW-TODO.md](REVIEW-TODO.md) |
+| What can go wrong on the public site, and what protects it | [THREAT-MODEL.md](THREAT-MODEL.md) |
 
 The product overview, the Playwright framework, and the quick start live in the [repository README](../README.md).
 The rules an agent has to follow live in [AGENTS.md](../AGENTS.md).
@@ -61,3 +62,7 @@ The runbook for the CI and deploy workflows, where the Playwright reports are, t
 ### [REVIEW-TODO.md](REVIEW-TODO.md)
 
 The backlog of government-readiness review findings, each with a severity, acceptance criteria, and its resolution. It exists so findings survive the conversation that produced them.
+
+### [THREAT-MODEL.md](THREAT-MODEL.md)
+
+The one-page threat model for the public static site: what is exposed, the assets, who might attack and how, the controls in place, and the risks the repository owner accepts.
