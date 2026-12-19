@@ -1,6 +1,6 @@
 # Review follow-up tasks
 
-This backlog records the findings of the government-readiness review of 2026-12-19 (R1–R4). It exists so the findings survive the conversation that produced them.
+This backlog records the findings of the government-readiness review of 2026-12-19 (R1–R4) and the follow-ups found while releasing v0.0.2 (R5–R7). It exists so the findings survive the conversation that produced them.
 
 Each task is independently shippable. Run one with `/fix-review R1`, run `/fix-review` with no argument to take the first open task in this table, or run `/fix-review all` to work through the highest remaining severity group in one pass.
 
@@ -14,6 +14,9 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 | R2 | Audit accessibility with axe on every screen | Serious | Done |
 | R3 | Add a Content Security Policy and a threat model | Minor | Done |
 | R4 | Attest the provenance of the built site | Minor | Done |
+| R5 | Grant `pages: write` only to the deploy job | Minor | Open |
+| R6 | Fix the failing Dependabot dev-dependencies update | Serious | Open |
+| R7 | Apply the repository security settings and add `SECURITY.md` | Serious | Deferred |
 
 ---
 
@@ -91,3 +94,47 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 **Verification.** Read the workflow; run the verification command on an attested release artifact from GitHub Actions.
 
 **Resolution.** The `build` job in [deploy.yml](../.github/workflows/deploy.yml) now attests `dist/**` with `actions/attest-build-provenance` pinned to v4.2.2, and grants `attestations: write` only to that job. [DELIVERY.md](DELIVERY.md#build-provenance) explains the `gh attestation verify` command, and the threat model records the control.
+
+## R5 — Grant `pages: write` only to the deploy job
+
+**Problem.** In [deploy.yml](../.github/workflows/deploy.yml) the workflow-level `permissions` block and the `build` job both grant `pages: write`, although only the `deploy` job publishes to Pages.
+
+**Why it matters.** The `build` job runs `npm ci`, the tests and third-party code, so a compromised dependency there could publish to Pages; least privilege keeps that write in the one job that needs it.
+
+**Acceptance.**
+
+- The workflow-level block grants only `contents: read`.
+- The `build` job keeps `contents: read`, `id-token: write`, `attestations: write` and `artifact-metadata: write`, without `pages: write`.
+- The `deploy` job alone has `pages: write` and `id-token: write`.
+
+**Verification.** Read the workflow; run `gh workflow run deploy.yml --ref main` and check that both jobs pass.
+
+## R6 — Fix the failing Dependabot dev-dependencies update
+
+**Problem.** The Dependabot pull request that bumps the dev-dependencies group fails CI, so the update cannot be merged.
+
+**Why it matters.** An update that stays red blocks every later dev-dependency update in the same group, and the pinned tools age without review.
+
+**Acceptance.**
+
+- The cause of the CI failure is found in the run log and recorded here.
+- The code or configuration is fixed so the bumped versions pass `npm run verify` and `npm run test:e2e`, or a version is held back with a reason in `.github/dependabot.yml`.
+- The pull request is merged or closed with a comment that says why.
+
+**Verification.** CI is green on the Dependabot branch, or the held-back version and its reason are in the Dependabot configuration.
+
+## R7 — Apply the repository security settings and add `SECURITY.md`
+
+**Problem.** The repository has no `SECURITY.md`, no ruleset that requires the CI gate on `main`, and no record that Dependabot alerts, secret scanning and private vulnerability reporting are on.
+
+**Why it matters.** Without them a direct push can skip CI, and a reporter has no private channel; a reviewer reads both as missing controls.
+
+**Acceptance.**
+
+- `SECURITY.md` says how to report a vulnerability privately and which versions are supported.
+- A branch ruleset on `main` requires the CI gate, blocks force pushes and deletion, and requires a pull request.
+- Dependabot alerts, secret scanning with push protection and private vulnerability reporting are on.
+
+**Verification.** Read `SECURITY.md`; check the ruleset and the security settings with `gh api` GET requests.
+
+Deferred by the owner's decision: the GitHub settings are applied later, together with the other repositories.
