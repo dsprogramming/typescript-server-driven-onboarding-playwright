@@ -243,7 +243,8 @@ Follow the iOS CI pattern: workflows call the repository's own npm scripts rathe
 - The workflow uploads the Playwright report, traces, screenshots, and videos as artifacts whatever the result.
 - `deploy.yml`, added in Block 8, runs on a version tag and on manual dispatch, repeats the gate, and publishes the built site with the GitHub Pages actions only after the gate passes. Its build and deploy jobs are separate so the Pages artifact is indexed before the deploy action queries it. A tag also gets a GitHub release whose notes come from that version's section of `CHANGELOG.md`; a failed gate publishes nothing.
 - The `github-pages` environment must allow the release tag pattern (`v*`) as well as `main`; that is repository environment protection, not a workflow change. The first tag deployment was blocked until the tag policy was added.
-- Action majors are pinned and were checked against current releases when the workflow was written: `actions/checkout@v7`, `actions/setup-node@v6`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
+- Actions are pinned to the full commit SHA of each major release, with the major in a comment: the six pins cover `actions/checkout@v7`, `actions/setup-node@v6`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
+  `.github/dependabot.yml` asks Dependabot for weekly `github-actions` and npm updates, grouping the development dependencies into one npm pull request.
 - Node comes from `.nvmrc`. Vite's `base` matches the proposed repository name, `typescript-server-driven-onboarding-playwright`.
 - Playwright retries a failed test once in CI only, so a flake is visible in the report.
 - The README carries the live demo link and the CI and Pages badges; [DELIVERY.md](DELIVERY.md) says how to open the latest report and operate the pipeline.

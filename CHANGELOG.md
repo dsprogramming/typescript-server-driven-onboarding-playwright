@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Workflow actions are pinned to the full commit SHA of their release, and Dependabot checks `github-actions` and npm weekly, grouping development dependencies into one pull request.
 - Rewrote the README as a showcase: a documentation-driven Playwright pitch, the iOS specification and the contracts that carry over, the path from a documented behavior to its tests, the Playwright layers with real scenario code, the governed AI workflow, one results table, a reusable harness checklist, known gaps, and the author.
 - Linked the author's Mobile Team Handbook as the source of the method: one platform-neutral specification adapted only where a platform differs, shared scenarios, fixtures, and identifiers for the web, and the six agent mechanisms of its AI chapter.
 - Moved the CI, reports, GitHub Pages setup, release runbook, v0.0.1 evidence, and troubleshooting from the README into the new docs/DELIVERY.md.

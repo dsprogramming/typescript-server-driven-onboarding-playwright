@@ -27,7 +27,9 @@ The deploy workflow's `build` job runs both gates again before it uploads the Pa
 A failed gate stops before any Pages publish or release.
 
 The workflows call the repository's own scripts rather than restating the steps, so a green CI run means what a green local run means.
-The action versions are pinned in the workflow files.
+Every action is pinned to the full commit SHA of its release, with the major version in a comment (`uses: actions/checkout@<sha> # v7`).
+`.github/dependabot.yml` asks Dependabot for weekly `github-actions` and npm updates, grouping npm development dependencies into one pull request.
+Resolve an action tag to its commit with `gh api repos/actions/checkout/commits/v7 --jq .sha`.
 
 ### Permissions and artifacts
 
