@@ -1,6 +1,6 @@
 # Documentation index
 
-Eight documents, including this one. Each answers a different question, and none repeats another.
+Nine documents, including this one. Each answers a different question, and none repeats another.
 
 Start with whichever question you actually have.
 
@@ -15,6 +15,7 @@ Start with whichever question you actually have.
 | What has to be true before work is called done | [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md) |
 | How the agent workspace and the scripts fit together | [AI-WORKFLOW.md](AI-WORKFLOW.md) |
 | How CI, reports, Pages, and releases are operated | [DELIVERY.md](DELIVERY.md) |
+| What a review found, and whether it was closed | [REVIEW-TODO.md](REVIEW-TODO.md) |
 
 The product overview, the Playwright framework, and the quick start live in the [repository README](../README.md).
 The rules an agent has to follow live in [AGENTS.md](../AGENTS.md).
@@ -56,3 +57,7 @@ How project instructions, skills, agents, commands, hooks, permissions, and veri
 ### [DELIVERY.md](DELIVERY.md)
 
 The runbook for the CI and deploy workflows, where the Playwright reports are, the first-time GitHub Pages setup, the release steps, the v0.0.1 evidence, and troubleshooting.
+
+### [REVIEW-TODO.md](REVIEW-TODO.md)
+
+The backlog of government-readiness review findings, each with a severity, acceptance criteria, and its resolution. It exists so findings survive the conversation that produced them.

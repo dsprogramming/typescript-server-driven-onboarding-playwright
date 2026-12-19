@@ -137,6 +137,7 @@ Read the matching guide before starting the task.
 | [docs/TESTING.md](docs/TESTING.md) | Test layers, B1 to B18 mapped to the tests that prove them, fixtures, and commands |
 | [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and per-block acceptance criteria |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
+| [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | Review findings with acceptance criteria |
 | [docs/DELIVERY.md](docs/DELIVERY.md) | CI, reports, GitHub Pages setup, releases, and troubleshooting |
 
 ## Reviewing this repository

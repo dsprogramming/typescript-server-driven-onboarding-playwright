@@ -8,7 +8,7 @@ The rules for every agent live in AGENTS.md, imported here so that Claude Code a
 
 This section adds what exists only in Claude Code.
 
-- Commands: `/status`, `/start-block N`, `/check-dod N`, `/finish-block N`, `/check-parity`, and `/release-check`.
+- Commands: `/status`, `/start-block N`, `/check-dod N`, `/finish-block N`, `/check-parity`, `/release-check`, and `/fix-review`.
 - Agents: `architecture-guard`, `decision-auditor`, and `parity-auditor` report without editing; `unit-test-writer` writes Vitest tests; `e2e-test-writer` writes Playwright tests.
 - Skills: `architecture-rules`, `typescript-testing-style`, `playwright-testing`, and `ci-delivery`, which are the task guides listed in AGENTS.md; load the matching skill instead of reading the file by path.
 - `PreToolUse` hook: `guard-bash.mjs` refuses commits, pushes, history rewrites, network clients, secret reads, and GitHub writes anywhere in a command chain, and asks the person before a package-manager install or registry query.

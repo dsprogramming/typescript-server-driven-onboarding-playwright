@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A `docs/REVIEW-TODO.md` backlog records the four open review findings with severity and acceptance criteria, and the `/fix-review` command takes the first open finding, a named one, or a whole severity group.
+
 ### Changed
 
 - Rewrote the README as a showcase: a documentation-driven Playwright pitch, the iOS specification and the contracts that carry over, the path from a documented behavior to its tests, the Playwright layers with real scenario code, the governed AI workflow, one results table, a reusable harness checklist, known gaps, and the author.

@@ -46,7 +46,7 @@ It reads a sibling checkout at `../RouteReady` when one exists (using the tag `v
 
 ## 4. Commands
 
-Six slash commands under `.claude/commands/` encode the workflow:
+Seven slash commands under `.claude/commands/` encode the workflow:
 
 - `/status` inspects the repository and reports factual progress.
 - `/start-block N` loads the correct context and skills before implementation.
@@ -54,6 +54,7 @@ Six slash commands under `.claude/commands/` encode the workflow:
 - `/finish-block N` verifies, synchronizes documentation, and prints—but never executes—the commit command.
 - `/check-parity` compares every B1 to B18 row with the iOS specification and reports mismatches.
 - `/release-check` runs both suites, walks the release-readiness checklist with evidence, confirms that quoted counts match the runs, and prints the tag and push commands without running them.
+- `/fix-review R1` implements one recorded review finding from [REVIEW-TODO.md](REVIEW-TODO.md), takes the first open finding when called without an argument, and works through a whole severity group with `/fix-review all`.
 
 Each command establishes state from Git, files, tests, and checklists rather than trusting conversational memory.
 

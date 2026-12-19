@@ -217,7 +217,7 @@ A finding and its fix are never the same agent's unchecked decision.
 | [`AGENTS.md`](AGENTS.md) | One contract for every agent: specification, layers, commands, and process rules; [`CLAUDE.md`](CLAUDE.md) imports it |
 | [4 skills](.claude/skills) | `architecture-rules`, `typescript-testing-style`, `playwright-testing`, `ci-delivery`, loaded only for the task they guide |
 | [5 agents](.claude/agents) | `architecture-guard`, `decision-auditor`, and `parity-auditor` review; `unit-test-writer` and `e2e-test-writer` write tests |
-| [6 commands](.claude/commands) | `/status`, `/start-block`, `/check-dod`, `/finish-block`, `/check-parity`, `/release-check` |
+| [7 commands](.claude/commands) | `/status`, `/start-block`, `/check-dod`, `/finish-block`, `/check-parity`, `/release-check`, `/fix-review` |
 | 3 hooks | A Bash guard refuses commits, pushes, network clients, and secret reads anywhere in a command chain; an edit hook lints changed TypeScript; a stop hook runs the boundary guard |
 | 17 hook checks | `npm run test:hooks` drives every hook with the payload Claude Code sends and fails if one stops guarding |
 | [Permissions](.claude/settings.json) | Commits, pushes, destructive Git, network clients, and secrets are denied; package installs ask first |
@@ -383,6 +383,7 @@ The working examples are [`ci.yml`](.github/workflows/ci.yml), [`deploy.yml`](.g
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
 | [docs/DELIVERY.md](docs/DELIVERY.md) | CI, reports, GitHub Pages setup, releases, and troubleshooting |
+| [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | The review backlog, with acceptance criteria and resolution per finding |
 | [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | What has to be true before each block is done |
 | [CHANGELOG.md](CHANGELOG.md) | What each version contains |
 
