@@ -10,7 +10,7 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 
 | ID | Task | Severity | Status |
 |---|---|---|---|
-| R1 | Put the data policy and a Bash sandbox into the agent rules | Blocker | Open |
+| R1 | Put the data policy and a Bash sandbox into the agent rules | Blocker | Done |
 | R2 | Audit accessibility with axe on every screen | Serious | Open |
 | R3 | Add a Content Security Policy and a threat model | Minor | Open |
 | R4 | Attest the provenance of the built site | Minor | Open |
@@ -33,6 +33,8 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 - A network request from an allowed command in the session is refused.
 
 **Verification.** `npm run test:hooks`, `npm run verify`; in a Claude Code session, run an allowed command that reaches a host outside the allow list and see the request refused.
+
+**Resolution.** [AGENTS.md](../AGENTS.md) carries the Data and Sandbox sections, and `.claude/settings.json` enables the strict Bash sandbox with `registry.npmjs.org` as the only allowed host, `~/.npm` and localhost binding as the recorded exceptions, and no excluded command. [AI-WORKFLOW.md](AI-WORKFLOW.md#7-what-the-sandbox-closes) says what it closes, including that an allowed `npm run` executes editable scripts. The hook self-test now reads the settings and fails when those switches drift.
 
 ---
 

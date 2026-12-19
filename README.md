@@ -219,7 +219,7 @@ A finding and its fix are never the same agent's unchecked decision.
 | [5 agents](.claude/agents) | `architecture-guard`, `decision-auditor`, and `parity-auditor` review; `unit-test-writer` and `e2e-test-writer` write tests |
 | [7 commands](.claude/commands) | `/status`, `/start-block`, `/check-dod`, `/finish-block`, `/check-parity`, `/release-check`, `/fix-review` |
 | 3 hooks | A Bash guard refuses commits, pushes, network clients, and secret reads anywhere in a command chain; an edit hook lints changed TypeScript; a stop hook runs the boundary guard |
-| 17 hook checks | `npm run test:hooks` drives every hook with the payload Claude Code sends and fails if one stops guarding |
+| 25 hook checks | `npm run test:hooks` drives every hook with the payload Claude Code sends and fails if one stops guarding |
 | [Permissions](.claude/settings.json) | Commits, pushes, destructive Git, network clients, and secrets are denied; package installs ask first |
 
 The hooks run only inside Claude Code.
@@ -337,7 +337,7 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 | End-to-end flow | Playwright | 20 tests in 5 spec files × 4 projects = **80 runs** | Passing |
 | Domain, data, and UI logic | Vitest | **210 tests** | Passing |
 | Architecture boundaries | Node script | 7 rule classes, each proven by a self-test | Passing; real tree clear |
-| Claude Code hooks | Node script | 17 checks | Passing |
+| Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |
 
 Release [`v0.0.1`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.1) was published on 2026-12-17 only after its tag run passed every gate.

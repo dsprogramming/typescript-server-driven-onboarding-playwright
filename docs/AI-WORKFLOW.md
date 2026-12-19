@@ -94,11 +94,33 @@ Verification, builds, tests, linting, staging, and read-only Git inspection are 
 Permission bypass is disabled.
 
 Permission rules match the start of a command, so they are paired with the `PreToolUse` guard, which matches anywhere in it.
-Together they are defence in depth for a cooperative agent, not a sandbox: a program determined to reach the network can always find a spelling neither recognizes, and the documentation does not claim otherwise.
+Together they are defence in depth for a cooperative agent: a program determined to reach the network can always find a spelling neither recognizes, so the permission lists and the guard are the second line behind the Bash sandbox in section 7.
 
 The important distinction is that “do not commit” is a written rule, an enforced permission, a hook, and a test of that hook.
 
-## 7. Deterministic scripts
+## 7. What the sandbox closes
+
+An allow list of commands is not an isolation boundary.
+An allowed `npm run` executes a script the agent could have added to `package.json`, and an allowed test can run whatever the test imports.
+The Bash sandbox is therefore the main isolation and the permissions are the second line.
+The committed `.claude/settings.json` sets `sandbox.enabled` to `true`, `sandbox.allowUnsandboxedCommands` to `false`, and `sandbox.failIfUnavailable` to `true`.
+A Claude Code session in this repository refuses Bash commands when the sandbox cannot run, instead of running them unsandboxed.
+
+The network allow list contains only `registry.npmjs.org`, so an approved `npm ci` or dependency query works and any other host is not on the list.
+`npx playwright install` downloads browsers from Playwright hosts that are not on that list, so it stays a command the person runs outside the session.
+The committed file also sets `sandbox.network.strictAllowlist: true`, but the documented scope of that key is user or managed settings: a repository cannot turn it on.
+A developer who wants hosts outside the list refused rather than prompted sets it in `~/.claude/settings.json`.
+`allowLocalBinding` is on so the Vite preview server used by `npm run test:e2e` can listen on localhost.
+`filesystem.allowWrite` adds `~/.npm`, where `npm ci` keeps its cache; every other write stays in the working directory and `$TMPDIR`.
+`sandbox.excludedCommands` is empty: no command is let out of the sandbox.
+
+The sandbox is not a security boundary.
+Read, Edit and Write, hooks, and MCP servers run outside it, and environment variables and the Keychain are not isolated.
+The `permissions.deny` rules for secret reads stay mandatory, and a real boundary is a virtual machine or container without access to the person's keys.
+The `/sandbox` command saves a choice in `.claude/settings.local.json` for one developer; the committed `.claude/settings.json` is the shared policy.
+For Codex, the developer sets `sandbox_mode = "workspace-write"` with the network disabled in their own configuration.
+
+## 8. Deterministic scripts
 
 - [`scripts/check-boundaries.mjs`](../scripts/check-boundaries.mjs) checks package dependencies, package imports from source, the layer graph, raw wire identifiers, domain globals, and the source-file locations. It emits `file:line: error: [BOUND-n] message` and has `--self-test`, which builds a broken tree and proves that every rule class fires.
 - [`npm run lint`](../package.json) runs strict ESLint with zero warnings.

@@ -68,6 +68,20 @@
     ],
     "disableBypassPermissionsMode": "disable"
   },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "network": {
+      "allowedDomains": ["registry.npmjs.org"],
+      "strictAllowlist": true,
+      "allowLocalBinding": true
+    },
+    "filesystem": {
+      "allowWrite": ["~/.npm"]
+    },
+    "excludedCommands": []
+  },
   "hooks": {
     "PreToolUse": [
       {

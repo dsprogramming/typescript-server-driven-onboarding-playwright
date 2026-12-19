@@ -19,6 +19,21 @@ Update this section as each block lands.
 
 All code, comments, identifiers, documentation, and commit messages are written in English.
 
+## Data
+
+Everything the agent reads goes to the model provider, so the data boundary is what the agent may read.
+
+- Forbidden: secrets, keys, tokens, personal data of citizens, production data, database dumps and logs with personal data.
+- Test data is synthetic and lives in the repository.
+- A project with sensitive data uses only a plan or contract that does not store the data and does not train on it, and records that decision in [`docs/PLAN.md`](docs/PLAN.md).
+- Reading files with secrets is blocked in `permissions.deny` (`.env`, `*.pem`, `*.key`, `*.p8`, `*.p12`, `~/.ssh`, `~/.aws`), not only forbidden in the text.
+- If you find a secret, stop, tell the person, and treat the secret as compromised and rotated.
+
+## Sandbox
+
+Bash runs in a sandbox; the expected Codex mode is `sandbox_mode = "workspace-write"` with the network disabled.
+The shared Claude Code policy is the `sandbox` block in `.claude/settings.json`; its network allow list contains only `registry.npmjs.org`.
+
 ## Specification
 
 - The iOS app at tag `v0.0.1` is the specification; later iOS commits are not.
@@ -92,6 +107,8 @@ Installing or changing dependencies needs the person's approval.
 `npm run verify` is the same gate for every agent. A change that breaks the layer graph, the domain's purity, the raw-wire boundary, lint, types, build, or a test fails it.
 
 The hooks and permissions in `.claude/settings.json` run only inside Claude Code. There the Bash guard refuses commits, pushes, history rewrites, network clients, secret reads, and GitHub writes anywhere in a command chain, and asks before a package-manager install or registry query; the ESLint hook returns violations on an edited TypeScript file; the Stop hook runs the boundary guard. `npm run test:hooks` proves every hook against scratch trees.
+
+There Bash also runs in the sandbox: the permissions are the second line, and the sandbox covers code that an allowed `npm run` executes, including a script the agent could have added to `package.json`.
 
 Under other agents those protections are absent. Run the scripts yourself and treat their verdicts as binding.
 

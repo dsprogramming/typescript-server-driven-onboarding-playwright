@@ -13,7 +13,7 @@ Behavior at architectural and product boundaries is.
 | Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 210 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, composition, and release notes |
 | End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 20 tests in 5 spec files, in 4 projects (80 runs) |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
-| Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 17 checks |
+| Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 25 checks |
 
 `npm run verify` runs the hook and boundary self-tests, the boundary check, lint, types, unit tests, and the production build.
 The Playwright suite is a separate command because it costs minutes, as the iOS UI suite is separate from `Scripts/verify.sh`.

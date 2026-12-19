@@ -77,6 +77,29 @@ try {
     );
   }
 
+  const sandbox = settings?.sandbox ?? {};
+  const network = sandbox.network ?? {};
+  expect('the shared settings enable the Bash sandbox', sandbox.enabled === true);
+  expect('the sandbox forbids unsandboxed retries', sandbox.allowUnsandboxedCommands === false);
+  expect('the sandbox is required to be available', sandbox.failIfUnavailable === true);
+  expect(
+    'the sandbox network allow list is only the npm registry',
+    JSON.stringify(network.allowedDomains) === JSON.stringify(['registry.npmjs.org']),
+    JSON.stringify(network.allowedDomains),
+  );
+  expect('the sandbox network allow list refuses unknown hosts', network.strictAllowlist === true);
+  expect('the sandbox lets the local preview server bind to localhost', network.allowLocalBinding === true);
+  expect(
+    'the sandbox allows npm its cache outside the working directory',
+    JSON.stringify(sandbox.filesystem?.allowWrite) === JSON.stringify(['~/.npm']),
+    JSON.stringify(sandbox.filesystem?.allowWrite),
+  );
+  expect(
+    'no command is excluded from the sandbox',
+    JSON.stringify(sandbox.excludedCommands) === JSON.stringify([]),
+    JSON.stringify(sandbox.excludedCommands),
+  );
+
   // PreToolUse: the Bash guard proves its own rules.
   const guardSelfTest = spawnSync(process.execPath, [guard, '--self-test'], {
     encoding: 'utf8',
