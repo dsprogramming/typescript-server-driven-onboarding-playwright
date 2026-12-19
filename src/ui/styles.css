@@ -3,9 +3,10 @@
   --background: #f2f2f7;
   --surface: #ffffff;
   --label: #1c1c1e;
-  --secondary-label: rgba(60, 60, 67, 0.62);
-  --tint: #007aff;
-  --tint-pressed: #0062cc;
+  --secondary-label: #5c5c62;
+  --tint: #0062cc;
+  --primary-fill: #0062cc;
+  --primary-fill-pressed: #0055a4;
   --separator: #c6c6c8;
   --danger: #d70015;
   --focus: #005fcc;
@@ -20,7 +21,6 @@
     --label: #ffffff;
     --secondary-label: rgba(235, 235, 245, 0.62);
     --tint: #0a84ff;
-    --tint-pressed: #409cff;
     --separator: #38383a;
     --danger: #ff453a;
     --focus: #64b5ff;
@@ -138,12 +138,12 @@ input {
 }
 
 .button--primary {
-  background: var(--tint);
+  background: var(--primary-fill);
   color: #ffffff;
 }
 
 .button--primary:hover:not(:disabled) {
-  background: var(--tint-pressed);
+  background: var(--primary-fill-pressed);
 }
 
 .button--secondary {

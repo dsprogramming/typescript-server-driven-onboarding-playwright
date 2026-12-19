@@ -11,7 +11,7 @@ Behavior at architectural and product boundaries is.
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
 | Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 210 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, composition, and release notes |
-| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 20 tests in 5 spec files, in 4 projects (80 runs) |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 21 tests in 6 spec files, in 4 projects (84 runs) |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 25 checks |
 
@@ -23,7 +23,7 @@ The iOS specification has 70 Swift Testing tests and 15 end-to-end scenarios.
 This port aims for the same behavior coverage, not the same file count.
 All 15 iOS scenarios are ported.
 The iOS large-text walkthrough maps to the two browser-size walkthroughs, as D19 records.
-The suite adds browser Back and Forward, Back from completion, reload, and keyboard-only completion.
+The suite adds browser Back and Forward, Back from completion, reload, keyboard-only completion, and an axe WCAG 2.1 AA audit of every screen.
 
 ## 2. Behavior coverage
 
@@ -141,9 +141,16 @@ The fixtures are the iOS JSON files, unchanged, so another client of the same co
 - An unavailable action, then the input that makes it available, so a broken control cannot pass as a correctly disabled one.
 - A rejected value, then an accepted one on the same step, so a field that ignores input cannot pass as one that validates it.
 - The exact screen reached after Back, Forward, Start over, Plan another week, and completion.
+- That every screen has no axe WCAG 2.1 AA violations.
 
 No fixed waits are used.
 Assertions rely on Playwright's auto-waiting, and a failed expectation points at the scenario rather than a helper.
+
+### Accessibility audit
+
+`tests/e2e/scenarios/OnboardingAxe.spec.ts` walks the six steps and the completion screen, calling `new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()` on each and requiring an empty `violations` list.
+It runs in all four Playwright projects. `@axe-core/playwright` is a test-only development dependency under [D21](PLAN.md#d21--accessibility-scanner-as-a-test-only-dependency) and does not reach the shipped bundle.
+Focus, keyboard-only completion, 320 pixels, and 200-percent zoom stay covered by the other accessibility scenarios; screen-reader announcements remain a manual check.
 
 ### Web-only coverage
 
@@ -194,7 +201,6 @@ On macOS 27, the test configuration gives the bundled Firefox a scratch CoreFoun
 | What | Why | How it is checked instead |
 |---|---|---|
 | Visual regressions | Playwright's `toHaveScreenshot` needs a baseline per browser and operating system, and D13 rejects a snapshot stack for that ownership and update cost | Layout is asserted structurally (overflow, clipping, overlap); appearance is checked by eye in the release check |
-| Automated accessibility scanning | D13 admits no accessibility scanner without a recorded decision | Focus, keyboard-only completion, 320 pixels, and 200-percent zoom are asserted directly |
 | Coverage percentage | Not a target under D12 | The behavior table above |
 | Screen-reader announcements | A browser-driven suite cannot hear them reliably | Manual review with a screen reader in the release check |
 | A real deployed Pages smoke test | The suite runs offline against the same `dist/` that is deployed; checking the public URL would be a network call outside the suite | Manual smoke test after deployment |

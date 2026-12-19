@@ -27,7 +27,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 ## At a glance
 
 - **Documentation first.** 18 behaviors (B1 to B18) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.1/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
-- **Playwright across engines.** 20 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 80 runs on every push, with traces, screenshots, and videos on failure.
+- **Playwright across engines.** 21 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 84 runs on every push, with traces, screenshots, and videos on failure.
 - **A layered harness.** Scenarios read like a courier's story; steps hold the vocabulary; pages hold the locators; fixtures inject configuration through `page.route`, never through a test hook in production code.
 - **Exact results.** Every estimate is asserted as a number, with its arithmetic in a comment beside it, against the same production build that is deployed.
 - **AI under guardrails.** A Claude Code workspace that lives in Git: agents, skills, commands, and hooks, where every rule the agent must follow is a program with its own test.
@@ -179,7 +179,7 @@ The full scenarios live in [`tests/e2e/scenarios`](tests/e2e/scenarios).
 - **A disabled action, then the input that enables it**, so a broken control cannot pass as a correctly disabled one.
 - **A rejected value, then an accepted one on the same step**, so a field that ignores input cannot pass as one that validates it.
 - **The exact screen reached** after Back, Forward, Start over, Plan another week, and completion.
-- **Accessibility and resilience:** focus moves to each step heading; at 320 pixels and 200-percent zoom there is no horizontal overflow, clipping, or overlap, and the primary action stays reachable.
+- **Accessibility and resilience:** axe checks WCAG 2.1 AA on every screen, focus moves to each step heading, at 320 pixels and 200-percent zoom there is no horizontal overflow, clipping, or overlap, and the primary action stays reachable.
 
 ### Configuration choices
 
@@ -202,7 +202,7 @@ This repository was built with Claude Code as a governed teammate, not as an aut
 The agent works inside rules that are written down, enforced by programs, and proven by tests.
 
 **The person decides; the agent works inside the decisions.**
-The product decisions D1 to D20 are recorded in [docs/PLAN.md](docs/PLAN.md) before they are implemented.
+The product decisions D1 to D21 are recorded in [docs/PLAN.md](docs/PLAN.md) before they are implemented.
 The agent can read, edit, test, and stage, but it cannot commit, push, or change anything on GitHub: every commit and every GitHub change is made by the person ([D14](docs/PLAN.md#d14--git-control)).
 
 **Rules are programs, not reminders.**
@@ -306,7 +306,7 @@ npx playwright show-report
 | Command | What you see |
 |---|---|
 | `npm run test:e2e -- --ui --project=chromium` | Playwright UI mode: the test tree, time travel through each action, DOM, console, and network |
-| `npm run test:e2e -- --headed --project=chromium --workers=1` | All 20 courier flows in a visible Chromium window, one at a time |
+| `npm run test:e2e -- --headed --project=chromium --workers=1` | All 21 courier flows in a visible Chromium window, one at a time |
 | `npm run test:e2e -- --debug --project=chromium` | The Playwright Inspector, paused for step-by-step debugging |
 | `npm run test:e2e -- --project=chromium --trace on` | A trace for every test, including passing ones |
 | `npm run test:e2e -- --project=webkit tests/e2e/scenarios/OnboardingHappyPath.spec.ts` | One scenario file in one browser |
@@ -334,7 +334,7 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 
 | Layer | Framework | Size | Result at `v0.0.1` |
 |---|---|---|---|
-| End-to-end flow | Playwright | 20 tests in 5 spec files × 4 projects = **80 runs** | Passing |
+| End-to-end flow | Playwright | 21 tests in 6 spec files × 4 projects = **84 runs** | Passing |
 | Domain, data, and UI logic | Vitest | **210 tests** | Passing |
 | Architecture boundaries | Node script | 7 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |
@@ -378,7 +378,7 @@ The working examples are [`ci.yml`](.github/workflows/ci.yml), [`deploy.yml`](.g
 | Document | What it answers |
 |---|---|
 | [docs/TESTING.md](docs/TESTING.md) | Which test proves each behavior B1 to B18, the fixtures, and the commands |
-| [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D20, work blocks, deferred work, and product assumptions |
+| [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D21, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, browser navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
@@ -396,7 +396,6 @@ What is not covered is listed here rather than hidden.
 |---|---|
 | No backend, authentication, persistence, analytics, or localization | Out of scope, with revisit triggers in [Deferred work](docs/PLAN.md#5-deferred-work) |
 | No visual-regression screenshots | Playwright's `toHaveScreenshot` needs a baseline per browser and operating system; [D13](docs/PLAN.md#d13--dependencies) rejects a snapshot stack for that ownership and update cost, so layout is asserted structurally instead |
-| No automated accessibility scanner such as axe | D13 admits no scanner without a recorded decision; focus, keyboard-only completion, 320 pixels, and 200-percent zoom are asserted directly |
 | Screen-reader announcements are not asserted | A browser-driven suite cannot hear them reliably; they are reviewed by hand |
 | Behavior IDs are not yet Playwright tags | Traceability lives in the behavior table; tags such as `@B10` would let `--grep` run one behavior |
 | No automated check of the deployed URL | The suite runs offline against the same `dist/` that is deployed; the live site is checked by hand after a deploy |

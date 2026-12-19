@@ -148,6 +148,7 @@ The development dependencies are exact-pinned and each has one purpose:
 | `vite` | Development server and static production build |
 | `vitest` | Unit test runner |
 | `@playwright/test` | End-to-end runner, fixtures, traces, and reports |
+| `@axe-core/playwright` | WCAG 2.1 AA accessibility audit of every screen in the Playwright suite (D21) |
 | `eslint` and `@eslint/js` | Linting and the base recommended rules |
 | `typescript-eslint` | Type-aware TypeScript rules |
 | `globals` | Browser and Node global names for ESLint |
@@ -155,7 +156,7 @@ The development dependencies are exact-pinned and each has one purpose:
 
 Playwright's browsers are downloaded separately in CI; they are not package dependencies baked into the site.
 
-No formatter, DOM emulation such as jsdom, coverage provider, or accessibility scanner is added without a recorded decision.
+No formatter, DOM emulation such as jsdom, or coverage provider is added without a recorded decision; the accessibility scanner is the recorded exception, D21.
 Unit tests use fakes for the navigation seam and do not need a DOM; the browser itself is tested by Playwright.
 
 Rejected alternatives: a component framework, a utility library, a BDD layer, and a snapshot-testing stack, each of which would add ownership and update cost for behavior this small scope does not need.
@@ -251,6 +252,16 @@ Follow the iOS CI pattern: workflows call the repository's own npm scripts rathe
 
 Rejected alternatives: restating every step in YAML (CI and the scripts can drift), deploying before the tests pass, and a hosting provider that needs credentials a reviewer cannot see.
 
+### D21 — Accessibility scanner as a test-only dependency
+
+Add `@axe-core/playwright` as an exact-pinned development dependency for the Playwright suite.
+Only tests import it; the Vite build does not include it, so the zero runtime dependency rule in D13 still holds.
+A scenario walks the six steps and the completion screen, runs `new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()` at every screen, and requires an empty `violations` list in Chromium, Firefox, WebKit, and the phone project.
+The audit joins the focus, keyboard-only, zoom, and 320-pixel checks; it does not replace the manual screen-reader review.
+It is a cross-cutting check, not a new product behavior ID: the B1 to B18 table keeps the iOS meaning.
+
+Rejected alternative: no scanner, which would leave contrast, name, role, and landmark regressions to a person.
+
 ## 2. Configuration contract
 
 The iOS `flow.json` and `config.json` are the contract at version 1.
@@ -274,6 +285,7 @@ Tests substitute sections through Playwright request interception, never through
 | A configuration rule enforced in unit tests but not on screen | Fixture scenarios through `page.route` |
 | A flow that passes unit tests but breaks for a courier | Layered Playwright suite |
 | Zoom, a 320-pixel viewport, focus, and keyboard only | Playwright accessibility scenarios |
+| Contrast, names, roles, and landmarks regress | Axe WCAG 2.1 AA audit of every screen in the Playwright suite |
 | An agent guardrail that stopped guarding | Hook self-tests in `npm run verify` |
 
 Coverage percentage is not a target; behavior at architectural and product boundaries is.

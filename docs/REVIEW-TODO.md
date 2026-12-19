@@ -11,7 +11,7 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 | ID | Task | Severity | Status |
 |---|---|---|---|
 | R1 | Put the data policy and a Bash sandbox into the agent rules | Blocker | Done |
-| R2 | Audit accessibility with axe on every screen | Serious | Open |
+| R2 | Audit accessibility with axe on every screen | Serious | Done |
 | R3 | Add a Content Security Policy and a threat model | Minor | Open |
 | R4 | Attest the provenance of the built site | Minor | Open |
 
@@ -53,6 +53,8 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 - `npm run test:e2e` passes and the run count in README is updated; the known-gap row about having no scanner is removed or rewritten.
 
 **Verification.** `npm run verify`, `npm run test:e2e`.
+
+**Resolution.** Decision [D21](PLAN.md#d21--accessibility-scanner-as-a-test-only-dependency) records `@axe-core/playwright` as a test-only dependency. `tests/e2e/scenarios/OnboardingAxe.spec.ts` audits every step and the completion screen with the WCAG 2.1 AA tags in all four projects. The run found and the stylesheet fixed low-contrast secondary text and the primary button; the README and testing document describe the audit and the updated run count.
 
 ---
 

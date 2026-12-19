@@ -148,7 +148,7 @@ Read the matching guide before starting the task.
 | [README.md](README.md) | Entry point: what this repository proves, status, stack, commands, and known gaps |
 | [CHANGELOG.md](CHANGELOG.md) | What each version contains |
 | [docs/README.md](docs/README.md) | Documentation index: which document answers which question |
-| [docs/PLAN.md](docs/PLAN.md) | Recorded decisions D1 to D20, the behavior contract, work blocks, deferred work, and product assumptions |
+| [docs/PLAN.md](docs/PLAN.md) | Recorded decisions D1 to D21, the behavior contract, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
 | [docs/TESTING.md](docs/TESTING.md) | Test layers, B1 to B18 mapped to the tests that prove them, fixtures, and commands |
