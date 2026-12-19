@@ -40,6 +40,20 @@ Resolve an action tag to its commit with `gh api repos/actions/checkout/commits/
 - The Playwright report is uploaded as `playwright-report` in CI and `release-playwright-report` in the deploy workflow.
 - The Pages artifact is uploaded only after both gates pass.
 
+### Build provenance
+
+After both gates pass, the build job runs [`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance) pinned to the commit SHA of v4.2.2 with `subject-path: dist/**`.
+The attestation records the repository, commit, and workflow that built each file and is stored in GitHub's attestation store for this repository.
+Only the build job has `attestations: write`; it also has the `artifact-metadata: write` permission the action asks for.
+
+Verify a built or downloaded file with:
+
+```bash
+gh attestation verify <file> -R dsprogramming/typescript-server-driven-onboarding-playwright
+```
+
+The command fails unless the file's digest has a valid attestation for this repository.
+
 ### Why the build and deploy jobs are separate
 
 The first manual deployment showed that `deploy-pages` could query the workflow run's artifact list before the freshly uploaded `github-pages` artifact was visible.

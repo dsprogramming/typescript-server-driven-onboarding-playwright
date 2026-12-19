@@ -44,6 +44,7 @@ The repository also exposes its source, workflows, and the `dist` directory the 
 | Least-privilege tokens | An over-privileged workflow token | `permissions` in both workflows: `contents: read` at the top; Pages and `id-token` only where needed; the release-capable job has `contents: write` |
 | The gates run before publishing | A broken or failing change reaches Pages | `ci.yml` and `deploy.yml` run `npm run verify` and `npm run test:e2e`; the `deploy` job needs `build` |
 | Separate build and deploy jobs and the `github-pages` environment | Publishing an artifact before the gates and its upload have finished | `.github/workflows/deploy.yml`; decision [D20](PLAN.md#d20--continuous-integration-and-delivery) |
+| Build provenance attestation for every file in `dist` | A substituted artifact cannot be tied to this repository and workflow; only the build job can write attestations | `.github/workflows/deploy.yml`; verification in [DELIVERY.md](DELIVERY.md#build-provenance) |
 
 Configuration data is data, not code: `flow.json` and `config.json` are parsed as JSON, mapped into the closed domain types in `data`, and rendered with `textContent`.
 The CSP's same-origin script and style rules are the last line if a rendering path ever writes markup.
@@ -55,6 +56,5 @@ The scanner in the test suite is a test-only dependency under [D21](PLAN.md#d21-
 |---|---|---|---|
 | A repository writer can still change a workflow or push to `main` directly | The branch ruleset — pull request required, signed commits, the green gate — is a GitHub setting applied in the repository-readiness pass, not a file in this repository | Repository owner | The ruleset is enabled, and before any government deployment |
 | A dependency or action can be compromised before it is reviewed | Exact pins, a committed lockfile, and weekly Dependabot updates bound the window; every pin is visible in review | Repository owner | A security advisory, a new dependency, or a new action |
-| No build-provenance attestation is published yet | Review finding [R4](REVIEW-TODO.md#r4--attest-the-provenance-of-the-built-site) adds it; until then the workflow run log is the only link | Repository owner | R4 is done, and before any government deployment |
 | No `SECURITY.md` or private vulnerability reporting yet | Both are GitHub-side repository settings in the readiness pass; until then a report goes to the repository owner | Repository owner | Before any government deployment |
 | GitHub Pages or the GitHub account is unavailable or lost | Accepted platform dependency; the source and the build are reproducible locally | Repository owner | A second host or a mirror is required |

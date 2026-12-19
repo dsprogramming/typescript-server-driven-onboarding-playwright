@@ -13,7 +13,7 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 | R1 | Put the data policy and a Bash sandbox into the agent rules | Blocker | Done |
 | R2 | Audit accessibility with axe on every screen | Serious | Done |
 | R3 | Add a Content Security Policy and a threat model | Minor | Done |
-| R4 | Attest the provenance of the built site | Minor | Open |
+| R4 | Attest the provenance of the built site | Minor | Done |
 
 ---
 
@@ -89,3 +89,5 @@ Severity means: **Blocker** prevents showing the project as ready for a governme
 - `docs/DELIVERY.md` explains how to verify an attestation: `gh attestation verify <file> -R dsprogramming/typescript-server-driven-onboarding-playwright`.
 
 **Verification.** Read the workflow; run the verification command on an attested release artifact from GitHub Actions.
+
+**Resolution.** The `build` job in [deploy.yml](../.github/workflows/deploy.yml) now attests `dist/**` with `actions/attest-build-provenance` pinned to v4.2.2, and grants `attestations: write` only to that job. [DELIVERY.md](DELIVERY.md#build-provenance) explains the `gh attestation verify` command, and the threat model records the control.
