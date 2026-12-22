@@ -35,7 +35,7 @@ Five task-specific agents live in `.claude/agents/`:
 
 - [`architecture-guard`](../.claude/agents/architecture-guard.md) reviews layer boundaries, package usage, raw-wire containment, and the product-flow contracts. It has Bash only to run read-only checks, and its instructions forbid writes.
 - [`decision-auditor`](../.claude/agents/decision-auditor.md) compares proposals with recorded decisions and revisit triggers, with read and search tools only.
-- [`parity-auditor`](../.claude/agents/parity-auditor.md) compares the web B1 to B18 table with the iOS table at tag `v0.0.2` and reports gaps.
+- [`parity-auditor`](../.claude/agents/parity-auditor.md) compares the web B1 to B19 table with the iOS table at tag `v0.0.2` and reports gaps.
 - [`unit-test-writer`](../.claude/agents/unit-test-writer.md) writes Vitest tests through the domain, data, and UI seams.
 - [`e2e-test-writer`](../.claude/agents/e2e-test-writer.md) writes Playwright scenarios through the scenario, step, and page layers, and is not done until the suite passes.
 
@@ -52,7 +52,7 @@ Seven slash commands under `.claude/commands/` encode the workflow:
 - `/start-block N` loads the correct context and skills before implementation.
 - `/check-dod N` checks a block against code, scripts, and its checklist.
 - `/finish-block N` verifies, synchronizes documentation, and prints—but never executes—the commit command.
-- `/check-parity` compares every B1 to B18 row with the iOS specification and reports mismatches.
+- `/check-parity` compares every B1 to B19 row with the iOS specification and reports mismatches.
 - `/release-check` runs both suites, walks the release-readiness checklist with evidence, confirms that quoted counts match the runs, and prints the tag and push commands without running them.
 - `/fix-review R1` implements one recorded review finding from [REVIEW-TODO.md](REVIEW-TODO.md), takes the first open finding when called without an argument, and works through a whole severity group with `/fix-review all`.
 

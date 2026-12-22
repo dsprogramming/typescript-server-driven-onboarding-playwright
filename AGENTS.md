@@ -9,7 +9,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 ## Status
 
-Blocks 0 to 9 are implemented: the complete domain, data, UI, and composition layers exist, all 15 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, and the app is live on GitHub Pages.
+Blocks 0 to 9 are implemented: the complete domain, data, UI, and composition layers exist, all 16 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, and the app is live on GitHub Pages.
 Release v0.0.2 is tagged and published.
 Update this section as each block lands.
 
@@ -37,7 +37,7 @@ The shared Claude Code policy is the `sandbox` block in `.claude/settings.json`;
 ## Specification
 
 - The iOS app at tag `v0.0.2` is the specification; later iOS commits are not.
-- Behavior IDs B1 to B18 come from the iOS `docs/TESTING.md` and keep their meaning here.
+- Behavior IDs B1 to B19 come from the iOS `docs/TESTING.md` and keep their meaning here.
 - Copy, rules, the estimate, the configuration contract, and the test identifiers match iOS exactly.
 - Every deliberate difference from iOS is a recorded decision in [docs/PLAN.md](docs/PLAN.md), never a silent choice.
 - The iOS checkout is a reference and is never modified from this repository.
@@ -151,7 +151,7 @@ Read the matching guide before starting the task.
 | [docs/PLAN.md](docs/PLAN.md) | Recorded decisions D1 to D21, the behavior contract, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
-| [docs/TESTING.md](docs/TESTING.md) | Test layers, B1 to B18 mapped to the tests that prove them, fixtures, and commands |
+| [docs/TESTING.md](docs/TESTING.md) | Test layers, B1 to B19 mapped to the tests that prove them, fixtures, and commands |
 | [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and per-block acceptance criteria |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
 | [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | Review findings with acceptance criteria |

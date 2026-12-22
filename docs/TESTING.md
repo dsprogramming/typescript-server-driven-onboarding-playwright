@@ -19,9 +19,9 @@ Behavior at architectural and product boundaries is.
 The Playwright suite is a separate command because it costs minutes, as the iOS UI suite is separate from `Scripts/verify.sh`.
 It is required before a block is called complete once it exists, and after changing a screen, an identifier, the coordinator, history behavior, or a configuration fixture.
 
-The iOS specification has 70 Swift Testing tests and 15 end-to-end scenarios.
+The iOS specification has 70 Swift Testing tests and 16 end-to-end scenarios.
 This port aims for the same behavior coverage, not the same file count.
-All 15 iOS scenarios are ported.
+All 16 iOS scenarios are ported; the accessibility audit runs axe instead of XCUITest's audit.
 The iOS large-text walkthrough maps to the two browser-size walkthroughs, as D19 records.
 The suite adds browser Back and Forward, Back from completion, reload, keyboard-only completion, and an axe WCAG 2.1 AA audit of every screen.
 
@@ -51,12 +51,14 @@ The table is filled as each block lands, and a comparison is part of the release
 | B16 | Counted copy uses the singular for exactly one | Counted-noun tests for numbers and bigints | — | 4 |
 | B17 | The navigation adapter replaces, pushes, and pops the real stack and reports the index on top | Browser-history adapter and coordinator tests | Exercised by every scenario | 3, 5, 6 |
 | B18 | Only automation replaces a configuration section, through the same validation | Configuration loading and fallback tests | Every fixture scenario through `page.route` | 2, 6 |
+| B19 | Every screen passes the platform accessibility audit | — | The axe WCAG 2.1 AA scenario walks the six steps and the completion screen | — |
 
 Mapping notes:
 
 - B15's iOS accessibility text sizes become browser zoom to 200 percent and a 320-pixel viewport, both from WCAG, as D19 records.
 - B17's UIKit adapter becomes the browser-history adapter, as D3 records.
 - B18's debug launch override becomes Playwright request interception, as D17 records, so production code has no test hook at all.
+- B19's system audit becomes an axe WCAG 2.1 AA scan, as D21 records; iOS added this ID in `v0.0.2`.
 
 A dash means the behavior is fully decided below the user interface, so an end-to-end scenario would repeat a unit test at a much higher cost.
 

@@ -71,10 +71,10 @@
 
 ## Block 6 — Full scenario coverage
 
-- [ ] All 15 iOS scenarios are ported with the same layering.
+- [ ] All 16 iOS scenarios are ported with the same layering.
 - [ ] The web-only scenarios cover Back, Forward, Back from completion, reload, 320 pixels, 200-percent zoom, and keyboard-only use.
 - [ ] The three configuration fixtures are served through `page.route`.
-- [ ] Every B1 to B18 row has its web test, or a dash with a recorded reason.
+- [ ] Every B1 to B19 row has its web test, or a dash with a recorded reason.
 - [ ] The exact estimates and arithmetic are asserted in the scenarios.
 
 ## Block 7 — Accessibility and resilience

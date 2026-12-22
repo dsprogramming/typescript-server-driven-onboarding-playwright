@@ -134,7 +134,7 @@ Use Vitest for unit tests and Playwright for end-to-end tests.
 Prioritize flow dependencies, invalid configuration, fallback atomicity, parsing boundaries, exact capacity, browser-history behavior, stale callbacks, view-model completion, and composition assembly.
 
 Coverage percentage is not a target.
-The behavior table in [TESTING.md](TESTING.md#2-behavior-coverage) maps B1 to B18 to the tests that prove them.
+The behavior table in [TESTING.md](TESTING.md#2-behavior-coverage) maps B1 to B19 to the tests that prove them.
 The boundary guard and every hook have self-tests that run in verification.
 
 ### D13 — Dependencies
@@ -258,7 +258,7 @@ Add `@axe-core/playwright` as an exact-pinned development dependency for the Pla
 Only tests import it; the Vite build does not include it, so the zero runtime dependency rule in D13 still holds.
 A scenario walks the six steps and the completion screen, runs `new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()` at every screen, and requires an empty `violations` list in Chromium, Firefox, WebKit, and the phone project.
 The audit joins the focus, keyboard-only, zoom, and 320-pixel checks; it does not replace the manual screen-reader review.
-It is a cross-cutting check, not a new product behavior ID: the B1 to B18 table keeps the iOS meaning.
+It adds no web-only behavior ID: iOS `v0.0.2` names its own accessibility audit B19, and this scan is the web evidence for that row.
 
 Rejected alternative: no scanner, which would leave contrast, name, role, and landmark regressions to a person.
 

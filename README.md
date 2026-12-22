@@ -5,7 +5,7 @@
 ### A documentation-driven Playwright framework, built with a governed AI agent
 
 A one-to-one TypeScript port of the [RouteReady iOS app](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2) at tag `v0.0.2`.<br/>
-The iOS documentation is the specification: each of its 18 documented behaviors maps to the tests that prove it here.<br/>
+The iOS documentation is the specification: each of its 19 documented behaviors maps to the tests that prove it here.<br/>
 Same rules, same copy, same test identifiers, same configuration files: a second platform and a second test framework against one written spec.
 
 **[Live demo](https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/)** ·
@@ -24,9 +24,13 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 </div>
 
+| Transport | Equipment | Weekly hours | The plan |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/transport.png" width="190" alt="Transport step with Bicycle selected"> | <img src="docs/images/equipment.png" width="190" alt="Equipment step with all four bicycle items confirmed"> | <img src="docs/images/weekly-hours.png" width="190" alt="Weekly availability step with 20 hours entered"> | <img src="docs/images/summary.png" width="190" alt="Delivery plan showing an estimate of 48 stops for a bicycle in the city center"> |
+
 ## At a glance
 
-- **Documentation first.** 18 behaviors (B1 to B18) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
+- **Documentation first.** 19 behaviors (B1 to B19) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
 - **Playwright across engines.** 21 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 84 runs on every push, with traces, screenshots, and videos on failure.
 - **A layered harness.** Scenarios read like a courier's story; steps hold the vocabulary; pages hold the locators; fixtures inject configuration through `page.route`, never through a test hook in production code.
 - **Exact results.** Every estimate is asserted as a number, with its arithmetic in a comment beside it, against the same production build that is deployed.
@@ -35,7 +39,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 ## Contents
 
-- [One specification, two platforms](#one-specification-two-platforms)
+- [One specification, three platforms](#one-specification-three-platforms)
 - [From documentation to test](#from-documentation-to-test)
 - [The Playwright framework](#the-playwright-framework)
 - [AI-assisted engineering](#ai-assisted-engineering)
@@ -47,7 +51,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 - [Known gaps](#known-gaps)
 - [Author](#author)
 
-## One specification, two platforms
+## One specification, three platforms
 
 RouteReady is a six-step, configuration-driven onboarding flow for independent couriers.
 It walks a courier through Welcome, transport, equipment, service area, weekly hours, and a summary, then shows a completion screen with an estimate of weekly delivery stops.
@@ -55,8 +59,9 @@ It walks a courier through Welcome, transport, equipment, service area, weekly h
 The product was first built for iOS in SwiftUI and UIKit, with Swift unit tests and a UI-test suite.
 This repository ports it to the browser in strict TypeScript, with Playwright, and changes nothing about what the product does.
 
-**The source of truth is the iOS release `v0.0.2` as its documentation writes it down**: the behavior contract B1 to B18, the configuration contract, the copy, and the test identifiers.
+**The source of truth is the iOS release `v0.0.2` as its documentation writes it down**: the behavior contract B1 to B19, the configuration contract, the copy, and the test identifiers.
 The web port is built and tested against those documents; a later iOS commit is not part of the specification.
+The same specification also has an [Android port in Kotlin and Jetpack Compose](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro).
 
 | Role | Exact reference |
 |---|---|
@@ -69,11 +74,11 @@ What carries over unchanged:
 
 | Contract | iOS | Web |
 |---|---|---|
-| Behaviors | B1 to B18 | The same IDs with the same meaning |
+| Behaviors | B1 to B19 | The same IDs with the same meaning |
 | Copy | Word for word, including singular and plural | Word for word |
 | Test identifiers | Accessibility identifiers such as `onboarding.screen.welcome` | The same strings as `data-testid` |
 | Configuration | `flow.json` and `config.json`, contract version 1 | The same files; the test fixtures are the iOS JSON files, unchanged |
-| End-to-end scenarios | 15 UI-test scenarios | All 15 ported, plus browser-only flows |
+| End-to-end scenarios | 16 UI-test scenarios: 15 courier flows and an accessibility audit | All 16 ported, plus browser-only flows; the audit uses axe |
 
 The browser adds only what a browser has: Back and Forward, Back from the completion screen, a reload mid-flow, keyboard-only completion, a 320-pixel viewport, and 200-percent zoom.
 Every deliberate difference is a recorded decision in [docs/PLAN.md](docs/PLAN.md), never a silent choice.
@@ -84,7 +89,7 @@ Every test in this repository starts from a documented behavior, not from the co
 
 ```mermaid
 flowchart LR
-    spec["iOS v0.0.2<br/>docs/TESTING.md"] -->|"B1 … B18"| table["Web behavior table<br/>docs/TESTING.md"]
+    spec["iOS v0.0.2<br/>docs/TESTING.md"] -->|"B1 … B19"| table["Web behavior table<br/>docs/TESTING.md"]
     table --> unit["Vitest<br/>rules, mapping, navigation"]
     table --> e2e["Playwright<br/>courier scenarios"]
     unit --> gate["CI gate<br/>verify + end-to-end"]
@@ -377,7 +382,7 @@ The working examples are [`ci.yml`](.github/workflows/ci.yml), [`deploy.yml`](.g
 
 | Document | What it answers |
 |---|---|
-| [docs/TESTING.md](docs/TESTING.md) | Which test proves each behavior B1 to B18, the fixtures, and the commands |
+| [docs/TESTING.md](docs/TESTING.md) | Which test proves each behavior B1 to B19, the fixtures, and the commands |
 | [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D21, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, browser navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
@@ -405,9 +410,9 @@ What is not covered is listed here rather than hidden.
 ## Author
 
 Built by [@dsprogramming](https://github.com/dsprogramming), who also built the [iOS specification](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2) it ports.
-The two repositories are meant to be read together: one documented product, two platforms, two test frameworks.
+With the [Android port](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro), the three repositories are meant to be read together: one documented product, three platforms, and a native test framework on each.
 
-The approach behind both is written up in the author's [Mobile Team Handbook](https://github.com/dsprogramming/mobile-team-handbook): one specification shared by every client and adapted only where a platform differs, automated tests for iOS, Android, and the web, and AI-assisted development with checks that check themselves.
+The approach behind all of them is written up in the author's [Mobile Team Handbook](https://github.com/dsprogramming/mobile-team-handbook): one specification shared by every client and adapted only where a platform differs, automated tests for iOS, Android, and the web, and AI-assisted development with checks that check themselves.
 This repository puts its testing and AI chapters into practice.
 
 ## License

@@ -45,7 +45,7 @@ The fields, validation rules, atomic fallback, and Playwright interception that 
 
 ### [TESTING.md](TESTING.md)
 
-The test layers, a table that maps every product behavior B1 to B18 to its web tests, the configuration fixtures, and the commands that run each suite.
+The test layers, a table that maps every product behavior B1 to B19 to its web tests, the configuration fixtures, and the commands that run each suite.
 
 ### [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md)
 
