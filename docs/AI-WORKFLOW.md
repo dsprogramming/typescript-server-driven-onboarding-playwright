@@ -122,7 +122,7 @@ For Codex, the developer sets `sandbox_mode = "workspace-write"` with the networ
 
 ## 8. Deterministic scripts
 
-- [`scripts/check-boundaries.mjs`](../scripts/check-boundaries.mjs) checks package dependencies, package imports from source, the layer graph, raw wire identifiers, domain globals, the source-file locations, and that the design system stays independent and uses tokens only. It emits `file:line: error: [BOUND-n] message` and has `--self-test`, which builds a broken tree and proves that every rule class fires.
+- [`scripts/check-boundaries.mjs`](../scripts/check-boundaries.mjs) checks package dependencies, package imports from source, the layer graph, raw wire identifiers, domain globals, the source-file locations, and that the design system and the scaffold stay independent and styles use tokens only. It emits `file:line: error: [BOUND-n] message` and has `--self-test`, which builds a broken tree and proves that every rule class fires.
 - [`npm run lint`](../package.json) runs strict ESLint with zero warnings.
 - [`npm run typecheck`](../package.json) runs TypeScript with no emit.
 - [`scripts/generate-tokens.ts`](../scripts/generate-tokens.ts) writes the token style sheet from `tokens.ts`; a unit test fails when the committed file is out of date.

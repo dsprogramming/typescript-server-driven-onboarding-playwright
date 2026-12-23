@@ -10,7 +10,7 @@
  * - BOUND-4: a browser or Node global inside src/domain;
  * - BOUND-5: a source file outside the known layers;
  * - BOUND-6: a view-model import of navigation, coordinator, flow, session, or loader;
- * - BOUND-7: a design-system import of anything outside src/ui/design-system;
+ * - BOUND-7: an import from a part of src/ui that has to stay independent, the design system or the scaffold;
  * - BOUND-8: a raw color, size, or duration in a design-system style sheet, or a custom property that nothing defines.
  *
  * Run `node scripts/check-boundaries.mjs --self-test` to prove that every class is detected
@@ -109,6 +109,13 @@ const VIEW_MODEL_FORBIDDEN_TARGETS = [
 ];
 
 const DESIGN_SYSTEM = 'src/ui/design-system/';
+const SCAFFOLD = 'src/ui/scaffold/';
+
+/** The parts of src/ui that know no domain, step, or screen, and what each of them may import. */
+const INDEPENDENT_PARTS = [
+  { part: DESIGN_SYSTEM, name: 'design system', targets: [DESIGN_SYSTEM] },
+  { part: SCAFFOLD, name: 'scaffold', targets: [SCAFFOLD, DESIGN_SYSTEM] },
+];
 
 /** The generated tokens and the font file are where raw values belong. */
 const RAW_VALUE_SOURCES = [`${DESIGN_SYSTEM}tokens/`, `${DESIGN_SYSTEM}fonts/`];
@@ -343,14 +350,16 @@ export function collectFindings(root) {
           `Allowed targets for ${fromLayer}: ${[...ALLOWED_IMPORTS[fromLayer]].join(', ')}.`,
         );
       }
+      const independent = INDEPENDENT_PARTS.find(({ part }) => relativePath.startsWith(part));
       if (
-        relativePath.startsWith(DESIGN_SYSTEM) &&
-        !displayPath(root, target).startsWith(DESIGN_SYSTEM)
+        independent !== undefined &&
+        !independent.targets.some((allowed) => displayPath(root, target).startsWith(allowed))
       ) {
         report(
           'BOUND-7',
           node,
-          'The design system knows no domain, step, or screen; pass a value in instead.',
+          `The ${independent.name} knows no domain, step, or screen; pass a value in instead. ` +
+          `Allowed targets: ${independent.targets.join(', ')}.`,
         );
       }
       if (isViewModel) {
@@ -433,6 +442,7 @@ function selfTest() {
       'src/ui/viewModels/clean.ts': "import { value } from '../../domain/value';\nexport const model = value;\n",
       'src/ui/design-system/tokens/tokens.css': ':root { --space: 12px; --color: #FFFFFF; }\n',
       'src/ui/design-system/card.ts': "export const property = '--card-width';\n",
+      'src/ui/scaffold/plan.ts': "import { property } from '../design-system/card';\nexport const plan = property;\n",
       'src/ui/design-system/card.css': [
         '/* 12px in a comment */',
         '.card { margin: 0 0px; padding: calc(2 * var(--space)); width: var(--card-width); color: var(--other, var(--color)); }',
@@ -473,6 +483,7 @@ function selfTest() {
       'src/ui/viewModels/bad-ownership.ts': "import { flow } from '../../domain/flow/OnboardingFlow';\nexport const model = flow;\n",
       'src/stranded/thing.ts': 'export const thing = 1;\n',
       'src/ui/design-system/bad-import.ts': "import { value } from '../value';\nexport { value };\n",
+      'src/ui/scaffold/bad-import.ts': "import { value } from '../../domain/value';\nexport { value };\n",
       'src/ui/design-system/bad-color.css': '.card { color: #abc; }\n',
       'src/ui/design-system/bad-size.css': '@media (min-width: 1px) {\n  .card { margin: 0 12px; }\n}\n',
       'src/ui/design-system/bad-duration.css': '.card { transition: color 0.2s; }\n',
@@ -487,8 +498,14 @@ function selfTest() {
       }
     }
     // One rule covers several mistakes, so each of them has to be found at its own place.
-    for (const [file, line] of [['bad-color', 1], ['bad-size', 2], ['bad-duration', 1], ['bad-property', 1]]) {
-      const path = `${DESIGN_SYSTEM}${file}.css`;
+    for (const [path, line] of [
+      [`${DESIGN_SYSTEM}bad-import.ts`, 1],
+      [`${SCAFFOLD}bad-import.ts`, 1],
+      [`${DESIGN_SYSTEM}bad-color.css`, 1],
+      [`${DESIGN_SYSTEM}bad-size.css`, 2],
+      [`${DESIGN_SYSTEM}bad-duration.css`, 1],
+      [`${DESIGN_SYSTEM}bad-property.css`, 1],
+    ]) {
       const lines = brokenFindings.filter((finding) => finding.file === path).map((finding) => finding.line);
       if (lines.length !== 1 || lines[0] !== line) {
         failures.push(`expected one finding at ${path}:${line}, got lines [${lines.join(', ')}]`);

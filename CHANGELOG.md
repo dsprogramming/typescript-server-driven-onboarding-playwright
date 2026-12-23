@@ -11,7 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The 17 icons and 11 illustrations of design 5.0, light and dark.
 - The components of design 5.0 on native controls, and a public design kit page at `design-kit/` that shows each of them, checked in every browser.
 - The scenes of design 5.0, drawn with CSS alone in an area of any size.
-- Two rules in the boundary guard: the design system imports nothing from outside itself, and its style sheets use tokens only.
+- The screen plan of design 5.0, a pure function that decides the picture, the title, and the buttons for any window.
+- Two rules in the boundary guard: the design system and the scaffold stay independent of the application, and the style sheets of the design system use tokens only.
 
 ## [0.0.2] — 2026-12-19
 

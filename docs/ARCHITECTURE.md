@@ -139,7 +139,7 @@ The executable part is checked by `npm run check:boundaries`; judgement calls re
 - no raw wire identifier appears outside `data`;
 - no browser or Node global appears in `domain`;
 - a view model under `src/ui/viewModels/` does not import navigation, the coordinator, the flow, the session, or a definition loader;
-- a file under `src/ui/design-system/` imports nothing from outside that folder;
+- a file under `src/ui/design-system/` imports nothing from outside that folder, and one under `src/ui/scaffold/` imports only the design system and its own folder;
 - a style sheet there holds no raw color, size, or duration, and names no custom property that nothing defines;
 - source files live under a known layer, the start-up file, or an ambient declaration.
 

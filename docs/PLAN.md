@@ -335,6 +335,10 @@ Both are pure functions, so unit tests pin every limit without a browser.
   Above 1.0 counts as above the default size, and from 1.5 as an accessibility size, the limits of the Android port.
   Browser zoom is not larger text: it makes the window smaller in CSS pixels.
 - The upper inset covers Back wherever a screen shows it.
+- The buttons have three places: fixed at the bottom, after a short content beside a picture, and after the content in a window too low for both, as [D28](#d28--screen-scaffold-and-fixed-buttons) describes.
+
+The plan has no state before the first measurement, which the iOS one needs: the browser measures and places a screen in one step, so the heights are always known.
+`src/ui/scaffold` holds the plan and imports the design system only.
 
 The browser's own bars can leave a phone less than 700 of height, which gives it the short column; the limit of the design stays.
 
@@ -398,6 +402,7 @@ Tests substitute sections through Playwright request interception, never through
 | Contrast, names, roles, and landmarks regress | Axe WCAG 2.1 AA audit of every screen in the Playwright suite |
 | An agent guardrail that stopped guarding | Hook self-tests in `npm run verify` |
 | A component that loses its keyboard use, its size, or its text | Design kit scenarios in every browser, with an axe audit in light and dark |
+| A picture, a title, or buttons that take the wrong place in some window | The cases of the iOS `ScreenPlanTests` and a test on both sides of every limit |
 | A part of a scene in the wrong place | Position tests of the scene in four areas, in every browser |
 | A raw color or size, or a style that names a token nobody defines | Boundary guard, BOUND-8 |
 | A missing or wrong picture, or one that stays light in dark | Artwork tests against the table of the design |
@@ -419,7 +424,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 4 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 5 of 8 |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work
