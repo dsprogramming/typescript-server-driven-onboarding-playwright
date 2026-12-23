@@ -11,6 +11,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 Blocks 0 to 9 are implemented: the complete domain, data, UI, and composition layers exist, all 16 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, and the app is live on GitHub Pages.
 Release v0.0.2 is tagged and published.
+Block 10, design 5.0, is in progress: step 1 of 8, the tokens and the font, is implemented, and no screen has changed yet.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.
@@ -36,7 +37,8 @@ The shared Claude Code policy is the `sandbox` block in `.claude/settings.json`;
 
 ## Specification
 
-- The iOS app at tag `v0.0.2` is the specification; later iOS commits are not.
+- The iOS app at tag `v0.0.2` is the specification of behavior, copy, and test identifiers; later iOS commits are not.
+- The appearance and the layout come from one later iOS commit, `ee457a22bb0d49bc995907800dbf8112efa4bbe0`: `docs/design` and `LocalPackages/DesignSystem`, as decision D22 records.
 - Behavior IDs B1 to B19 come from the iOS `docs/TESTING.md` and keep their meaning here.
 - Copy, rules, the estimate, the configuration contract, and the test identifiers match iOS exactly.
 - Every deliberate difference from iOS is a recorded decision in [docs/PLAN.md](docs/PLAN.md), never a silent choice.
@@ -85,6 +87,7 @@ Installing or changing dependencies needs the person's approval.
 | `npm run check:boundaries` | Check the layer graph, package imports, raw wire IDs, and domain purity |
 | `npm run check:boundaries -- --self-test` | Prove the boundary guard detects every rule class |
 | `npm run test:unit` | Run the Vitest unit suite |
+| `npm run generate:tokens` | Write `tokens.css` from the design tokens in `tokens.ts` |
 | `npm run test:hooks` | Prove every Claude Code hook blocks and passes what it should |
 | `npm run test:e2e` | Build the site and run the Playwright suite against `vite preview` |
 
@@ -148,7 +151,7 @@ Read the matching guide before starting the task.
 | [README.md](README.md) | Entry point: what this repository proves, status, stack, commands, and known gaps |
 | [CHANGELOG.md](CHANGELOG.md) | What each version contains |
 | [docs/README.md](docs/README.md) | Documentation index: which document answers which question |
-| [docs/PLAN.md](docs/PLAN.md) | Recorded decisions D1 to D21, the behavior contract, work blocks, deferred work, and product assumptions |
+| [docs/PLAN.md](docs/PLAN.md) | Recorded decisions D1 to D30, the behavior contract, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
 | [docs/TESTING.md](docs/TESTING.md) | Test layers, B1 to B19 mapped to the tests that prove them, fixtures, and commands |

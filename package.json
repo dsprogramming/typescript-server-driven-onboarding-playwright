@@ -15,6 +15,7 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "check:boundaries": "node scripts/check-boundaries.mjs",
+    "generate:tokens": "node scripts/generate-tokens.ts",
     "test:unit": "vitest run",
     "test:e2e": "npm run build && playwright test",
     "test:hooks": "node scripts/test-hooks.mjs",

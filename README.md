@@ -207,7 +207,7 @@ This repository was built with Claude Code as a governed teammate, not as an aut
 The agent works inside rules that are written down, enforced by programs, and proven by tests.
 
 **The person decides; the agent works inside the decisions.**
-The product decisions D1 to D21 are recorded in [docs/PLAN.md](docs/PLAN.md) before they are implemented.
+The product decisions D1 to D30 are recorded in [docs/PLAN.md](docs/PLAN.md) before they are implemented.
 The agent can read, edit, test, and stage, but it cannot commit, push, or change anything on GitHub: every commit and every GitHub change is made by the person ([D14](docs/PLAN.md#d14--git-control)).
 
 **Rules are programs, not reminders.**
@@ -329,6 +329,7 @@ CI runs headless; the HTML report, with its traces, screenshots, and videos, is 
 | `npm run lint` | Strict ESLint; every warning fails |
 | `npm run typecheck` | TypeScript with no emit |
 | `npm run test:unit` | The Vitest unit suite |
+| `npm run generate:tokens` | Writes `tokens.css` from the design tokens |
 | `npm run test:e2e` | Build, serve with `vite preview`, run Playwright |
 | `npm run test:hooks` | Prove every Claude Code hook |
 | `npm run check:boundaries` | Layer graph, package rules, wire identifiers, domain purity, view-model ownership |
@@ -340,7 +341,7 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 | Layer | Framework | Size | Result at `v0.0.2` |
 |---|---|---|---|
 | End-to-end flow | Playwright | 21 tests in 6 spec files × 4 projects = **84 runs** | Passing |
-| Domain, data, and UI logic | Vitest | **210 tests** | Passing |
+| Domain, data, and UI logic | Vitest | **283 tests** | Passing |
 | Architecture boundaries | Node script | 7 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |
@@ -383,7 +384,7 @@ The working examples are [`ci.yml`](.github/workflows/ci.yml), [`deploy.yml`](.g
 | Document | What it answers |
 |---|---|
 | [docs/TESTING.md](docs/TESTING.md) | Which test proves each behavior B1 to B19, the fixtures, and the commands |
-| [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D21, work blocks, deferred work, and product assumptions |
+| [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D30, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, browser navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
@@ -418,3 +419,4 @@ This repository puts its testing and AI chapters into practice.
 ## License
 
 [MIT](LICENSE).
+The Nunito font is licensed under the [SIL Open Font License 1.1](public/licenses/Nunito-OFL.txt).

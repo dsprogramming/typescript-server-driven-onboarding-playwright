@@ -125,6 +125,7 @@ For Codex, the developer sets `sandbox_mode = "workspace-write"` with the networ
 - [`scripts/check-boundaries.mjs`](../scripts/check-boundaries.mjs) checks package dependencies, package imports from source, the layer graph, raw wire identifiers, domain globals, and the source-file locations. It emits `file:line: error: [BOUND-n] message` and has `--self-test`, which builds a broken tree and proves that every rule class fires.
 - [`npm run lint`](../package.json) runs strict ESLint with zero warnings.
 - [`npm run typecheck`](../package.json) runs TypeScript with no emit.
+- [`scripts/generate-tokens.ts`](../scripts/generate-tokens.ts) writes the token style sheet from `tokens.ts`; a unit test fails when the committed file is out of date.
 - `npm run test:unit`, `npm run test:e2e`, and `npm run test:hooks` run the three test layers.
 - `npm run verify` runs the hooks, the boundary self-test and check, lint, types, unit tests, and the production build.
 

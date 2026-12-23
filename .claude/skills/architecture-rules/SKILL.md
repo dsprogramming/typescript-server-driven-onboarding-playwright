@@ -5,7 +5,7 @@ description: Load before creating or moving a TypeScript type, changing imports,
 
 # RouteReady web architecture rules
 
-Full rationale: `AGENTS.md`, `docs/ARCHITECTURE.md`, and decisions D2 to D19 in `docs/PLAN.md`.
+Full rationale: `AGENTS.md`, `docs/ARCHITECTURE.md`, and decisions D2 to D19 and D22 to D30 in `docs/PLAN.md`.
 
 ## Allowed imports
 
