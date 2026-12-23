@@ -1,0 +1,84 @@
+/* An icon is a shape filled with the color of the text around it, so the component that shows it gives it its color. */
+.icon {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+@media (forced-colors: active) {
+  .icon {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+.icon-back {
+  mask-image: url("./icons/back.svg");
+}
+
+.icon-bag {
+  mask-image: url("./icons/bag.svg");
+}
+
+.icon-bicycle {
+  mask-image: url("./icons/bicycle.svg");
+}
+
+.icon-car {
+  mask-image: url("./icons/car.svg");
+}
+
+.icon-check {
+  mask-image: url("./icons/check.svg");
+}
+
+.icon-city {
+  mask-image: url("./icons/city.svg");
+}
+
+.icon-clock {
+  mask-image: url("./icons/clock.svg");
+}
+
+.icon-document {
+  mask-image: url("./icons/document.svg");
+}
+
+.icon-helmet {
+  mask-image: url("./icons/helmet.svg");
+}
+
+.icon-house {
+  mask-image: url("./icons/house.svg");
+}
+
+.icon-map {
+  mask-image: url("./icons/map.svg");
+}
+
+.icon-mix {
+  mask-image: url("./icons/mix.svg");
+}
+
+.icon-phone {
+  mask-image: url("./icons/phone.svg");
+}
+
+.icon-privacy {
+  mask-image: url("./icons/privacy.svg");
+}
+
+.icon-scooter {
+  mask-image: url("./icons/scooter.svg");
+}
+
+.icon-sliders {
+  mask-image: url("./icons/sliders.svg");
+}
+
+.icon-vest {
+  mask-image: url("./icons/vest.svg");
+}

@@ -1,0 +1,162 @@
+/*
+ * One set of elements in four arrangements. They never move in the document, so a resized window keeps the typed text, its focus, and the scroll position.
+ * `planStyles.ts` writes every size that depends on the window; this file only says which part takes it.
+ */
+.screen {
+  /* Keeps the space above the content inside the screen. */
+  display: flow-root;
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-background);
+  overflow: clip;
+}
+
+/* Invisible; the scaffold reads the window from its size and the safe area from its padding. */
+.screen__window {
+  position: absolute;
+  inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  visibility: hidden;
+}
+
+/* Behind everything, so the content can scroll over it and take the taps. */
+.screen__picture {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: var(--picture-top);
+  inset-inline-start: 0;
+  width: var(--picture-width);
+  height: var(--picture-height);
+}
+
+.screen__picture > * {
+  width: 100%;
+  height: 100%;
+}
+
+.screen > .back-button {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--back-top);
+  inset-inline-start: var(--back-start);
+}
+
+/* Neither this part nor the content is positioned, so the title of a split screen can leave both and stand on the other half. */
+.screen__flow {
+  display: flex;
+  flex-direction: column;
+  height: var(--flow-height);
+  margin-block-start: var(--flow-top);
+  margin-inline-start: var(--flow-start);
+}
+
+.screen__content {
+  flex: 1 1 0;
+  min-height: 0;
+  /* The ring around the last control needs a part of the space above the buttons, or the scrolling edge would cut it. */
+  --ring: calc(var(--focus-width) + var(--focus-gap));
+  margin-block-end: calc(var(--content-to-buttons) - var(--ring));
+  padding-block: var(--content-top) var(--ring);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-screenEdge);
+}
+
+.screen__content:focus-visible,
+.screen__header:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.screen__column,
+.screen__footer {
+  width: var(--column-width);
+  margin-inline-start: var(--column-start);
+}
+
+.screen__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--description-to-content);
+}
+
+.screen__footer {
+  display: grid;
+  flex: none;
+  gap: var(--space-betweenButtons);
+  margin-block-end: var(--buttons-to-safe-area);
+}
+
+.screen__footer[data-side-by-side] {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.screen__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-titleToDescription);
+  min-width: 0;
+}
+
+.screen__title,
+.screen__subtitle {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.screen__title {
+  padding-inline-end: var(--title-end);
+  color: var(--color-textPrimary);
+  font: var(--title-font);
+  letter-spacing: var(--title-tracking);
+  transform: translateY(var(--title-shift));
+}
+
+/* The heading takes the focus after a step, so a screen reader starts there; it is not a control. */
+.screen__title:focus {
+  outline: none;
+}
+
+.screen__subtitle {
+  color: var(--color-textSecondary);
+  font: var(--description-font);
+}
+
+/* Beside a picture the title stands over the scene, and only the content scrolls. */
+.screen[data-arrangement="split"] .screen__header {
+  position: absolute;
+  inset-block-start: var(--title-column-top);
+  inset-inline-start: var(--title-column-start);
+  width: var(--title-column-width);
+}
+
+/* Set only where the title does not fit: some browsers round a height up, and would give a title that fits a tab stop. */
+.screen__header[data-scrolls] {
+  max-height: var(--title-column-height);
+  overflow: hidden auto;
+}
+
+/* The content and the buttons stand together in the middle of the height. */
+.screen[data-buttons="followContent"] .screen__flow {
+  justify-content: center;
+}
+
+.screen[data-buttons="followContent"] .screen__content {
+  flex: none;
+  overflow: visible;
+}
+
+/* A window too low for both: the buttons come after the content, and everything scrolls. */
+.screen[data-buttons="scrollWithContent"] .screen__flow {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-screenEdge);
+}
+
+.screen[data-buttons="scrollWithContent"] .screen__content {
+  flex: none;
+  overflow: visible;
+}

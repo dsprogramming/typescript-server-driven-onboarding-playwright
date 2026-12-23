@@ -16,7 +16,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 [![CI](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml)
 [![Deploy](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml)
-[![Playwright](https://img.shields.io/badge/Playwright-84%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#results)
+[![Playwright](https://img.shields.io/badge/Playwright-266%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#results)
 [![iOS specification](https://img.shields.io/badge/iOS%20spec-v0.0.2-blue?logo=apple)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-agent%20config%20in%20Git-D97757)](#ai-assisted-engineering)
 [![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](#architecture-and-stack)
@@ -28,11 +28,17 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 |:---:|:---:|:---:|:---:|
 | <img src="docs/images/transport.png" width="190" alt="Transport step with Bicycle selected"> | <img src="docs/images/equipment.png" width="190" alt="Equipment step with all four bicycle items confirmed"> | <img src="docs/images/weekly-hours.png" width="190" alt="Weekly availability step with 20 hours entered"> | <img src="docs/images/summary.png" width="190" alt="Delivery plan showing an estimate of 48 stops for a bicycle in the city center"> |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wide-dark.png">
+  <img src="docs/images/wide-light.png" alt="Equipment step in a wide window: the scene and the title on one half, the items and the buttons on the other">
+</picture>
+
 ## At a glance
 
 - **Documentation first.** 19 behaviors (B1 to B19) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
-- **Playwright across engines.** 21 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 84 runs on every push, with traces, screenshots, and videos on failure.
+- **Playwright across engines.** 67 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 266 runs on every push, with traces, screenshots, and videos on failure.
 - **A layered harness.** Scenarios read like a courier's story; steps hold the vocabulary; pages hold the locators; fixtures inject configuration through `page.route`, never through a test hook in production code.
+- **One design, any window.** A [design system](docs/ARCHITECTURE.md) of tokens and native controls, a pure function that plans each screen from its measured size, and a public [design kit](https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/design-kit/) with every component in every state.
 - **Exact results.** Every estimate is asserted as a number, with its arithmetic in a comment beside it, against the same production build that is deployed.
 - **AI under guardrails.** A Claude Code workspace that lives in Git: agents, skills, commands, and hooks, where every rule the agent must follow is a program with its own test.
 - **Delivered.** CI gates every change; a version tag reruns every test, publishes the [live demo](https://dsprogramming.github.io/typescript-server-driven-onboarding-playwright/), and creates the GitHub release.
@@ -61,6 +67,7 @@ This repository ports it to the browser in strict TypeScript, with Playwright, a
 
 **The source of truth is the iOS release `v0.0.2` as its documentation writes it down**: the behavior contract B1 to B19, the configuration contract, the copy, and the test identifiers.
 The web port is built and tested against those documents; a later iOS commit is not part of the specification.
+Only the appearance and the layout are newer: they follow design 5.0 at iOS commit [`ee457a2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/ee457a22bb0d49bc995907800dbf8112efa4bbe0), as [decision D22](docs/PLAN.md#d22--design-source) records.
 The same specification also has an [Android port in Kotlin and Jetpack Compose](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro).
 
 | Role | Exact reference |
@@ -207,7 +214,7 @@ This repository was built with Claude Code as a governed teammate, not as an aut
 The agent works inside rules that are written down, enforced by programs, and proven by tests.
 
 **The person decides; the agent works inside the decisions.**
-The product decisions D1 to D21 are recorded in [docs/PLAN.md](docs/PLAN.md) before they are implemented.
+The product decisions D1 to D30 are recorded in [docs/PLAN.md](docs/PLAN.md) before they are implemented.
 The agent can read, edit, test, and stage, but it cannot commit, push, or change anything on GitHub: every commit and every GitHub change is made by the person ([D14](docs/PLAN.md#d14--git-control)).
 
 **Rules are programs, not reminders.**
@@ -311,7 +318,7 @@ npx playwright show-report
 | Command | What you see |
 |---|---|
 | `npm run test:e2e -- --ui --project=chromium` | Playwright UI mode: the test tree, time travel through each action, DOM, console, and network |
-| `npm run test:e2e -- --headed --project=chromium --workers=1` | All 21 courier flows in a visible Chromium window, one at a time |
+| `npm run test:e2e -- --headed --project=chromium --workers=1` | All 67 tests in a visible Chromium window, one at a time |
 | `npm run test:e2e -- --debug --project=chromium` | The Playwright Inspector, paused for step-by-step debugging |
 | `npm run test:e2e -- --project=chromium --trace on` | A trace for every test, including passing ones |
 | `npm run test:e2e -- --project=webkit tests/e2e/scenarios/OnboardingHappyPath.spec.ts` | One scenario file in one browser |
@@ -329,6 +336,7 @@ CI runs headless; the HTML report, with its traces, screenshots, and videos, is 
 | `npm run lint` | Strict ESLint; every warning fails |
 | `npm run typecheck` | TypeScript with no emit |
 | `npm run test:unit` | The Vitest unit suite |
+| `npm run generate:tokens` | Writes `tokens.css` from the design tokens |
 | `npm run test:e2e` | Build, serve with `vite preview`, run Playwright |
 | `npm run test:hooks` | Prove every Claude Code hook |
 | `npm run check:boundaries` | Layer graph, package rules, wire identifiers, domain purity, view-model ownership |
@@ -339,9 +347,9 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 
 | Layer | Framework | Size | Result at `v0.0.2` |
 |---|---|---|---|
-| End-to-end flow | Playwright | 21 tests in 6 spec files × 4 projects = **84 runs** | Passing |
-| Domain, data, and UI logic | Vitest | **210 tests** | Passing |
-| Architecture boundaries | Node script | 7 rule classes, each proven by a self-test | Passing; real tree clear |
+| End-to-end flow | Playwright | 67 tests in 12 spec files × 4 projects = **266 runs**; one test needs a report that only Chromium gives | Passing |
+| Domain, data, and UI logic | Vitest | **499 tests** | Passing |
+| Architecture boundaries | Node script | 9 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |
 
@@ -383,7 +391,7 @@ The working examples are [`ci.yml`](.github/workflows/ci.yml), [`deploy.yml`](.g
 | Document | What it answers |
 |---|---|
 | [docs/TESTING.md](docs/TESTING.md) | Which test proves each behavior B1 to B19, the fixtures, and the commands |
-| [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D21, work blocks, deferred work, and product assumptions |
+| [docs/PLAN.md](docs/PLAN.md) | Decisions D1 to D30, work blocks, deferred work, and product assumptions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer graph, runtime flow, browser navigation, and the engineering constitution |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | The flow and product configuration contracts and their web delivery |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How instructions, skills, agents, commands, hooks, permissions, and scripts fit together |
@@ -418,3 +426,4 @@ This repository puts its testing and AI chapters into practice.
 ## License
 
 [MIT](LICENSE).
+The Nunito font is licensed under the [SIL Open Font License 1.1](public/licenses/Nunito-OFL.txt).

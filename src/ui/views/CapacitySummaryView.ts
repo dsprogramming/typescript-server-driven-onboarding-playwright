@@ -2,107 +2,94 @@ import type { CapacityInput } from '../../domain/models/CapacityInput';
 import type { DeliveryCapacity } from '../../domain/models/DeliveryCapacity';
 import type { EquipmentReadiness } from '../../domain/models/EquipmentReadiness';
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton, secondaryButton } from '../design-system/Button';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
+import { Icon } from '../design-system/artwork/Icon';
+import { Illustration } from '../design-system/artwork/Illustration';
+import {
+  primaryButton,
+  secondaryButton,
+} from '../design-system/components/ActionButton';
+import { cardStack } from '../design-system/components/CardStack';
+import { highlightCard } from '../design-system/components/HighlightCard';
+import { summaryCard } from '../design-system/components/InfoCard';
+import { noteText } from '../design-system/components/NoteText';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
 import { countedNoun } from '../presentation/countedNoun';
+import { serviceAreaIcon } from '../presentation/serviceAreaIcon';
 import { serviceAreaTitle } from '../presentation/serviceAreaTitle';
+import { transportModeIcon } from '../presentation/transportModeIcon';
 import { transportModeTitle } from '../presentation/transportModeTitle';
+import { weeklyHoursSummary } from '../presentation/weeklyHoursSummary';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export interface CapacitySummaryViewOptions {
   readonly input: CapacityInput;
   readonly equipmentReadiness: EquipmentReadiness;
   readonly estimate: DeliveryCapacity;
+  readonly onBack: () => void;
   readonly onFinish: () => void;
   readonly onStartOver: () => void;
 }
 
-function summaryRow(label: string, value: string): HTMLDivElement {
-  const row = document.createElement('div');
-  row.className = 'summary-row';
-
-  const term = document.createElement('dt');
-  term.textContent = label;
-
-  const description = document.createElement('dd');
-  description.textContent = value;
-
-  row.append(term, description);
-  return row;
-}
-
 export function capacitySummaryView(
   options: CapacitySummaryViewOptions,
-): HTMLElement {
-  const content = document.createElement('div');
-  content.className = 'summary';
-
-  const estimateBlock = document.createElement('div');
-  estimateBlock.className = 'estimate-block';
-
-  const estimateLabel = document.createElement('p');
-  estimateLabel.className = 'estimate-label';
-  estimateLabel.textContent = 'Estimated weekly capacity';
-
-  const estimate = document.createElement('p');
-  estimate.className = 'estimate';
-  estimate.textContent = countedNoun(
-    options.estimate.estimatedStops,
-    'stop',
-    'stops',
-  );
-  estimate.setAttribute('data-testid', AccessibilityID.capacityEstimate);
-
-  estimateBlock.append(estimateLabel, estimate);
-
-  const divider = document.createElement('hr');
-  divider.className = 'divider';
-
-  const rows = document.createElement('dl');
-  rows.className = 'summary-list';
-  rows.append(
-    summaryRow(
-      'Transport',
-      transportModeTitle(options.input.transportMode),
-    ),
-    summaryRow(
-      'Equipment',
-      `${countedNoun(options.equipmentReadiness.confirmedCount, 'item', 'items')} ready`,
-    ),
-    summaryRow('Area', serviceAreaTitle(options.input.serviceArea)),
-    summaryRow(
-      'Availability',
-      `${options.input.weeklyHours.value.toString()} hours / week`,
-    ),
-  );
-
-  const note = document.createElement('p');
-  note.className = 'note';
-  note.textContent =
-    'This planning estimate is not a guarantee. Actual capacity varies with demand, distance, traffic, and pickup times.';
-
-  content.append(estimateBlock, divider, rows, note);
-
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(
-    primaryButton({
-      title: 'Finish setup',
-      testId: AccessibilityID.primaryAction,
-      onClick: options.onFinish,
-    }),
-    secondaryButton({
-      title: 'Start over',
-      testId: AccessibilityID.secondaryAction,
-      onClick: options.onStartOver,
-    }),
-  );
-
+): OnboardingScreen {
+  const { transportMode, serviceArea, weeklyHours } = options.input;
   return onboardingScaffold({
     screen: AccessibilityID.screen.capacitySummary,
     title: 'Your delivery plan',
     subtitle:
       'A simple operating estimate based on the choices in this setup.',
-    content,
-    footer,
+    // The card with the estimate has the parcel, so one column needs no other picture.
+    picture: { scene: SceneSubject.parcelWith([]), inColumn: { kind: 'none' } },
+    density: 'tight',
+    onBack: options.onBack,
+    content: cardStack([
+      highlightCard(
+        {
+          caption: 'Estimated weekly capacity',
+          value: countedNoun(options.estimate.estimatedStops, 'stop', 'stops'),
+          testId: AccessibilityID.capacityEstimate,
+        },
+        Illustration.parcel,
+      ),
+      summaryCard([
+        {
+          label: 'Transport',
+          value: transportModeTitle(transportMode),
+          icon: transportModeIcon(transportMode),
+        },
+        {
+          label: 'Equipment',
+          value: `${countedNoun(options.equipmentReadiness.confirmedCount, 'item', 'items')} ready`,
+          icon: Icon.bag,
+        },
+        {
+          label: 'Area',
+          value: serviceAreaTitle(serviceArea),
+          icon: serviceAreaIcon(serviceArea),
+        },
+        {
+          label: 'Availability',
+          value: weeklyHoursSummary(weeklyHours),
+          icon: Icon.clock,
+        },
+      ]),
+      noteText(
+        'This planning estimate is not a guarantee. Actual capacity varies with demand, distance, traffic, and pickup times.',
+      ),
+    ]),
+    buttons: [
+      primaryButton({
+        title: 'Finish setup',
+        testId: AccessibilityID.primaryAction,
+        onClick: options.onFinish,
+      }),
+      secondaryButton({
+        title: 'Start over',
+        testId: AccessibilityID.secondaryAction,
+        onClick: options.onStartOver,
+      }),
+    ],
   });
 }

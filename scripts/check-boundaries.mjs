@@ -2,14 +2,17 @@
 /**
  * Checks the source architecture that the compiler cannot see.
  *
- * It reports seven rule codes:
+ * It reports nine rule codes:
  * - BOUND-0: a runtime dependency in package.json;
  * - BOUND-1: a package import from src;
  * - BOUND-2: an import that crosses the layer graph in docs/ARCHITECTURE.md;
  * - BOUND-3: a raw configuration identifier outside src/data;
  * - BOUND-4: a browser or Node global inside src/domain;
  * - BOUND-5: a source file outside the known layers;
- * - BOUND-6: a view-model import of navigation, coordinator, flow, session, or loader.
+ * - BOUND-6: a view-model import of navigation, coordinator, flow, session, or loader;
+ * - BOUND-7: an import from a part of src/ui that has to stay independent, the design system or the scaffold;
+ * - BOUND-8: a raw color, size, or duration in a style sheet of the design system or the scaffold, or a custom property that nothing defines.
+ * - BOUND-9: a view that creates or styles an element itself, or writes a raw color or size, instead of naming a component.
  *
  * Run `node scripts/check-boundaries.mjs --self-test` to prove that every class is detected
  * and that a clean tree produces no findings.
@@ -106,6 +109,25 @@ const VIEW_MODEL_FORBIDDEN_TARGETS = [
   'src/domain/useCases/OnboardingDefinitionProviding.ts',
 ];
 
+const DESIGN_SYSTEM = 'src/ui/design-system/';
+const SCAFFOLD = 'src/ui/scaffold/';
+const VIEWS = 'src/ui/views/';
+
+/** What a view would need to build a part of the page by hand. */
+const HANDMADE = new Set(['createElement', 'createElementNS', 'innerHTML', 'style', 'className', 'classList', 'setAttribute', 'append']);
+
+/** The parts of src/ui that know no domain, step, or screen, and what each of them may import. */
+const INDEPENDENT_PARTS = [
+  { part: DESIGN_SYSTEM, name: 'design system', targets: [DESIGN_SYSTEM] },
+  { part: SCAFFOLD, name: 'scaffold', targets: [SCAFFOLD, DESIGN_SYSTEM] },
+];
+
+/** The generated tokens and the font file are where raw values belong. */
+const RAW_VALUE_SOURCES = [`${DESIGN_SYSTEM}tokens/`, `${DESIGN_SYSTEM}fonts/`];
+
+const RAW_VALUE =
+  /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color|color-mix)a?\(|(?<![\w.-])-?(?:\d*\.)?\d+(?:px|rem|pt|ms|s)\b/gi;
+
 function lineOf(sourceFile, node) {
   return sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
 }
@@ -114,7 +136,7 @@ function displayPath(root, file) {
   return relative(root, file).split(sep).join('/');
 }
 
-function sourceFiles(root) {
+function sourceFiles(root, extensions = SOURCE_EXTENSIONS) {
   const src = join(root, 'src');
   if (!existsSync(src)) {
     return [];
@@ -126,7 +148,7 @@ function sourceFiles(root) {
       const path = join(directory, entry.name);
       if (entry.isDirectory()) {
         visit(path);
-      } else if (SOURCE_EXTENSIONS.some((extension) => entry.name.endsWith(extension))) {
+      } else if (extensions.some((extension) => entry.name.endsWith(extension))) {
         files.push(path);
       }
     }
@@ -227,8 +249,57 @@ function checkRuntimeDependencies(root) {
   return findings;
 }
 
+/** Replaces a match with spaces and keeps its line breaks, so line numbers stay right. */
+const blank = (text) => text.replace(/[^\n]/g, ' ');
+
+function checkDesignSystemStyles(root) {
+  const isStyled = (file) => INDEPENDENT_PARTS.some(({ part }) => displayPath(root, file).startsWith(part));
+  const sheets = sourceFiles(root, ['.css'])
+    .filter(isStyled)
+    .map((file) => ({
+      path: displayPath(root, file),
+      css: readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, blank),
+    }));
+
+  const defined = new Set();
+  for (const { css } of sheets) {
+    for (const [, name] of css.matchAll(/(--[\w-]+)\s*:/g)) {
+      defined.add(name);
+    }
+  }
+  // A component may also set a property on its element.
+  for (const file of sourceFiles(root).filter(isStyled)) {
+    for (const [, name] of readFileSync(file, 'utf8').matchAll(/['"](--[\w-]+)['"]/g)) {
+      defined.add(name);
+    }
+  }
+
+  const findings = [];
+  for (const { path, css } of sheets) {
+    const report = (index, message) => {
+      findings.push({ code: 'BOUND-8', file: path, line: css.slice(0, index).split('\n').length, message });
+    };
+    for (const match of css.matchAll(/var\(\s*(--[\w-]+)\s*([,)])/g)) {
+      if (match[2] === ')' && !defined.has(match[1])) {
+        report(match.index, `Nothing defines the custom property "${match[1]}".`);
+      }
+    }
+    if (RAW_VALUE_SOURCES.some((source) => path.startsWith(source))) {
+      continue;
+    }
+    // A condition of an at-rule cannot read a custom property, and a file name is not a value.
+    const values = css.replace(/@[\w-]+[^{;]*[{;]/g, blank).replace(/url\([^)]*\)/g, blank);
+    for (const match of values.matchAll(RAW_VALUE)) {
+      if (Number.parseFloat(match[0]) !== 0) {
+        report(match.index, `"${match[0]}" is a raw value; use a token from tokens.ts.`);
+      }
+    }
+  }
+  return findings;
+}
+
 export function collectFindings(root) {
-  const findings = checkRuntimeDependencies(root);
+  const findings = [...checkRuntimeDependencies(root), ...checkDesignSystemStyles(root)];
   const files = sourceFiles(root);
 
   for (const file of files) {
@@ -284,6 +355,18 @@ export function collectFindings(root) {
           `Allowed targets for ${fromLayer}: ${[...ALLOWED_IMPORTS[fromLayer]].join(', ')}.`,
         );
       }
+      const independent = INDEPENDENT_PARTS.find(({ part }) => relativePath.startsWith(part));
+      if (
+        independent !== undefined &&
+        !independent.targets.some((allowed) => displayPath(root, target).startsWith(allowed))
+      ) {
+        report(
+          'BOUND-7',
+          node,
+          `The ${independent.name} knows no domain, step, or screen; pass a value in instead. ` +
+          `Allowed targets: ${independent.targets.join(', ')}.`,
+        );
+      }
       if (isViewModel) {
         const targetPath = displayPath(root, target);
         if (
@@ -334,6 +417,13 @@ export function collectFindings(root) {
         );
       }
 
+      if (relativePath.startsWith(VIEWS)) {
+        if (ts.isPropertyAccessExpression(node) && HANDMADE.has(node.name.text)) {
+          report('BOUND-9', node.name, `A view only composes; "${node.name.text}" belongs in a component of the design system.`);
+        } else if (isStringLiteralNode(node) && new RegExp(RAW_VALUE.source, 'i').test(node.text)) {
+          report('BOUND-9', node, `"${node.text}" is a raw value; a component takes it from a token.`);
+        }
+      }
       ts.forEachChild(node, visit);
     };
     visit(sourceFile);
@@ -362,6 +452,17 @@ function selfTest() {
       'src/data/value.ts': "import { value } from '../domain/value';\nexport { value };\n",
       'src/ui/value.ts': "import { value } from '../domain/value';\nexport { value };\n",
       'src/ui/viewModels/clean.ts': "import { value } from '../../domain/value';\nexport const model = value;\n",
+      'src/ui/design-system/tokens/tokens.css': ':root { --space: 12px; --color: #FFFFFF; }\n',
+      'src/ui/design-system/card.ts': "export const property = '--card-width';\n",
+      'src/ui/views/GoodView.ts': "import { plan } from '../scaffold/plan';\nexport const view = { title: 'Plan', plan };\n",
+      'src/ui/scaffold/plan.ts': "import { property } from '../design-system/card';\nexport const plan = property;\n",
+      'src/ui/design-system/card.css': [
+        '/* 12px in a comment */',
+        '.card { margin: 0 0px; padding: calc(2 * var(--space)); width: var(--card-width); color: var(--other, var(--color)); }',
+        '.card { mask-image: url("./a#fff.svg"); }',
+        '@container (max-width: 299px) { .card { flex: 1; } }',
+        '',
+      ].join('\n'),
       'src/composition/app.ts': [
         "import { value as fromDomain } from '../domain/value';",
         "import { value as fromData } from '../data/value';",
@@ -394,13 +495,39 @@ function selfTest() {
       'src/domain/flow/OnboardingFlow.ts': 'export const flow = 1;\n',
       'src/ui/viewModels/bad-ownership.ts': "import { flow } from '../../domain/flow/OnboardingFlow';\nexport const model = flow;\n",
       'src/stranded/thing.ts': 'export const thing = 1;\n',
+      'src/ui/design-system/bad-import.ts': "import { value } from '../value';\nexport { value };\n",
+      'src/ui/views/BadElementView.ts': "export const view = document.createElement('p');\n",
+      'src/ui/views/BadValueView.ts': "export const gap = '24px';\n",
+      'src/ui/scaffold/bad-import.ts': "import { value } from '../../domain/value';\nexport { value };\n",
+      'src/ui/scaffold/bad-size.css': '.screen { padding: 24px; }\n',
+      'src/ui/design-system/bad-color.css': '.card { color: #abc; }\n',
+      'src/ui/design-system/bad-size.css': '@media (min-width: 1px) {\n  .card { margin: 0 12px; }\n}\n',
+      'src/ui/design-system/bad-duration.css': '.card { transition: color 0.2s; }\n',
+      'src/ui/design-system/bad-property.css': '.card { color: var(--missing); }\n',
     });
 
     const brokenFindings = collectFindings(brokenRoot);
     const codes = new Set(brokenFindings.map((finding) => finding.code));
-    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5', 'BOUND-6']) {
+    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5', 'BOUND-6', 'BOUND-7', 'BOUND-8', 'BOUND-9']) {
       if (!codes.has(expected)) {
         failures.push(`rule ${expected} was not detected in the deliberately broken tree`);
+      }
+    }
+    // One rule covers several mistakes, so each of them has to be found at its own place.
+    for (const [path, line] of [
+      [`${DESIGN_SYSTEM}bad-import.ts`, 1],
+      [`${SCAFFOLD}bad-import.ts`, 1],
+      [`${VIEWS}BadElementView.ts`, 1],
+      [`${VIEWS}BadValueView.ts`, 1],
+      [`${SCAFFOLD}bad-size.css`, 1],
+      [`${DESIGN_SYSTEM}bad-color.css`, 1],
+      [`${DESIGN_SYSTEM}bad-size.css`, 2],
+      [`${DESIGN_SYSTEM}bad-duration.css`, 1],
+      [`${DESIGN_SYSTEM}bad-property.css`, 1],
+    ]) {
+      const lines = brokenFindings.filter((finding) => finding.file === path).map((finding) => finding.line);
+      if (lines.length !== 1 || lines[0] !== line) {
+        failures.push(`expected one finding at ${path}:${line}, got lines [${lines.join(', ')}]`);
       }
     }
   } finally {
@@ -415,7 +542,7 @@ function selfTest() {
     return 1;
   }
 
-  console.log('Boundary self-test passed: seven rule classes detected, clean tree clear.');
+  console.log('Boundary self-test passed: ten rule classes detected, clean tree clear.');
   return 0;
 }
 

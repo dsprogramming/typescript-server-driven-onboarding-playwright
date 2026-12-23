@@ -1,0 +1,21 @@
+/* The whole design system in one cascade layer. */
+@import "./fonts/fonts.css" layer(design-system);
+@import "./tokens/tokens.css" layer(design-system);
+@import "./artwork/icons.css" layer(design-system);
+@import "./artwork/illustrations.css" layer(design-system);
+@import "./base.css" layer(design-system);
+@import "./typeset.css" layer(design-system);
+@import "./components/iconCircle.css" layer(design-system);
+@import "./components/actionButton.css" layer(design-system);
+@import "./components/backButton.css" layer(design-system);
+@import "./components/selectionGroup.css" layer(design-system);
+@import "./components/formField.css" layer(design-system);
+@import "./components/bigNumber.css" layer(design-system);
+@import "./components/infoCard.css" layer(design-system);
+@import "./components/highlightCard.css" layer(design-system);
+@import "./components/noteText.css" layer(design-system);
+@import "./crossfade.css" layer(design-system);
+@import "./components/cardStack.css" layer(design-system);
+@import "./components/loadingScreen.css" layer(design-system);
+@import "./scene/scene.css" layer(design-system);
+@import "./components/forcedColors.css" layer(design-system);

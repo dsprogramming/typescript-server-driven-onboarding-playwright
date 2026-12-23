@@ -101,6 +101,30 @@
 - [ ] Counts in README and this document match the last runs.
 - [ ] Release `v0.0.2` is tagged, the live demo works, and the iOS behavior table maps row for row.
 
+## Block 10 — Design 5.0
+
+- [ ] Every token has the name and the value of the design, in light and dark, and the style sheet is generated from one source.
+- [ ] Every icon and illustration of the design is present, with its dark version where the design has one.
+- [ ] Every component shows each state on the design kit page in light and dark.
+- [ ] The six subjects of a scene look right in a wide, a tall, and a low area.
+- [ ] The cases of the iOS `ScreenPlanTests` pass, together with the web limits of D27.
+- [ ] The scaffold plans a screen before its first paint, and a resize keeps the step, the text, and the focus.
+- [ ] The buttons stay in place while the content scrolls, and the last item can be scrolled clear of them.
+- [ ] Back keeps every answer, and Welcome and the completion screen have none.
+- [ ] The seven screens and the loading screen use components and tokens only, and a guard reports a raw value.
+- [ ] The Content Security Policy is unchanged, and no screen violates it.
+- [ ] The inputs, assertions, and identifiers of the tests from before the design are unchanged.
+- [ ] `npm run verify` passes after every step, and `npm run test:e2e` after steps 6, 7, and 8.
+
+## Block 11 — Design 5.0 polish
+
+- [ ] Every screen is checked in the four arrangements, in light and dark, and with forced colors.
+- [ ] Every option and button can be reached at large text, at 200-percent zoom, at 640x360, and at 320 pixels.
+- [ ] The whole flow works with the keyboard alone, and focus stays visible.
+- [ ] The action is reachable with an on-screen keyboard, checked in Safari on the iOS Simulator.
+- [ ] A step changes with a short transition, and at once when Reduce Motion is on.
+- [ ] The README screenshots, counts, and documents describe design 5.0.
+
 ## Release-readiness check
 
 - [ ] `npm run verify` passes.

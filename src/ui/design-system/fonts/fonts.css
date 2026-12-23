@@ -1,0 +1,18 @@
+/* `DesignFont.ts` starts the download and decides when the page may use the font, so it never changes on a visible screen. */
+@font-face {
+  font-family: "Nunito";
+  src: url("./nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --system-fonts:
+    ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family: var(--system-fonts);
+}
+
+:root[data-font="ready"] {
+  --font-family: "Nunito", var(--system-fonts);
+}

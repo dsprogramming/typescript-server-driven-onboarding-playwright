@@ -1,0 +1,60 @@
+.highlight-card {
+  container-type: inline-size;
+}
+
+.highlight-card__surface {
+  --caption-color: var(--color-highlightSecondary);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--size-highlightCard);
+  padding: var(--space-cardRowsVertical) var(--space-highlightCard);
+  border-radius: var(--radius-card);
+  background: var(--color-highlight);
+  color: var(--color-highlightText);
+  overflow: hidden;
+}
+
+/* The drawing stands on the lower edge of the card, so the empty 9% under its wheels is cut off. */
+.highlight-card .illustration {
+  position: absolute;
+  inset-block-end: calc(-0.09 * var(--illustration-height));
+  inset-inline-end: var(--space-betweenCards);
+}
+
+.highlight-card .big-number {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* The caption wraps beside the drawing. */
+.highlight-card .big-number__caption {
+  padding-inline-end: calc(
+    var(--illustration-width) + var(--space-betweenCards) -
+      var(--space-highlightCard)
+  );
+}
+
+:root:is([data-text-size="larger"], [data-text-size="accessibility"])
+  .highlight-card
+  .illustration {
+  display: none;
+}
+
+:root:is([data-text-size="larger"], [data-text-size="accessibility"])
+  .highlight-card
+  .big-number__caption {
+  padding-inline-end: 0;
+}
+
+/* On a card narrower than on any phone of the design, the number would run into the drawing. */
+@container (max-width: 299px) {
+  .highlight-card .illustration {
+    display: none;
+  }
+
+  .highlight-card .big-number__caption {
+    padding-inline-end: 0;
+  }
+}

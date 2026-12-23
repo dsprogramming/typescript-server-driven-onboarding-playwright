@@ -1,23 +1,28 @@
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton, secondaryButton } from '../design-system/Button';
-import { icon } from '../design-system/Icon';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
-import { selectionMark } from '../design-system/SelectionMark';
-import { equipmentItemIconName } from '../presentation/equipmentItemIconName';
+import {
+  primaryButton,
+  secondaryButton,
+} from '../design-system/components/ActionButton';
+import { selectionGroup } from '../design-system/components/SelectionGroup';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { equipmentItemIcon } from '../presentation/equipmentItemIcon';
 import { equipmentItemTitle } from '../presentation/equipmentItemTitle';
 import { transportModeTitle } from '../presentation/transportModeTitle';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 import type { EquipmentReadinessViewModel } from '../viewModels/EquipmentReadinessViewModel';
 
 export interface EquipmentReadinessViewOptions {
   readonly viewModel: EquipmentReadinessViewModel;
+  readonly onBack: () => void;
   readonly onChangeTransport: () => void;
 }
 
 export function equipmentReadinessView(
   options: EquipmentReadinessViewOptions,
-): HTMLElement {
-  const viewModel = options.viewModel;
-
+): OnboardingScreen {
+  const { viewModel } = options;
+  const { requiredItems } = viewModel;
   const continueButton = primaryButton({
     title: 'Continue',
     testId: AccessibilityID.primaryAction,
@@ -27,54 +32,38 @@ export function equipmentReadinessView(
     },
   });
 
-  const group = document.createElement('div');
-  group.className = 'option-group';
-  group.setAttribute('role', 'group');
-  group.setAttribute('aria-labelledby', AccessibilityID.screen.equipmentReadiness);
-
-  viewModel.requiredItems.forEach((item, index) => {
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.tabIndex = 0;
-    input.className = 'option__input';
-    input.checked = viewModel.isConfirmed(item);
-    input.addEventListener('change', () => {
-      viewModel.toggle(item);
-      continueButton.disabled = !viewModel.isComplete;
-    });
-
-    const label = document.createElement('label');
-    label.className = 'option';
-    label.setAttribute('data-testid', AccessibilityID.option(index));
-
-    const glyph = document.createElement('span');
-    glyph.className = 'option__glyph';
-    glyph.append(icon(equipmentItemIconName(item)));
-
-    const text = document.createElement('span');
-    text.className = 'option__label';
-    text.textContent = equipmentItemTitle(item);
-
-    label.append(input, glyph, text, selectionMark());
-    group.append(label);
-  });
-
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(
-    continueButton,
-    secondaryButton({
-      title: 'Change transport',
-      testId: AccessibilityID.secondaryAction,
-      onClick: options.onChangeTransport,
-    }),
-  );
-
   return onboardingScaffold({
     screen: AccessibilityID.screen.equipmentReadiness,
     title: 'Check your equipment',
     subtitle: `Confirm the essentials for your ${transportModeTitle(viewModel.transportMode).toLowerCase()} setup.`,
-    content: group,
-    footer,
+    picture: {
+      scene: SceneSubject.parcelWith(requiredItems.map(equipmentItemIcon)),
+      inColumn: { kind: 'sceneBehindTitle' },
+    },
+    onBack: options.onBack,
+    content: selectionGroup({
+      kind: 'multiple',
+      labelledBy: AccessibilityID.screen.equipmentReadiness,
+      options: requiredItems.map((item, index) => ({
+        title: equipmentItemTitle(item),
+        icon: equipmentItemIcon(item),
+        testId: AccessibilityID.option(index),
+        isSelected: viewModel.isConfirmed(item),
+      })),
+      onChange: (index) => {
+        const item = requiredItems[index];
+        if (item === undefined) return;
+        viewModel.toggle(item);
+        continueButton.disabled = !viewModel.isComplete;
+      },
+    }),
+    buttons: [
+      continueButton,
+      secondaryButton({
+        title: 'Change transport',
+        testId: AccessibilityID.secondaryAction,
+        onClick: options.onChangeTransport,
+      }),
+    ],
   });
 }

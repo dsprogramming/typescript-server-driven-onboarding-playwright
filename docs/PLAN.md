@@ -3,6 +3,7 @@
 This document records the current design so future changes do not silently replace earlier trade-offs.
 
 The iOS app at tag `v0.0.2` is the behavioral specification.
+The appearance and the layout come from the later design commit that [D22](#d22--design-source) names.
 Most decisions below are the web counterpart of an iOS decision, with the differences called out where the browser needs a different answer.
 
 ## 1. Decisions
@@ -230,6 +231,7 @@ The iOS large-text behavior B15 becomes the two WCAG checks the port was asked f
 The zoom test emulates a 1280x720 window at 200 percent with a 640x360 CSS viewport at double device scale.
 Every screen scrolls instead of compressing, keeps its action reachable, and moves focus to the step heading after navigation.
 A courier can complete the whole flow with the keyboard alone.
+[D28](#d28--screen-scaffold-and-fixed-buttons) replaces the place of the actions with fixed buttons, which stay reachable under the same checks.
 
 Copy is still word for word, including singular and plural forms.
 The estimate remains a planning figure, not a promise of orders or earnings.
@@ -262,6 +264,132 @@ It adds no web-only behavior ID: iOS `v0.0.2` names its own accessibility audit 
 
 Rejected alternative: no scanner, which would leave contrast, name, role, and landmark regressions to a person.
 
+### D22 — Design source
+
+Design 5.0 is a new appearance of the same flow.
+Its source is the iOS repository at commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`: `docs/design` for the rules and values, and `LocalPackages/DesignSystem` for the vector files.
+Only the appearance and the layout come from that commit; behavior, copy, validation, and test identifiers stay with `v0.0.2`.
+When a picture and a number disagree, the number wins, except where the notes of the Android port explain a correction.
+The Android port at commit `4464d18d4005811e231a9deb927830b540429532` is the worked example; the decisions its notes mark for any port are repeated here unless a web reason is recorded.
+The order of work is the one in `docs/design/PORTING.md` of the design commit, with one commit per step.
+
+### D23 — Design tokens and font
+
+`src/ui/design-system/tokens/tokens.ts` is the only source of colors, text styles, distances, radii, and sizes, under the names the design gives them.
+`npm run generate:tokens` writes `tokens.css` from it, and a unit test fails when the two differ, so the style sheets and the screen plan cannot use different numbers.
+The custom properties keep the exact names, such as `--color-textPrimary`, so one search finds a token on every platform.
+Text sizes, line heights, and tracking are in `rem` and follow the text size of the browser; distances and sizes are in pixels.
+Colors and illustrations switch under the same `prefers-color-scheme` query, so they cannot disagree.
+The font is Nunito, the stand-in the design names for SF Pro Rounded, as one variable file copied from the Android port, where the person approved its download.
+Its SIL Open Font License 1.1 is published with the site as `licenses/Nunito-OFL.txt`.
+The file is TrueType, 277 KB or 127 KB with gzip; WOFF2 would save little more and needs a conversion tool.
+
+The design system lives in one CSS cascade layer.
+Rules outside the layer win, so the new styles can grow beside the old ones without changing a screen before its step.
+
+Rejected alternatives: values typed in both TypeScript and CSS (they drift), a token file in JSON (it adds a generation step for types that TypeScript gives for free), and `light-dark()` (illustrations would need a second mechanism).
+
+### D24 — Artwork
+
+The SVG files are used without a change.
+An icon is a CSS mask filled with `currentColor`, so the component that shows it gives it its color; with forced colors it takes the text color of the system.
+An illustration is a background image whose dark file applies under the same query as the dark colors.
+Each drawing is one class, and `Icon` and `Illustration` name those classes for the components, with a prefix that keeps them apart from the wire identifiers of [D7](#d7--typed-option-identity).
+The files are inlined into the style sheet, which the policy already allows for images, so no picture arrives after its text; the font stays a file.
+All 38 files together add less than 6 KB to the style sheet after gzip, and a test keeps them small and limited to plain shapes.
+The parcel takes the 124 x 124 of the design instead of the 200 x 200 of its file.
+
+### D25 — Components and Back
+
+Components wrap native controls: a selection card is a radio button for a single choice and a checkbox for an item to confirm, and a field owns its label and its message.
+A button label shrinks to 75% and then wraps, so no word is lost; at accessibility text sizes it only wraps.
+The rows of an information card keep 4 above and below their text, and the caption of the capacity card wraps beside the parcel.
+On a card narrower than 300, which only a window narrower than any phone of the design has, the parcel gives its room to the number.
+The design leaves the focus ring to the platform, so the web adds its two values to the tokens: 3 wide and 2 away from the control.
+With forced colors, which remove every background, a surface gets an edge.
+
+CSS cannot tell how large the person made the text, or whether a label fits its lines, so one small function, `typeset`, answers both and changes only a custom property and an attribute.
+
+Every step except Welcome and the completion screen shows a Back control.
+It sends the existing `previousStep` request of [D3](#d3--browser-history-navigation), so it does exactly what the browser's Back does and keeps every answer.
+Its circle of 44 stands 16 from the leading safe edge and 2 below the upper one, and over a scene it takes `sceneBubble`, because `card` is almost the color of the dark sky.
+It comes before the heading in the document, so the order for a screen reader is Back, title, description, content, buttons, and Tab from the focused heading still goes to the first control.
+It adds no test identifier; tests find it by its role and name.
+
+### D26 — Scenes
+
+A scene is drawn with CSS alone: container units give the scale, and `sin()` and `cos()` place the icons on their arc.
+This differs from the pure geometry function of the Android port, because the browser can scale the drawing itself, without a script when the window changes.
+The town is one background image that repeats from the middle, so it covers any width without counting strips.
+The script only builds the parts and gives each bubble its angle; the numbers of the design are tokens without a unit, which the scale of the scene multiplies.
+Browser tests check where the parts stand in a wide, a tall, and a low area.
+With forced colors a whole scene keeps its own colors, and the one behind a title goes away, because the words there need the background of the system.
+
+### D27 — Screen plan and its limits
+
+`ScreenLayout` picks one of the four arrangements of the design, and `screenPlan` adds the measured heights and decides the picture, the title, and the buttons in one place.
+Both are pure functions, so unit tests pin every limit without a browser.
+
+- A window is regular from 600 CSS pixels of width and 480 of height, so the 640x360 of the zoom test stays in one short column.
+- The text scale is the root font size divided by 16.
+  Above 1.0 counts as above the default size, and from 1.5 as an accessibility size, the limits of the Android port.
+  Browser zoom is not larger text: it makes the window smaller in CSS pixels.
+- The upper inset covers Back wherever a screen shows it.
+- The buttons have three places: fixed at the bottom, after a short content beside a picture, and after the content in a window too low for both, as [D28](#d28--screen-scaffold-and-fixed-buttons) describes.
+
+The plan has no state before the first measurement, which the iOS one needs: the browser measures and places a screen in one step, so the heights are always known.
+`src/ui/scaffold` holds the plan and imports the design system only.
+
+The browser's own bars can leave a phone less than 700 of height, which gives it the short column; the limit of the design stays.
+
+### D28 — Screen scaffold and fixed buttons
+
+The buttons stay at the bottom while the content scrolls above them; in the split arrangement they follow the content until it no longer fits.
+This replaces the rule of [D19](#d19--web-presentation-and-accessibility) that actions stay in the document flow.
+
+The scaffold attaches a screen, measures it, makes the plan, and applies it in one synchronous step before the browser paints, so no picture appears late and moves the content.
+A `ResizeObserver` repeats that when the window, the text size, or the content changes.
+The widths and the text styles come first, because they decide how the words wrap; every other distance follows the measured heights, so a second pass never changes the first.
+A screen gets an `AbortSignal` when it is shown, and the presenter ends it at the next screen, so nothing keeps watching a screen that is gone.
+Elements never move in the document, so the typed text, its focus, and the scroll position survive.
+Beside a picture only the content scrolls; the title leaves the scrolling part through CSS and stands on the other half.
+A title in large text that is higher than its half scrolls on its own.
+Every picture stands behind the content in one part of the screen, and nothing scrolls while one that shares the space of the content shows.
+A control that gets the focus from a keyboard is shown whole, because Firefox leaves it half covered when a part of it is already in view.
+In very large text a long word breaks between syllables with a hyphen.
+A scrolling part without a control inside gets a tab stop and the name of the screen, because Safari gives it none.
+Calculated sizes are written through `style.setProperty`, which the Content Security Policy allows; no markup carries a style attribute.
+
+The visible height follows `visualViewport`, so the buttons stay above an on-screen keyboard; pinch zoom is ignored.
+The page asks for the whole display with `viewport-fit=cover`, so a scene reaches its edges, and the safe area keeps the words and the controls clear of a notch.
+When less than 120 would stay for the content, the buttons follow it and are reached by scrolling.
+The Android port lets the keyboard cover them there; here they stay reachable without closing the keyboard, and the same rule covers a low window without one.
+
+Loading waits up to one second for the font, in parallel with the configuration.
+If the font is later than that, the visible screen keeps the system font and the next one uses Nunito, so a late font never moves a screen.
+The style sheet therefore names the system font first, and an attribute of the root element that is set only together with a new screen adds Nunito.
+The application starts after its style sheets, because Safari runs a module without waiting for them, and a screen that is measured without its styles gets a wrong plan.
+
+### D29 — Site icon, first paint, launch, and fold
+
+The site icon is the parcel on `launchBackground`, one SVG file with a light and a dark version, without the cheeks and the light in the eyes, which are lost at the size of a tab.
+The icon for a home screen is the light iOS app icon at 180 x 180, because iOS shows neither an SVG icon nor transparency there.
+A browser has no launch screen: the page names its color schemes before any style arrives, so a dark window does not start white, and the loading screen follows on `background`.
+The bar of the browser takes `background` too, and a test compares every one of these colors with the tokens.
+A partly folded screen is not handled, because only some browsers report it; the split arrangement already keeps 36 clear on both sides of the middle. See TD9.
+
+### D30 — Additions to the design
+
+The person approved two additions that the design does not have.
+
+- A public design kit page shows every token, component state, and scene.
+  It is built from the same components at `design-kit/`, under the same Content Security Policy, and shares no code path with the application's start-up.
+  Playwright checks the components on it in the built site.
+- A step changes with a short View Transition where the browser supports it, and at once when Reduce Motion is on.
+  It is only a fade of 0.2 seconds over the page, so a quick tap reaches the new screen under it, and the first screen appears without it.
+
+Layout depends only on browser features that are widely available; a newer feature may only improve what already works without it.
+
 ## 2. Configuration contract
 
 The iOS `flow.json` and `config.json` are the contract at version 1.
@@ -287,6 +415,12 @@ Tests substitute sections through Playwright request interception, never through
 | Zoom, a 320-pixel viewport, focus, and keyboard only | Playwright accessibility scenarios |
 | Contrast, names, roles, and landmarks regress | Axe WCAG 2.1 AA audit of every screen in the Playwright suite |
 | An agent guardrail that stopped guarding | Hook self-tests in `npm run verify` |
+| A component that loses its keyboard use, its size, or its text | Design kit scenarios in every browser, with an axe audit in light and dark |
+| A picture, a title, or buttons that take the wrong place in some window | The cases of the iOS `ScreenPlanTests` and a test on both sides of every limit |
+| A part of a scene in the wrong place | Position tests of the scene in four areas, in every browser |
+| A raw color or size, or a style that names a token nobody defines | Boundary guard, BOUND-8 for style sheets and BOUND-9 for views |
+| A missing or wrong picture, or one that stays light in dark | Artwork tests against the table of the design |
+| A token that differs from the design, or a style sheet that differs from the tokens | Token tests against the design tables, contrast tests, and a test of the generated file |
 
 Coverage percentage is not a target; behavior at architectural and product boundaries is.
 
@@ -304,6 +438,8 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | Implemented |
+| 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Implemented |
 
 ## 5. Deferred work
 
@@ -314,6 +450,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | TD3 | Localization and a string catalog | A second supported locale or copy-management workflow exists |
 | TD4 | Analytics | Events, consent, and data-retention requirements are defined |
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist |
+| TD9 | A picture that ends at the fold of a partly folded screen | Every supported browser reports the fold |
 
 TD5 was end-to-end UI automation in the iOS repository and is implemented here as part of the port, not deferred.
 IDs are not reused, so a reviewer can line this table up with the iOS one.

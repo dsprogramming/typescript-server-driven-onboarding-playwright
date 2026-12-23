@@ -12,6 +12,7 @@ The TypeScript source is split into four layers that mirror the iOS packages:
 | `composition` | The only concrete assembly of loaders, use cases, screens, and history | Every layer and its own files | Nothing above it |
 
 `src/main.ts` is start-up only and may import `composition`; it must not become a second assembly point.
+The design kit is a second page of the site, `design-kit/index.html`, with its own start-up file under `src/composition/designKit`; it shows the design system and starts no flow.
 Tests live under `tests/` and may import the layer under test and test dependencies.
 
 ```text
@@ -86,6 +87,11 @@ Screens never call `history` themselves.
 The adapter reports the state now on top, including its index, so the coordinator can align its cursor.
 Because browser history does not retain the old view objects the way a UIKit stack does, the coordinator rebuilds the screen for the shown step and hands it to a separate screen presenter.
 That presenter is the only DOM-facing seam the coordinator needs.
+It puts the screen into the document, starts it with an `AbortSignal` that it ends at the next screen, and moves the focus to the heading.
+After the first screen it does that inside a short fade, which the browser may start one frame later; the callbacks of the earlier screen are inert by then.
+
+Every step is drawn by one scaffold in `src/ui/scaffold`: it measures the window and the content, a pure function makes the plan, and the scaffold applies it before the browser paints.
+The dependencies go one way: the views use the scaffold, and the scaffold uses the design system.
 The complete design, including reload, Start over, completion, Forward, and Plan another week, is decision D3 in [PLAN.md](PLAN.md#d3--browser-history-navigation).
 
 The views communicate with the coordinator through an output callback and a navigation request callback.
@@ -138,6 +144,9 @@ The executable part is checked by `npm run check:boundaries`; judgement calls re
 - no raw wire identifier appears outside `data`;
 - no browser or Node global appears in `domain`;
 - a view model under `src/ui/viewModels/` does not import navigation, the coordinator, the flow, the session, or a definition loader;
+- a file under `src/ui/design-system/` imports nothing from outside that folder, and one under `src/ui/scaffold/` imports only the design system and its own folder;
+- a style sheet there holds no raw color, size, or duration, and names no custom property that nothing defines;
+- a file under `src/ui/views/` creates and styles no element and writes no raw color or size, because a view only composes components;
 - source files live under a known layer, the start-up file, or an ambient declaration.
 
 The guard has a self-test that builds a deliberately broken tree and proves each class is detected.

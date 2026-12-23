@@ -28,10 +28,10 @@ The iOS app at [tag `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-ser
 
 The record of what was decided and why, so a later change cannot silently replace an earlier trade-off.
 
-- [1. Decisions](PLAN.md#1-decisions) — D1 to D21, from the language and layers to browser history, Playwright, delivery, and the test-only accessibility scanner
+- [1. Decisions](PLAN.md#1-decisions) — D1 to D30, from the language and layers to browser history, Playwright, delivery, the test-only accessibility scanner, and design 5.0
 - [2. Configuration contract](PLAN.md#2-configuration-contract) — the shared iOS contract and its web delivery
 - [3. Test strategy](PLAN.md#3-test-strategy) — each risk paired with the verification that covers it
-- [4. Work blocks](PLAN.md#4-work-blocks) — Blocks 0 to 9 and their state
+- [4. Work blocks](PLAN.md#4-work-blocks) — Blocks 0 to 11 and their state
 - [5. Deferred work](PLAN.md#5-deferred-work) — items that stay out until their trigger fires
 - [6. Product assumptions](PLAN.md#6-product-assumptions) — the working assumptions behind the estimate
 

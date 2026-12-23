@@ -1,0 +1,4 @@
+/* The order of the layers decides which part wins: the scaffold may place a component of the design system, never the other way round. */
+@layer design-system, scaffold;
+@import "./design-system/index.css";
+@import "./scaffold/scaffold.css" layer(scaffold);

@@ -10,9 +10,9 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 210 tests; domain, data, navigation, view models, presentation copy, the capacity-input seam, composition, and release notes |
-| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 21 tests in 6 spec files, in 4 projects (84 runs) |
-| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 7 rule classes |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 499 tests; domain, data, navigation, view models, design tokens, font, and artwork, screen plan, presentation copy, the capacity-input seam, composition, and release notes |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 67 tests in 12 spec files, in 4 projects (266 runs, because only Chromium reports layout shifts): 21 of the flow, 12 of the screen scaffold, 4 of the first paint, 10 of the audit and the focus in five windows, 3 of the step transition, and 17 of the design kit |
+| Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 9 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 25 checks |
 
 `npm run verify` runs the hook and boundary self-tests, the boundary check, lint, types, unit tests, and the production build.
@@ -204,5 +204,6 @@ On macOS 27, the test configuration gives the bundled Firefox a scratch CoreFoun
 |---|---|---|
 | Visual regressions | Playwright's `toHaveScreenshot` needs a baseline per browser and operating system, and D13 rejects a snapshot stack for that ownership and update cost | Layout is asserted structurally (overflow, clipping, overlap); appearance is checked by eye in the release check |
 | Coverage percentage | Not a target under D12 | The behavior table above |
+| A real on-screen keyboard, notch, and Safari toolbar | Playwright opens none of them, so the suite reports a lower visible area instead | Checked by hand for design 5.0 in Safari on the iOS Simulator: iPhone SE with iOS 18.2 and iPhone 17 with iOS 27.2 |
 | Screen-reader announcements | A browser-driven suite cannot hear them reliably | Manual review with a screen reader in the release check |
 | A real deployed Pages smoke test | The suite runs offline against the same `dist/` that is deployed; checking the public URL would be a network call outside the suite | Manual smoke test after deployment |

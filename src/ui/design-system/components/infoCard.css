@@ -1,0 +1,107 @@
+.info-card {
+  min-width: 0;
+  padding: var(--space-cardRowsVertical) var(--space-infoCard);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.info-card--centered {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-cardRowsVertical);
+  /* The surface and its content each keep 8 above and below. */
+  padding: calc(2 * var(--space-cardRowsVertical)) var(--space-noteInset);
+  text-align: center;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-iconToLabel);
+  min-height: var(--size-featureRow);
+  padding-block: var(--space-noteInset);
+  font: var(--text-rowValue);
+  overflow-wrap: anywhere;
+}
+
+.summary-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-iconToLabelCompact);
+  min-height: var(--size-summaryRow);
+  padding-block: var(--space-noteInset);
+  padding-inline-start: calc(
+    var(--iconCircle-small) + var(--space-iconToLabelCompact)
+  );
+}
+
+.summary-row:not(:last-child) {
+  border-block-end: var(--size-divider) solid var(--color-divider);
+}
+
+.summary-row dt {
+  color: var(--color-textSecondary);
+  font: var(--text-rowLabel);
+}
+
+.summary-row dd {
+  min-width: 0;
+  margin: 0;
+  font: var(--text-rowValue);
+  overflow-wrap: anywhere;
+}
+
+/* The icon belongs to the term, and stands beside both lines when the value moves under the label. */
+.summary-row .icon-circle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  margin-block: auto;
+}
+
+.icon-tiles {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-tile {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-labelToField);
+  min-width: 0;
+  padding-inline: var(--space-noteInset);
+  font: var(--text-smallLabel);
+}
+
+.icon-tile .fitted-label {
+  align-self: stretch;
+}
+
+:root[data-text-size="accessibility"] :is(.feature-row, .summary-row) .icon-circle {
+  display: none;
+}
+
+:root[data-text-size="accessibility"] .summary-row {
+  padding-inline-start: 0;
+}
+
+:root[data-text-size="accessibility"] .icon-tiles {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-betweenSections);
+}

@@ -1,0 +1,16 @@
+.fitted-label {
+  display: block;
+  min-width: 0;
+  font-size: calc(1em * var(--fitted-scale, 1));
+}
+
+.fitted-label[data-wraps] {
+  overflow-wrap: anywhere;
+}
+
+.text-size-probe {
+  position: absolute;
+  width: 1em;
+  height: 0;
+  visibility: hidden;
+}

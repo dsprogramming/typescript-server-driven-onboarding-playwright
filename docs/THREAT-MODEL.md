@@ -36,7 +36,7 @@ The repository also exposes its source, workflows, and the `dist` directory the 
 
 | Control | What it stops | Where it is |
 |---|---|---|
-| Content Security Policy in the document | Injected script, external script or style, object embedding, base-URL hijack, and network destinations other than self | [`index.html`](../index.html), `meta http-equiv="Content-Security-Policy"` |
+| Content Security Policy in the document | Injected script, external script or style, object embedding, base-URL hijack, and network destinations other than self | [`index.html`](../index.html) and [`design-kit/index.html`](../design-kit/index.html), `meta http-equiv="Content-Security-Policy"`; a unit test keeps both the same |
 | Text-only rendering | XSS through configuration copy: the views create elements and assign `textContent`, not `innerHTML`, and there is no `eval` | `src/ui` |
 | One validated definition with atomic fallback | A malformed or mismatched configuration cannot partially apply | `src/data`; decision [D6](PLAN.md#d6--atomic-definition-loading) |
 | Zero runtime dependencies, exact-pinned development dependencies, and a committed lockfile installed with `npm ci` | A substituted runtime package and unpinned dependency drift | `package.json`, `package-lock.json`; decision [D13](PLAN.md#d13--dependencies) |

@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#007aff"/>
-  <path d="M18 33l9 9 19-22" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 3 208 208" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .ground { fill: #0B6E69 }
+    .wheel { fill: #12302E }
+    @media (prefers-color-scheme: dark) {
+      .ground { fill: #0D2422 }
+      .wheel { fill: #2F6F67 }
+    }
+  </style>
+  <rect class="ground" y="3" width="208" height="208" rx="46"/>
+  <circle class="wheel" cx="70" cy="160" r="22"/>
+  <circle class="wheel" cx="138" cy="160" r="22"/>
+  <circle cx="70" cy="160" r="8.5" fill="#FFFFFF"/>
+  <circle cx="138" cy="160" r="8.5" fill="#FFFFFF"/>
+  <rect x="36" y="32" width="136" height="118" rx="28" fill="#FF8A66"/>
+  <path d="M36 118H172V122A28 28 0 0 1 144 150H64A28 28 0 0 1 36 122Z" fill="#F2734E"/>
+  <path d="M90 32H118V60Q118 66 112 66H96Q90 66 90 60Z" fill="#FFE3D8"/>
+  <circle cx="78" cy="90" r="8.5" fill="#3A1206"/>
+  <circle cx="130" cy="90" r="8.5" fill="#3A1206"/>
+  <path d="M91 101Q104 116 117 101" fill="none" stroke="#3A1206" stroke-width="6.5"/>
 </svg>
