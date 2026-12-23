@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - The tokens of design 5.0 in one TypeScript source with a generated style sheet, the Nunito font with its license, and decisions D22 to D30. No screen changes yet.
 - The 17 icons and 11 illustrations of design 5.0, light and dark.
+- The components of design 5.0 on native controls, and a public design kit page at `design-kit/` that shows each of them, checked in every browser.
+- Two rules in the boundary guard: the design system imports nothing from outside itself, and its style sheets use tokens only.
 
 ## [0.0.2] — 2026-12-19
 

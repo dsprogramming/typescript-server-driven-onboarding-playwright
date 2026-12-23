@@ -119,6 +119,8 @@ export const size = {
   featureRow: 60,
   summaryRow: 50,
   selectionMark: 26,
+  /** The design leaves Back to the system bar of iOS, so this is the grid its icon is drawn on. */
+  backIcon: 24,
   selectionBorder: 2,
   divider: 1,
 } as const satisfies Record<string, number>;
@@ -137,4 +139,10 @@ export type IconCircleSize = keyof typeof iconCircle;
 export const motion = {
   selectionSeconds: 0.15,
   pressedOpacity: 0.8,
+} as const satisfies Record<string, number>;
+
+/** The keyboard focus ring. The design leaves it to the platform, and the web has to draw its own. */
+export const focusRing = {
+  width: 3,
+  gap: 2,
 } as const satisfies Record<string, number>;

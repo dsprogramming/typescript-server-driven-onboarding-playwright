@@ -31,7 +31,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 ## At a glance
 
 - **Documentation first.** 19 behaviors (B1 to B19) from the iOS [`docs/TESTING.md`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md), each [traced to the unit tests and Playwright scenarios](docs/TESTING.md#2-behavior-coverage) that prove it; a missing test is an empty cell, not a surprise.
-- **Playwright across engines.** 21 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 84 runs on every push, with traces, screenshots, and videos on failure.
+- **Playwright across engines.** 31 end-to-end tests in Chromium, Firefox, WebKit, and a phone viewport: 124 runs on every push, with traces, screenshots, and videos on failure.
 - **A layered harness.** Scenarios read like a courier's story; steps hold the vocabulary; pages hold the locators; fixtures inject configuration through `page.route`, never through a test hook in production code.
 - **Exact results.** Every estimate is asserted as a number, with its arithmetic in a comment beside it, against the same production build that is deployed.
 - **AI under guardrails.** A Claude Code workspace that lives in Git: agents, skills, commands, and hooks, where every rule the agent must follow is a program with its own test.
@@ -311,7 +311,7 @@ npx playwright show-report
 | Command | What you see |
 |---|---|
 | `npm run test:e2e -- --ui --project=chromium` | Playwright UI mode: the test tree, time travel through each action, DOM, console, and network |
-| `npm run test:e2e -- --headed --project=chromium --workers=1` | All 21 courier flows in a visible Chromium window, one at a time |
+| `npm run test:e2e -- --headed --project=chromium --workers=1` | All 31 tests in a visible Chromium window, one at a time |
 | `npm run test:e2e -- --debug --project=chromium` | The Playwright Inspector, paused for step-by-step debugging |
 | `npm run test:e2e -- --project=chromium --trace on` | A trace for every test, including passing ones |
 | `npm run test:e2e -- --project=webkit tests/e2e/scenarios/OnboardingHappyPath.spec.ts` | One scenario file in one browser |
@@ -340,9 +340,9 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 
 | Layer | Framework | Size | Result at `v0.0.2` |
 |---|---|---|---|
-| End-to-end flow | Playwright | 21 tests in 6 spec files × 4 projects = **84 runs** | Passing |
-| Domain, data, and UI logic | Vitest | **344 tests** | Passing |
-| Architecture boundaries | Node script | 7 rule classes, each proven by a self-test | Passing; real tree clear |
+| End-to-end flow | Playwright | 31 tests in 7 spec files × 4 projects = **124 runs** | Passing |
+| Domain, data, and UI logic | Vitest | **354 tests** | Passing |
+| Architecture boundaries | Node script | 9 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |
 

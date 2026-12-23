@@ -1,0 +1,78 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-labelToField);
+  min-width: 0;
+}
+
+.form-field__label {
+  color: var(--color-textPrimary);
+  font: var(--text-rowValue);
+}
+
+.form-field__surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-selectionCard);
+  margin: 0;
+  padding: var(--space-cardRowsVertical) var(--space-cardTrailing)
+    var(--space-cardRowsVertical)
+    calc(
+      var(--space-cardLeading) + var(--iconCircle-large) +
+        var(--space-iconToLabel)
+    );
+  border: var(--size-selectionBorder) solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  color: var(--color-textPrimary);
+  caret-color: var(--color-accent);
+  font: var(--text-inputValue);
+  appearance: none;
+}
+
+.form-field__input::placeholder {
+  color: var(--color-placeholder);
+  font: var(--text-description);
+  /* The line of the value, so the smaller text stays in its middle. */
+  line-height: inherit;
+  opacity: 1;
+}
+
+.form-field__input:focus {
+  border-color: var(--color-selectionBorder);
+  outline: none;
+}
+
+.form-field__surface .icon-circle {
+  position: absolute;
+  inset-inline-start: calc(
+    var(--size-selectionBorder) + var(--space-cardLeading)
+  );
+  pointer-events: none;
+}
+
+.form-field__input:focus + .icon-circle {
+  --circle-background: var(--color-iconBackgroundSelected);
+  --circle-icon: var(--color-iconSelected);
+}
+
+.form-field__error {
+  margin: 0;
+  padding-inline: var(--space-noteInset);
+  color: var(--color-error);
+  font: var(--text-cardCaption);
+}
+
+:root[data-text-size="accessibility"] .form-field .icon-circle {
+  display: none;
+}
+
+:root[data-text-size="accessibility"] .form-field__input {
+  padding-inline-start: var(--space-cardLeading);
+}

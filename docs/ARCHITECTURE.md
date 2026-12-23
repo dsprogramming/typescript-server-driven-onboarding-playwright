@@ -12,6 +12,7 @@ The TypeScript source is split into four layers that mirror the iOS packages:
 | `composition` | The only concrete assembly of loaders, use cases, screens, and history | Every layer and its own files | Nothing above it |
 
 `src/main.ts` is start-up only and may import `composition`; it must not become a second assembly point.
+The design kit is a second page of the site, `design-kit/index.html`, with its own start-up file under `src/composition/designKit`; it shows the design system and starts no flow.
 Tests live under `tests/` and may import the layer under test and test dependencies.
 
 ```text
@@ -138,6 +139,8 @@ The executable part is checked by `npm run check:boundaries`; judgement calls re
 - no raw wire identifier appears outside `data`;
 - no browser or Node global appears in `domain`;
 - a view model under `src/ui/viewModels/` does not import navigation, the coordinator, the flow, the session, or a definition loader;
+- a file under `src/ui/design-system/` imports nothing from outside that folder;
+- a style sheet there holds no raw color, size, or duration, and names no custom property that nothing defines;
 - source files live under a known layer, the start-up file, or an ambient declaration.
 
 The guard has a self-test that builds a deliberately broken tree and proves each class is detected.

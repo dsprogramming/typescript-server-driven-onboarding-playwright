@@ -94,6 +94,7 @@
   --size-featureRow: 60px;
   --size-summaryRow: 50px;
   --size-selectionMark: 26px;
+  --size-backIcon: 24px;
   --size-selectionBorder: 2px;
   --size-divider: 1px;
   --iconCircle-large: 60px;
@@ -102,6 +103,8 @@
   --iconCircle-medium-icon: 26px;
   --iconCircle-small: 34px;
   --iconCircle-small-icon: 21px;
+  --focus-width: 3px;
+  --focus-gap: 2px;
   --motion-selection: 0.15s;
   --motion-pressedOpacity: 0.8;
 }

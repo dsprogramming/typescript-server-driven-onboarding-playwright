@@ -1,0 +1,13 @@
+/* Forced colors remove every background, so a surface that was only a color gets an edge. */
+@media (forced-colors: active) {
+  .action-button,
+  .back-button,
+  .info-card,
+  .highlight-card__surface {
+    border: var(--size-divider) solid;
+  }
+
+  .form-field__input:focus {
+    outline: var(--focus-width) solid;
+  }
+}

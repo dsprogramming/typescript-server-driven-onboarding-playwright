@@ -1,0 +1,98 @@
+.selection-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-betweenCards);
+  min-width: 0;
+}
+
+.selection-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-iconToLabel);
+  min-height: var(--size-selectionCard);
+  padding: var(--space-cardRowsVertical) var(--space-cardTrailing)
+    var(--space-cardRowsVertical) var(--space-cardLeading);
+  /* The border keeps its space while it is invisible, so a selection never moves the content. */
+  border: var(--size-selectionBorder) solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  color: var(--color-textPrimary);
+  cursor: pointer;
+  transition: border-color var(--motion-selection) ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The native control covers the card, so a screen reader draws its frame around the whole card. */
+.selection-card__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.selection-card__title {
+  flex: 1;
+  min-width: 0;
+  font: var(--text-cardLabel);
+  overflow-wrap: anywhere;
+}
+
+.selection-mark {
+  display: grid;
+  flex: none;
+  /* The icon is as large as the circle with its border, so it is the track that has to be centered. */
+  place-content: center;
+  width: var(--size-selectionMark);
+  height: var(--size-selectionMark);
+  border: var(--size-selectionBorder) solid var(--color-radioBorder);
+  border-radius: 50%;
+  transition-property: background-color, border-color;
+  transition-duration: var(--motion-selection);
+  transition-timing-function: ease-out;
+}
+
+.selection-mark .icon {
+  width: var(--size-selectionMark);
+  height: var(--size-selectionMark);
+  color: var(--color-buttonPrimaryText);
+  visibility: hidden;
+}
+
+.selection-card:has(:checked) {
+  --circle-background: var(--color-iconBackgroundSelected);
+  --circle-icon: var(--color-iconSelected);
+  border-color: var(--color-selectionBorder);
+}
+
+.selection-card:has(:checked) .selection-mark {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.selection-card:has(:checked) .selection-mark .icon {
+  visibility: visible;
+}
+
+.selection-card:active {
+  opacity: var(--motion-pressedOpacity);
+}
+
+.selection-card:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--focus-gap);
+}
+
+:root[data-text-size="accessibility"] .selection-card .icon-circle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-card,
+  .selection-mark {
+    transition: none;
+  }
+}

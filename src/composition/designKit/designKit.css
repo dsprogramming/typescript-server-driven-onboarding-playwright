@@ -1,0 +1,147 @@
+/* The page around the samples. The samples themselves are styled by the design system alone. */
+.kit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 342px), 1fr));
+  gap: 48px 40px;
+  align-items: start;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 40px var(--space-screenEdge) 64px;
+}
+
+.kit__header,
+.kit__section--wide {
+  grid-column: 1 / -1;
+}
+
+.kit__title,
+.kit__heading,
+.kit__lead,
+.kit__text,
+.kit__detail {
+  margin: 0;
+}
+
+.kit__title {
+  font: var(--text-screenTitleLarge);
+  letter-spacing: var(--tracking-screenTitleLarge);
+}
+
+.kit__heading {
+  font: var(--text-cardLabel);
+}
+
+.kit__lead,
+.kit__detail {
+  color: var(--color-textSecondary);
+}
+
+.kit__detail {
+  font: var(--text-note);
+}
+
+.kit__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-betweenCards);
+  min-width: 0;
+}
+
+.kit__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-betweenButtons);
+  max-width: 326px;
+}
+
+.kit__row {
+  display: flex;
+  gap: var(--space-betweenButtons);
+}
+
+.kit__scene {
+  display: inline-grid;
+  margin-block: -8px;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--color-sceneSky);
+}
+
+.kit__text {
+  overflow-wrap: anywhere;
+}
+
+.kit__samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 20px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit__samples--icons {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+
+.kit__samples--illustrations {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.kit__sample {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kit__name {
+  font: var(--text-smallLabel);
+  overflow-wrap: anywhere;
+}
+
+.kit__swatch {
+  display: block;
+  height: 56px;
+  border: 1px solid var(--color-radioBorder);
+  border-radius: 16px;
+}
+
+.kit__sample .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-icon);
+}
+
+.kit__sample .illustration {
+  max-width: 100%;
+}
+
+:root[data-text-size="accessibility"] .kit__pair {
+  grid-template-columns: 1fr;
+}
+
+.kit__measures {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  font: var(--text-note);
+}
+
+.kit__measure dt {
+  overflow-wrap: anywhere;
+}
+
+.kit__measure dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--color-textSecondary);
+}
+
+.kit__bar {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--color-accent);
+}

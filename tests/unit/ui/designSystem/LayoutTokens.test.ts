@@ -92,6 +92,7 @@ describe('Typography and sizes', () => {
       featureRow: 60,
       summaryRow: 50,
       selectionMark: 26,
+      backIcon: 24,
       selectionBorder: 2,
       divider: 1,
     });

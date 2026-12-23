@@ -1,0 +1,39 @@
+.icon-circle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--circle-diameter);
+  height: var(--circle-diameter);
+  border-radius: 50%;
+  background: var(--circle-background, var(--color-iconBackground));
+  color: var(--circle-icon, var(--color-icon));
+  transition-property: background-color, color;
+  transition-duration: var(--motion-selection);
+  transition-timing-function: ease-out;
+}
+
+.icon-circle .icon {
+  width: var(--circle-icon-size);
+  height: var(--circle-icon-size);
+}
+
+.icon-circle--large {
+  --circle-diameter: var(--iconCircle-large);
+  --circle-icon-size: var(--iconCircle-large-icon);
+}
+
+.icon-circle--medium {
+  --circle-diameter: var(--iconCircle-medium);
+  --circle-icon-size: var(--iconCircle-medium-icon);
+}
+
+.icon-circle--small {
+  --circle-diameter: var(--iconCircle-small);
+  --circle-icon-size: var(--iconCircle-small-icon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-circle {
+    transition: none;
+  }
+}

@@ -1,0 +1,15 @@
+.big-number__caption,
+.big-number__value {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.big-number__caption {
+  color: var(--caption-color, var(--color-textSecondary));
+  font: var(--text-cardCaption);
+}
+
+.big-number__value {
+  font: var(--text-bigNumber);
+  letter-spacing: var(--tracking-bigNumber);
+}

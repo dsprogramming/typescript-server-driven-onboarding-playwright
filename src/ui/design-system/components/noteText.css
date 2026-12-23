@@ -1,0 +1,6 @@
+.note-text {
+  margin: 0;
+  padding-inline: var(--space-noteInset);
+  color: var(--color-textSecondary);
+  font: var(--text-note);
+}

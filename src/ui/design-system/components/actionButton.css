@@ -1,0 +1,36 @@
+.action-button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-button);
+  margin: 0;
+  padding: var(--space-cardRowsVertical) var(--space-infoCard);
+  border: 0;
+  border-radius: var(--radius-button);
+  font: var(--text-button);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-button--primary {
+  background: var(--color-buttonPrimary);
+  color: var(--color-buttonPrimaryText);
+}
+
+.action-button--secondary {
+  background: var(--color-card);
+  color: var(--color-textPrimary);
+}
+
+.action-button:active {
+  opacity: var(--motion-pressedOpacity);
+}
+
+.action-button:disabled {
+  background: var(--color-buttonDisabled);
+  color: var(--color-buttonDisabledText);
+  opacity: 1;
+  cursor: not-allowed;
+}

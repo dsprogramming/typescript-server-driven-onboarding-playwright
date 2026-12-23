@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   color,
+  focusRing,
   iconCircle,
   motion,
   radius,
@@ -72,6 +73,7 @@ export function tokensCss(): string {
     ...lengths('radius', radius),
     ...lengths('size', size),
     ...iconCircles(),
+    ...lengths('focus', focusRing),
     ['motion-selection', `${String(motion.selectionSeconds)}s`],
     ['motion-pressedOpacity', String(motion.pressedOpacity)],
   ];

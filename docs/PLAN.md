@@ -304,6 +304,11 @@ The parcel takes the 124 x 124 of the design instead of the 200 x 200 of its fil
 Components wrap native controls: a selection card is a radio button for a single choice and a checkbox for an item to confirm, and a field owns its label and its message.
 A button label shrinks to 75% and then wraps, so no word is lost; at accessibility text sizes it only wraps.
 The rows of an information card keep 4 above and below their text, and the caption of the capacity card wraps beside the parcel.
+On a card narrower than 300, which only a window narrower than any phone of the design has, the parcel gives its room to the number.
+The design leaves the focus ring to the platform, so the web adds its two values to the tokens: 3 wide and 2 away from the control.
+With forced colors, which remove every background, a surface gets an edge.
+
+CSS cannot tell how large the person made the text, or whether a label fits its lines, so one small function, `typeset`, answers both and changes only a custom property and an attribute.
 
 Every step except Welcome and the completion screen shows a Back control.
 It sends the existing `previousStep` request of [D3](#d3--browser-history-navigation), so it does exactly what the browser's Back does and keeps every answer.
@@ -358,7 +363,8 @@ A partly folded screen is not handled, because only some browsers report it; the
 The person approved two additions that the design does not have.
 
 - A public design kit page shows every token, component state, and scene.
-  It is built from the same components and shares no code path with the application's start-up, and Playwright checks the components on it in the built site.
+  It is built from the same components at `design-kit/`, under the same Content Security Policy, and shares no code path with the application's start-up.
+  Playwright checks the components on it in the built site.
 - A step changes with a short View Transition where the browser supports it, and at once when Reduce Motion is on.
 
 Layout depends only on browser features that are widely available; a newer feature may only improve what already works without it.
@@ -388,6 +394,8 @@ Tests substitute sections through Playwright request interception, never through
 | Zoom, a 320-pixel viewport, focus, and keyboard only | Playwright accessibility scenarios |
 | Contrast, names, roles, and landmarks regress | Axe WCAG 2.1 AA audit of every screen in the Playwright suite |
 | An agent guardrail that stopped guarding | Hook self-tests in `npm run verify` |
+| A component that loses its keyboard use, its size, or its text | Design kit scenarios in every browser, with an axe audit in light and dark |
+| A raw color or size, or a style that names a token nobody defines | Boundary guard, BOUND-8 |
 | A missing or wrong picture, or one that stays light in dark | Artwork tests against the table of the design |
 | A token that differs from the design, or a style sheet that differs from the tokens | Token tests against the design tables, contrast tests, and a test of the generated file |
 
@@ -407,7 +415,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 2 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 3 of 8 |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work

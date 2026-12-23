@@ -2,6 +2,8 @@
 .illustration {
   display: block;
   flex: none;
+  width: var(--illustration-width);
+  height: var(--illustration-height);
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;

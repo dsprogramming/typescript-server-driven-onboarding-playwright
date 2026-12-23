@@ -1,0 +1,28 @@
+.back-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-minimumTouchTarget);
+  height: var(--size-minimumTouchTarget);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-textPrimary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button[data-over-scene] {
+  background: var(--color-sceneBubble);
+}
+
+.back-button .icon {
+  width: var(--size-backIcon);
+  height: var(--size-backIcon);
+}
+
+.back-button:active {
+  opacity: var(--motion-pressedOpacity);
+}
