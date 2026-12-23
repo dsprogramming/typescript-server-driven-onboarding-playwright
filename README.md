@@ -16,7 +16,7 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 [![CI](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml)
 [![Deploy](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml/badge.svg)](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/deploy.yml)
-[![Playwright](https://img.shields.io/badge/Playwright-266%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#results)
+[![Playwright](https://img.shields.io/badge/Playwright-278%20browser%20runs-2EAD33?logo=playwright&logoColor=white)](#results)
 [![iOS specification](https://img.shields.io/badge/iOS%20spec-v0.0.2-blue?logo=apple)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-agent%20config%20in%20Git-D97757)](#ai-assisted-engineering)
 [![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](#architecture-and-stack)
@@ -347,7 +347,7 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 
 | Layer | Framework | Size | Result at `v0.1.0` |
 |---|---|---|---|
-| End-to-end flow | Playwright | 67 tests in 12 spec files × 4 projects = **266 runs**; one test needs a report that only Chromium gives | Passing |
+| End-to-end flow | Playwright | 70 tests in 13 spec files × 4 projects = **278 runs**; one test needs a report that only Chromium gives | Passing |
 | Domain, data, and UI logic | Vitest | **499 tests** | Passing |
 | Architecture boundaries | Node script | 10 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |

@@ -385,6 +385,9 @@ The person approved two additions that the design does not have.
 - A public design kit page shows every token, component state, and scene.
   It is built from the same components at `design-kit/`, under the same Content Security Policy, and shares no code path with the application's start-up.
   Playwright checks the components on it in the built site.
+  The page starts in the theme of the system, and a switch that stays in view shows it in light or dark.
+  The switch changes the media of the `prefers-color-scheme` rules that are already loaded, so the design system keeps its one mechanism from [D23](#d23--design-tokens-and-font) and the application ships no second one.
+  The choice is not stored, and the application itself has no switch, because the design gives it none.
 - A step changes with a short View Transition where the browser supports it, and at once when Reduce Motion is on.
   It is only a fade of 0.2 seconds over the page, so a quick tap reaches the new screen under it, and the first screen appears without it.
 

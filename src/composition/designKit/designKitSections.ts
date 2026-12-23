@@ -309,7 +309,7 @@ export function designKitSections(): HTMLElement[] {
         element('h1', { className: 'kit__title', text: 'Design kit' }),
         element('p', {
           className: 'kit__lead',
-          text: 'Every token and component of RouteReady, in light and dark with your system.',
+          text: 'Every token and component of RouteReady, in light and dark.',
         }),
       ],
     }),
