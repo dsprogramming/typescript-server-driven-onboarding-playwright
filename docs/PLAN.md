@@ -292,9 +292,11 @@ Rejected alternatives: values typed in both TypeScript and CSS (they drift), a t
 ### D24 — Artwork
 
 The SVG files are used without a change.
-An icon is a CSS mask filled with `currentColor`, so the component that shows it gives it its color.
-An illustration is a custom property with a light and a dark value beside the colors.
+An icon is a CSS mask filled with `currentColor`, so the component that shows it gives it its color; with forced colors it takes the text color of the system.
+An illustration is a background image whose dark file applies under the same query as the dark colors.
+Each drawing is one class, and `Icon` and `Illustration` name those classes for the components, with a prefix that keeps them apart from the wire identifiers of [D7](#d7--typed-option-identity).
 The files are inlined into the style sheet, which the policy already allows for images, so no picture arrives after its text; the font stays a file.
+All 38 files together add less than 6 KB to the style sheet after gzip, and a test keeps them small and limited to plain shapes.
 The parcel takes the 124 x 124 of the design instead of the 200 x 200 of its file.
 
 ### D25 — Components and Back
@@ -386,6 +388,7 @@ Tests substitute sections through Playwright request interception, never through
 | Zoom, a 320-pixel viewport, focus, and keyboard only | Playwright accessibility scenarios |
 | Contrast, names, roles, and landmarks regress | Axe WCAG 2.1 AA audit of every screen in the Playwright suite |
 | An agent guardrail that stopped guarding | Hook self-tests in `npm run verify` |
+| A missing or wrong picture, or one that stays light in dark | Artwork tests against the table of the design |
 | A token that differs from the design, or a style sheet that differs from the tokens | Token tests against the design tables, contrast tests, and a test of the generated file |
 
 Coverage percentage is not a target; behavior at architectural and product boundaries is.
@@ -404,7 +407,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 1 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 2 of 8 |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work

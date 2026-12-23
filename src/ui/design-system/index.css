@@ -1,6 +1,8 @@
 /*
- * The design system in one cascade layer.
- * A rule outside the layer wins, so the screens keep their present look until they change over in Block 10, step 7.
+ * The whole design system in one cascade layer.
+ * Until the screens change over in Block 10, `styles.css` takes only the fonts and the tokens, so nothing here can touch them.
  */
 @import "./fonts/fonts.css" layer(design-system);
 @import "./tokens/tokens.css" layer(design-system);
+@import "./artwork/icons.css" layer(design-system);
+@import "./artwork/illustrations.css" layer(design-system);

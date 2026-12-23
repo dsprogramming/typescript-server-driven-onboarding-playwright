@@ -11,7 +11,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 Blocks 0 to 9 are implemented: the complete domain, data, UI, and composition layers exist, all 16 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, and the app is live on GitHub Pages.
 Release v0.0.2 is tagged and published.
-Block 10, design 5.0, is in progress: step 1 of 8, the tokens and the font, is implemented, and no screen has changed yet.
+Block 10, design 5.0, is in progress: steps 1 and 2 of 8, the tokens, the font, and the artwork, are implemented, and no screen has changed yet.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.

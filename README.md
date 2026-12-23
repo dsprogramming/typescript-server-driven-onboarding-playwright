@@ -341,7 +341,7 @@ This is the one place the counts are kept; the [CI badge](https://github.com/dsp
 | Layer | Framework | Size | Result at `v0.0.2` |
 |---|---|---|---|
 | End-to-end flow | Playwright | 21 tests in 6 spec files × 4 projects = **84 runs** | Passing |
-| Domain, data, and UI logic | Vitest | **283 tests** | Passing |
+| Domain, data, and UI logic | Vitest | **344 tests** | Passing |
 | Architecture boundaries | Node script | 7 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |

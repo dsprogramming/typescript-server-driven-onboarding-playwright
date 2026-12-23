@@ -1,0 +1,103 @@
+/* Every illustration is decoration. The dark drawings switch under the same query as the colors. */
+.illustration {
+  display: block;
+  flex: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.illustration-welcome {
+  background-image: url("./illustrations/welcome-light.svg");
+}
+
+.illustration-service-area {
+  background-image: url("./illustrations/service-area-light.svg");
+}
+
+.illustration-availability {
+  background-image: url("./illustrations/availability-light.svg");
+}
+
+.illustration-parcel {
+  background-image: url("./illustrations/parcel.svg");
+}
+
+.illustration-ready {
+  background-image: url("./illustrations/ready-light.svg");
+}
+
+.illustration-scene-parcel {
+  background-image: url("./illustrations/scene-parcel-light.svg");
+}
+
+.illustration-scene-parcel-moving {
+  background-image: url("./illustrations/scene-parcel-moving-light.svg");
+}
+
+.illustration-scene-car {
+  background-image: url("./illustrations/scene-car-light.svg");
+}
+
+.illustration-scene-ready {
+  background-image: url("./illustrations/scene-ready-light.svg");
+}
+
+.illustration-scene-skyline {
+  background-image: url("./illustrations/scene-skyline-light.svg");
+}
+
+.illustration-scene-sky {
+  background-image: url("./illustrations/scene-sky-light.svg");
+}
+
+@media (prefers-color-scheme: dark) {
+  .illustration-welcome {
+    background-image: url("./illustrations/welcome-dark.svg");
+  }
+
+
+  .illustration-service-area {
+    background-image: url("./illustrations/service-area-dark.svg");
+  }
+
+
+  .illustration-availability {
+    background-image: url("./illustrations/availability-dark.svg");
+  }
+
+
+  .illustration-ready {
+    background-image: url("./illustrations/ready-dark.svg");
+  }
+
+
+  .illustration-scene-parcel {
+    background-image: url("./illustrations/scene-parcel-dark.svg");
+  }
+
+
+  .illustration-scene-parcel-moving {
+    background-image: url("./illustrations/scene-parcel-moving-dark.svg");
+  }
+
+
+  .illustration-scene-car {
+    background-image: url("./illustrations/scene-car-dark.svg");
+  }
+
+
+  .illustration-scene-ready {
+    background-image: url("./illustrations/scene-ready-dark.svg");
+  }
+
+
+  .illustration-scene-skyline {
+    background-image: url("./illustrations/scene-skyline-dark.svg");
+  }
+
+
+  .illustration-scene-sky {
+    background-image: url("./illustrations/scene-sky-dark.svg");
+  }
+}
