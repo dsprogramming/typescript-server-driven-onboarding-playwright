@@ -66,6 +66,7 @@ function textStyles(): Declaration[] {
       `${String(style.weight)} ${rem(style.fontSize)} / ${rem(style.lineHeight)} var(--font-family)`,
     ],
     [`tracking-${name}`, rem(style.tracking)],
+    [`line-${name}`, rem(style.lineHeight)],
   ]);
 }
 

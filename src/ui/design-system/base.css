@@ -21,3 +21,9 @@ body {
   outline: var(--focus-width) solid var(--color-accent);
   outline-offset: var(--focus-gap);
 }
+
+/* A long word that is wider than its line breaks between syllables, with a hyphen, before it breaks anywhere. */
+:root[data-text-size="accessibility"] body {
+  hyphens: auto;
+  hyphenate-limit-chars: 9 3 3;
+}

@@ -61,6 +61,9 @@ function setTabStop(part: HTMLElement, isStop: boolean, labelledBy: string): voi
   }
 }
 
+const isPinchZoomed = (): boolean =>
+  (window.visualViewport?.scale ?? 1) > 1;
+
 const pixels = (value: string): number => Number.parseFloat(value) || 0;
 
 function setStyles(target: HTMLElement, styles: Styles): void {
@@ -196,6 +199,11 @@ class Scaffold implements OnboardingScaffold {
       window.visualViewport?.addEventListener(event, update, { signal });
     }
 
+    // Firefox leaves a control half covered when a part of it is already in view.
+    this.element.addEventListener('focusin', () => {
+      this.#revealFocus();
+    });
+
     this.#isStarted = true;
     this.#place();
   }
@@ -284,11 +292,15 @@ class Scaffold implements OnboardingScaffold {
     setTabStop(this.#header, scrolls, this.#options.screen);
   }
 
+  /** Brings the whole control in focus into view, or the whole field with its label and error. */
   #revealFocus(): void {
-    const { keepsVisible } = this.#options;
-    if (keepsVisible?.contains(document.activeElement) === true) {
-      keepsVisible.scrollIntoView({ block: 'nearest' });
-    }
+    const { content, keepsVisible } = this.#options;
+    const focused = document.activeElement;
+    if (focused === null || !content.contains(focused)) return;
+    // A tap already shows what it touches, and a person who has zoomed in with two fingers moves the page alone.
+    if (!focused.matches(':focus-visible') || isPinchZoomed()) return;
+    const shown = keepsVisible?.contains(focused) === true ? keepsVisible : focused;
+    shown.scrollIntoView({ block: 'nearest' });
   }
 }
 

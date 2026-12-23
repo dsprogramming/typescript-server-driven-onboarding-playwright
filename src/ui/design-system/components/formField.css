@@ -36,11 +36,15 @@
   appearance: none;
 }
 
+/* The empty input takes the size of its placeholder, because Chromium puts a smaller placeholder on the baseline of the value and not in the middle. */
+.form-field__input:placeholder-shown {
+  font: var(--text-description);
+  /* The line of the value, so the first digit moves nothing. */
+  line-height: var(--line-inputValue);
+}
+
 .form-field__input::placeholder {
   color: var(--color-placeholder);
-  font: var(--text-description);
-  /* The line of the value, so the smaller text stays in its middle. */
-  line-height: inherit;
   opacity: 1;
 }
 

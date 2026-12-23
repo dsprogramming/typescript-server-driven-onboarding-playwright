@@ -355,6 +355,8 @@ Elements never move in the document, so the typed text, its focus, and the scrol
 Beside a picture only the content scrolls; the title leaves the scrolling part through CSS and stands on the other half.
 A title in large text that is higher than its half scrolls on its own.
 Every picture stands behind the content in one part of the screen, and nothing scrolls while one that shares the space of the content shows.
+A control that gets the focus from a keyboard is shown whole, because Firefox leaves it half covered when a part of it is already in view.
+In very large text a long word breaks between syllables with a hyphen.
 A scrolling part without a control inside gets a tab stop and the name of the screen, because Safari gives it none.
 Calculated sizes are written through `style.setProperty`, which the Content Security Policy allows; no markup carries a style attribute.
 
