@@ -439,7 +439,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
 | 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | Implemented |
-| 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
+| 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Implemented |
 
 ## 5. Deferred work
 

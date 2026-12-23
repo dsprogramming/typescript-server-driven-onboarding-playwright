@@ -204,5 +204,6 @@ On macOS 27, the test configuration gives the bundled Firefox a scratch CoreFoun
 |---|---|---|
 | Visual regressions | Playwright's `toHaveScreenshot` needs a baseline per browser and operating system, and D13 rejects a snapshot stack for that ownership and update cost | Layout is asserted structurally (overflow, clipping, overlap); appearance is checked by eye in the release check |
 | Coverage percentage | Not a target under D12 | The behavior table above |
+| A real on-screen keyboard, notch, and Safari toolbar | Playwright opens none of them, so the suite reports a lower visible area instead | Checked by hand for design 5.0 in Safari on the iOS Simulator: iPhone SE with iOS 18.2 and iPhone 17 with iOS 27.2 |
 | Screen-reader announcements | A browser-driven suite cannot hear them reliably | Manual review with a screen reader in the release check |
 | A real deployed Pages smoke test | The suite runs offline against the same `dist/` that is deployed; checking the public URL would be a network call outside the suite | Manual smoke test after deployment |

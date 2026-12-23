@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A visible Back control on every step between Welcome and the completed plan, which does what the browser's Back does.
 - Pictures for every step, which leave when the content needs the room.
 - The screen plan of design 5.0, a pure function that decides the picture, the title, and the buttons for any window.
-- Two rules in the boundary guard: the design system and the scaffold stay independent of the application, and their style sheets use tokens only.
+- Three rules in the boundary guard: the design system and the scaffold stay independent of the application, their style sheets use tokens only, and a view only composes components.
 
 ### Changed
 
@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The site icon is the parcel of design 5.0, and a dark window no longer starts white.
 - A step changes with a short fade, and at once for a person who wants less motion.
 - A control that gets the focus from a keyboard is always shown whole, in every browser and window.
+- The README shows design 5.0 on a phone and in a wide window.
 - The buttons stay at the bottom while the content scrolls above them; beside a picture they follow a short content.
 - A wide window shows the picture and the title on one half and the controls on the other, and a tall one shows the picture across the top.
 
