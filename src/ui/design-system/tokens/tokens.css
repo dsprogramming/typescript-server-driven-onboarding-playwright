@@ -146,6 +146,7 @@
   --motion-selection: 0.15s;
   --motion-pressedOpacity: 0.8;
   --motion-spin: 0.8s;
+  --motion-step: 0.2s;
 }
 
 @media (prefers-color-scheme: dark) {

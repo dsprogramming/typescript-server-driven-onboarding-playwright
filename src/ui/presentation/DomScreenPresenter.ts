@@ -1,5 +1,6 @@
 import type { NavigationScreen } from '../navigation/NavigationScreen';
 import type { ScreenPresenter } from '../navigation/ScreenPresenter';
+import { crossfade } from '../design-system/crossfade';
 import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export class DomScreenPresenter implements ScreenPresenter<OnboardingScreen> {
@@ -15,6 +16,12 @@ export class DomScreenPresenter implements ScreenPresenter<OnboardingScreen> {
   }
 
   show({ content }: NavigationScreen<OnboardingScreen>): void {
+    // The first screen has nothing to fade from.
+    if (this.#root.childElementCount === 0) this.#replace(content);
+    else crossfade(() => { this.#replace(content); });
+  }
+
+  #replace(content: OnboardingScreen): void {
     this.#shown.abort();
     this.#shown = new AbortController();
     this.#prepare();

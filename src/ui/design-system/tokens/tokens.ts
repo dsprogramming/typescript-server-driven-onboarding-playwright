@@ -143,6 +143,7 @@ export const motion = {
   selectionSeconds: 0.15,
   pressedOpacity: 0.8,
   spinSeconds: 0.8,
+  stepSeconds: 0.2,
 } as const satisfies Record<string, number>;
 
 /** The keyboard focus ring. The design leaves it to the platform, and the web has to draw its own. */

@@ -110,6 +110,7 @@ describe('Typography and sizes', () => {
       selectionSeconds: 0.15,
       pressedOpacity: 0.8,
       spinSeconds: 0.8,
+      stepSeconds: 0.2,
     });
   });
 

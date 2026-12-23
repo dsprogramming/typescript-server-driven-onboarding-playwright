@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The seven screens and the loading screen have the look of design 5.0, in light and dark, with the same words and the same identifiers.
 - The first screen waits for its style sheet in every browser, and up to one second for the font.
 - The site icon is the parcel of design 5.0, and a dark window no longer starts white.
+- A step changes with a short fade, and at once for a person who wants less motion.
 - A control that gets the focus from a keyboard is always shown whole, in every browser and window.
 - The buttons stay at the bottom while the content scrolls above them; beside a picture they follow a short content.
 - A wide window shows the picture and the title on one half and the controls on the other, and a tall one shows the picture across the top.

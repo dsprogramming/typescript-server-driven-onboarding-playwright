@@ -1,0 +1,9 @@
+/* The fade is only a picture over the page, so a quick tap must reach the new screen under it. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-step);
+}

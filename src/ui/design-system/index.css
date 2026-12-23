@@ -14,6 +14,7 @@
 @import "./components/infoCard.css" layer(design-system);
 @import "./components/highlightCard.css" layer(design-system);
 @import "./components/noteText.css" layer(design-system);
+@import "./crossfade.css" layer(design-system);
 @import "./components/cardStack.css" layer(design-system);
 @import "./components/loadingScreen.css" layer(design-system);
 @import "./scene/scene.css" layer(design-system);

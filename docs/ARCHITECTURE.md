@@ -88,6 +88,7 @@ The adapter reports the state now on top, including its index, so the coordinato
 Because browser history does not retain the old view objects the way a UIKit stack does, the coordinator rebuilds the screen for the shown step and hands it to a separate screen presenter.
 That presenter is the only DOM-facing seam the coordinator needs.
 It puts the screen into the document, starts it with an `AbortSignal` that it ends at the next screen, and moves the focus to the heading.
+After the first screen it does that inside a short fade, which the browser may start one frame later; the callbacks of the earlier screen are inert by then.
 
 Every step is drawn by one scaffold in `src/ui/scaffold`: it measures the window and the content, a pure function makes the plan, and the scaffold applies it before the browser paints.
 The dependencies go one way: the views use the scaffold, and the scaffold uses the design system.

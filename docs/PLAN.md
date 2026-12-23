@@ -386,6 +386,7 @@ The person approved two additions that the design does not have.
   It is built from the same components at `design-kit/`, under the same Content Security Policy, and shares no code path with the application's start-up.
   Playwright checks the components on it in the built site.
 - A step changes with a short View Transition where the browser supports it, and at once when Reduce Motion is on.
+  It is only a fade of 0.2 seconds over the page, so a quick tap reaches the new screen under it, and the first screen appears without it.
 
 Layout depends only on browser features that are widely available; a newer feature may only improve what already works without it.
 
