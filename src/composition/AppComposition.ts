@@ -11,6 +11,7 @@ import {
   type HistoryEnvironment,
 } from '../ui/navigation/HistoryEnvironment';
 import { DomScreenPresenter } from '../ui/presentation/DomScreenPresenter';
+import type { OnboardingScreen } from '../ui/scaffold/OnboardingScreen';
 
 export interface AppCompositionOptions {
   readonly baseUrl: string;
@@ -43,13 +44,13 @@ export class AppComposition {
     return new OnboardingDependencies();
   }
 
-  start(root: HTMLElement): OnboardingCoordinator<HTMLElement> {
+  start(root: HTMLElement): OnboardingCoordinator<OnboardingScreen> {
     const presenter = new DomScreenPresenter(root);
     const history = new BrowserNavigationHistory(
       this.#historyEnvironment ?? browserHistoryEnvironment(),
     );
     const screens = new OnboardingScreenFactory(this.makeDependencies());
-    const coordinator = new OnboardingCoordinator<HTMLElement>({
+    const coordinator = new OnboardingCoordinator<OnboardingScreen>({
       history,
       presenter,
       loadOnboarding: this.makeLoadOnboarding(),

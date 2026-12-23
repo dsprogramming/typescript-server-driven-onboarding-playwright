@@ -1,8 +1,10 @@
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
+
 export const loadingScreenIdentifier = 'onboarding.screen.loading';
 
-export function loadingView(): HTMLElement {
+export function loadingView(): OnboardingScreen {
   const main = document.createElement('main');
-  main.className = 'screen screen--loading';
+  main.className = 'loading';
   main.setAttribute('role', 'status');
   main.setAttribute('aria-live', 'polite');
   main.setAttribute('aria-busy', 'true');
@@ -16,5 +18,10 @@ export function loadingView(): HTMLElement {
   text.textContent = 'Preparing your setup…';
 
   main.append(spinner, text);
-  return main;
+  return {
+    element: main,
+    start: () => {
+      // Nothing here depends on the window.
+    },
+  };
 }

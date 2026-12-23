@@ -345,14 +345,21 @@ The browser's own bars can leave a phone less than 700 of height, which gives it
 ### D28 — Screen scaffold and fixed buttons
 
 The buttons stay at the bottom while the content scrolls above them; in the split arrangement they follow the content until it no longer fits.
-This replaces the rule of [D19](#d19--web-presentation-and-accessibility) that actions stay in the document flow, from Block 10, step 6.
+This replaces the rule of [D19](#d19--web-presentation-and-accessibility) that actions stay in the document flow.
 
 The scaffold attaches a screen, measures it, makes the plan, and applies it in one synchronous step before the browser paints, so no picture appears late and moves the content.
 A `ResizeObserver` repeats that when the window, the text size, or the content changes.
+The widths and the text styles come first, because they decide how the words wrap; every other distance follows the measured heights, so a second pass never changes the first.
+A screen gets an `AbortSignal` when it is shown, and the presenter ends it at the next screen, so nothing keeps watching a screen that is gone.
 Elements never move in the document, so the typed text, its focus, and the scroll position survive.
+Beside a picture only the content scrolls; the title leaves the scrolling part through CSS and stands on the other half.
+A title in large text that is higher than its half scrolls on its own.
+Every picture stands behind the content in one part of the screen, and nothing scrolls while one that shares the space of the content shows.
+A scrolling part without a control inside gets a tab stop and the name of the screen, because Safari gives it none.
 Calculated sizes are written through `style.setProperty`, which the Content Security Policy allows; no markup carries a style attribute.
 
 The visible height follows `visualViewport`, so the buttons stay above an on-screen keyboard; pinch zoom is ignored.
+The page asks for the whole display with `viewport-fit=cover`, so a scene reaches its edges, and the safe area keeps the words and the controls clear of a notch.
 When less than 120 would stay for the content, the buttons follow it and are reached by scrolling.
 The Android port lets the keyboard cover them there; here they stay reachable without closing the keyboard, and the same rule covers a low window without one.
 
@@ -424,7 +431,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 5 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 6 of 8 |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work

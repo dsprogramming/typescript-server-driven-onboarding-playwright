@@ -8,6 +8,7 @@ import { AccessibilityID } from './accessibility/AccessibilityID';
 import type { NavigationScreen } from './navigation/NavigationScreen';
 import { capacityInputFromSession } from './presentation/capacityInputFromSession';
 import { screenIdentifierForStepKind } from './presentation/screenIdentifierForStepKind';
+import type { OnboardingScreen } from './scaffold/OnboardingScreen';
 import { ChoiceViewModel } from './viewModels/ChoiceViewModel';
 import { EquipmentReadinessViewModel } from './viewModels/EquipmentReadinessViewModel';
 import { WeeklyHoursViewModel } from './viewModels/WeeklyHoursViewModel';
@@ -31,12 +32,12 @@ export class OnboardingScreenFactory {
     this.#dependencies = dependencies;
   }
 
-  readonly makeLoadingScreen = (): NavigationScreen<HTMLElement> => ({
+  readonly makeLoadingScreen = (): NavigationScreen<OnboardingScreen> => ({
     identifier: loadingScreenIdentifier,
     content: loadingView(),
   });
 
-  readonly makeScreen: OnboardingScreenBuilder<HTMLElement> = (
+  readonly makeScreen: OnboardingScreenBuilder<OnboardingScreen> = (
     step,
     session,
     config,
@@ -44,6 +45,10 @@ export class OnboardingScreenFactory {
     onNavigate,
   ) => {
     const identifier = screenIdentifierForStepKind(step.kind);
+    // The same request as the browser's own Back, so it follows the same rules and keeps every answer.
+    const onBack = (): void => {
+      onNavigate('previousStep');
+    };
     switch (step.kind.type) {
       case StepKind.Welcome:
         return {
@@ -64,7 +69,7 @@ export class OnboardingScreenFactory {
         );
         return {
           identifier,
-          content: transportModeView(viewModel),
+          content: transportModeView(viewModel, onBack),
         };
       }
       case StepKind.EquipmentReadiness: {
@@ -89,9 +94,8 @@ export class OnboardingScreenFactory {
           identifier,
           content: equipmentReadinessView({
             viewModel,
-            onChangeTransport: () => {
-              onNavigate('previousStep');
-            },
+            onBack,
+            onChangeTransport: onBack,
           }),
         };
       }
@@ -105,7 +109,7 @@ export class OnboardingScreenFactory {
         );
         return {
           identifier,
-          content: serviceAreaView(viewModel),
+          content: serviceAreaView(viewModel, onBack),
         };
       }
       case StepKind.WeeklyHours: {
@@ -119,7 +123,7 @@ export class OnboardingScreenFactory {
         );
         return {
           identifier,
-          content: weeklyHoursView(viewModel),
+          content: weeklyHoursView(viewModel, onBack),
         };
       }
       case StepKind.CapacitySummary: {
@@ -140,6 +144,7 @@ export class OnboardingScreenFactory {
             input,
             equipmentReadiness: readiness,
             estimate,
+            onBack,
             onFinish: () => {
               onFinish({ kind: StepOutputKind.Acknowledged });
             },
@@ -153,7 +158,7 @@ export class OnboardingScreenFactory {
   };
 
   readonly makeCompletionScreen: OnboardingCompletionScreenBuilder<
-    HTMLElement
+    OnboardingScreen
   > = (session, config, onPlanAgain) => {
     const input = capacityInputFromSession(session);
     if (input === null) {

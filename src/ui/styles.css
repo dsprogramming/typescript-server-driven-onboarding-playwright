@@ -1,5 +1,15 @@
 @import "./design-system/fonts/fonts.css" layer(design-system);
 @import "./design-system/tokens/tokens.css" layer(design-system);
+@import "./design-system/artwork/icons.css" layer(design-system);
+@import "./design-system/artwork/illustrations.css" layer(design-system);
+@import "./design-system/base.css" layer(design-system);
+@import "./design-system/typeset.css" layer(design-system);
+@import "./design-system/components/actionButton.css" layer(design-system);
+@import "./design-system/components/backButton.css" layer(design-system);
+@import "./design-system/scene/scene.css" layer(design-system);
+@import "./scaffold/scaffold.css" layer(design-system);
+
+/* The rest styles the content of the screens until they take the new components in step 7. */
 
 :root {
   color-scheme: light dark;
@@ -32,139 +42,10 @@
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  min-width: 0;
-  background: var(--background);
-  color: var(--label);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-  font-size: 17px;
-  line-height: 1.45;
-  -webkit-font-smoothing: antialiased;
-}
-
-#app {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-button,
 input {
   font: inherit;
 }
 
-.screen {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  max-width: 640px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.screen__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.screen__header {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.screen__title {
-  margin: 0;
-  font-size: clamp(1.75rem, 5.5vw, 2.125rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  overflow-wrap: break-word;
-}
-
-.screen__title:focus {
-  outline: none;
-}
-
-.screen__subtitle {
-  margin: 0;
-  color: var(--secondary-label);
-}
-
-.screen__content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.screen__footer {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.button-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.button {
-  display: block;
-  width: 100%;
-  min-height: 50px;
-  padding: 12px 18px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  cursor: pointer;
-}
-
-.button--primary {
-  background: var(--primary-fill);
-  color: #ffffff;
-}
-
-.button--primary:hover:not(:disabled) {
-  background: var(--primary-fill-pressed);
-}
-
-.button--secondary {
-  background: transparent;
-  border-color: var(--tint);
-  color: var(--tint);
-}
-
-.button--secondary:hover:not(:disabled) {
-  background: var(--selected-surface);
-}
-
-.button:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-}
-
-.button:focus-visible,
 .option:has(.option__input:focus-visible),
 .form-field__input:focus-visible {
   outline: 3px solid var(--focus);
@@ -250,7 +131,7 @@ input {
   line-height: 1;
 }
 
-.icon {
+.glyph {
   display: block;
   width: 24px;
   height: 24px;
@@ -400,7 +281,12 @@ input {
   font-size: 13px;
 }
 
-.screen--loading {
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100vh;
+  min-height: 100dvh;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -428,10 +314,6 @@ input {
 }
 
 @media (max-width: 360px) {
-  .screen {
-    padding: 16px;
-  }
-
   .option {
     padding: 14px;
   }

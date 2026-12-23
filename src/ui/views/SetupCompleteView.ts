@@ -1,12 +1,15 @@
 import type { CapacityInput } from '../../domain/models/CapacityInput';
 import type { DeliveryCapacity } from '../../domain/models/DeliveryCapacity';
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton } from '../design-system/Button';
+import { Illustration } from '../design-system/artwork/Illustration';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { primaryButton } from '../design-system/components/ActionButton';
 import { icon } from '../design-system/Icon';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
 import { countedNoun } from '../presentation/countedNoun';
 import { serviceAreaTitle } from '../presentation/serviceAreaTitle';
 import { transportModeTitle } from '../presentation/transportModeTitle';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export interface SetupCompleteViewOptions {
   readonly input: CapacityInput;
@@ -16,7 +19,7 @@ export interface SetupCompleteViewOptions {
 
 export function setupCompleteView(
   options: SetupCompleteViewOptions,
-): HTMLElement {
+): OnboardingScreen {
   const content = document.createElement('div');
   content.className = 'completion';
 
@@ -55,22 +58,29 @@ export function setupCompleteView(
 
   content.append(seal, estimateBlock, plan, note);
 
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(
+  const buttons = [
     primaryButton({
       title: 'Plan another week',
       testId: AccessibilityID.primaryAction,
       onClick: options.onPlanAgain,
     }),
-  );
+  ];
 
   return onboardingScaffold({
     screen: AccessibilityID.screen.setupComplete,
     title: "You're ready to deliver",
     subtitle:
       'Your setup is complete. Use this plan as a starting point for the week ahead.',
+    picture: {
+      scene: SceneSubject.ready,
+      inColumn: {
+        kind: 'illustration',
+        illustration: Illustration.ready,
+        placement: 'aboveTitle',
+      },
+    },
+    density: 'compact',
     content,
-    footer,
+    buttons,
   });
 }

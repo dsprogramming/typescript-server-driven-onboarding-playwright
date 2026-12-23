@@ -1,21 +1,25 @@
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton, secondaryButton } from '../design-system/Button';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { primaryButton, secondaryButton } from '../design-system/components/ActionButton';
 import { icon } from '../design-system/Icon';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
 import { selectionMark } from '../design-system/SelectionMark';
+import { equipmentItemIcon } from '../presentation/equipmentItemIcon';
 import { equipmentItemIconName } from '../presentation/equipmentItemIconName';
 import { equipmentItemTitle } from '../presentation/equipmentItemTitle';
 import { transportModeTitle } from '../presentation/transportModeTitle';
 import type { EquipmentReadinessViewModel } from '../viewModels/EquipmentReadinessViewModel';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export interface EquipmentReadinessViewOptions {
   readonly viewModel: EquipmentReadinessViewModel;
+  readonly onBack: () => void;
   readonly onChangeTransport: () => void;
 }
 
 export function equipmentReadinessView(
   options: EquipmentReadinessViewOptions,
-): HTMLElement {
+): OnboardingScreen {
   const viewModel = options.viewModel;
 
   const continueButton = primaryButton({
@@ -59,22 +63,27 @@ export function equipmentReadinessView(
     group.append(label);
   });
 
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(
+  const buttons = [
     continueButton,
     secondaryButton({
       title: 'Change transport',
       testId: AccessibilityID.secondaryAction,
       onClick: options.onChangeTransport,
     }),
-  );
+  ];
 
   return onboardingScaffold({
     screen: AccessibilityID.screen.equipmentReadiness,
     title: 'Check your equipment',
     subtitle: `Confirm the essentials for your ${transportModeTitle(viewModel.transportMode).toLowerCase()} setup.`,
+    picture: {
+      scene: SceneSubject.parcelWith(
+        viewModel.requiredItems.map(equipmentItemIcon),
+      ),
+      inColumn: { kind: 'sceneBehindTitle' },
+    },
+    onBack: options.onBack,
     content: group,
-    footer,
+    buttons,
   });
 }

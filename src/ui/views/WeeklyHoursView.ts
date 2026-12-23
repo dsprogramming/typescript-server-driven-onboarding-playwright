@@ -1,13 +1,18 @@
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton } from '../design-system/Button';
+import { Illustration } from '../design-system/artwork/Illustration';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { primaryButton } from '../design-system/components/ActionButton';
 import { formField } from '../design-system/FormField';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
+import type { ScreenPicture } from '../scaffold/ScreenPicture';
 import { weeklyHoursErrorMessage } from '../presentation/weeklyHoursErrorMessage';
 import type { WeeklyHoursViewModel } from '../viewModels/WeeklyHoursViewModel';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export function weeklyHoursView(
   viewModel: WeeklyHoursViewModel,
-): HTMLElement {
+  onBack: () => void,
+): OnboardingScreen {
   const field = formField({
     id: 'weekly-hours',
     title: 'Hours per week',
@@ -35,16 +40,34 @@ export function weeklyHoursView(
     },
   });
 
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(continueButton);
+  const buttons = [continueButton];
 
-  return onboardingScaffold({
+  const picture: ScreenPicture = {
+    scene: SceneSubject.clock,
+    inColumn: {
+      kind: 'illustration',
+      illustration: Illustration.availability,
+      placement: 'inFreeSpace',
+    },
+  };
+  const scaffold = onboardingScaffold({
     screen: AccessibilityID.screen.weeklyHours,
     title: 'Set your weekly availability',
     subtitle:
       'Use the time you expect to be actively accepting and completing deliveries.',
+    picture,
+    onBack,
     content: field.element,
-    footer,
+    buttons,
+    keepsVisible: field.element,
   });
+
+  // The clock leaves while the person types, as an on-screen keyboard needs its room.
+  field.input.addEventListener('focus', () => {
+    scaffold.setPicture({ ...picture, inColumn: { kind: 'none' } });
+  });
+  field.input.addEventListener('blur', () => {
+    scaffold.setPicture(picture);
+  });
+  return scaffold;
 }

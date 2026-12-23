@@ -2,16 +2,19 @@ import type { CapacityInput } from '../../domain/models/CapacityInput';
 import type { DeliveryCapacity } from '../../domain/models/DeliveryCapacity';
 import type { EquipmentReadiness } from '../../domain/models/EquipmentReadiness';
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton, secondaryButton } from '../design-system/Button';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { primaryButton, secondaryButton } from '../design-system/components/ActionButton';
 import { countedNoun } from '../presentation/countedNoun';
 import { serviceAreaTitle } from '../presentation/serviceAreaTitle';
 import { transportModeTitle } from '../presentation/transportModeTitle';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export interface CapacitySummaryViewOptions {
   readonly input: CapacityInput;
   readonly equipmentReadiness: EquipmentReadiness;
   readonly estimate: DeliveryCapacity;
+  readonly onBack: () => void;
   readonly onFinish: () => void;
   readonly onStartOver: () => void;
 }
@@ -32,7 +35,7 @@ function summaryRow(label: string, value: string): HTMLDivElement {
 
 export function capacitySummaryView(
   options: CapacitySummaryViewOptions,
-): HTMLElement {
+): OnboardingScreen {
   const content = document.createElement('div');
   content.className = 'summary';
 
@@ -82,9 +85,7 @@ export function capacitySummaryView(
 
   content.append(estimateBlock, divider, rows, note);
 
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(
+  const buttons = [
     primaryButton({
       title: 'Finish setup',
       testId: AccessibilityID.primaryAction,
@@ -95,14 +96,17 @@ export function capacitySummaryView(
       testId: AccessibilityID.secondaryAction,
       onClick: options.onStartOver,
     }),
-  );
+  ];
 
   return onboardingScaffold({
     screen: AccessibilityID.screen.capacitySummary,
     title: 'Your delivery plan',
     subtitle:
       'A simple operating estimate based on the choices in this setup.',
+    picture: { scene: SceneSubject.parcelWith([]), inColumn: { kind: 'none' } },
+    density: 'tight',
+    onBack: options.onBack,
     content,
-    footer,
+    buttons,
   });
 }

@@ -7,12 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- The tokens of design 5.0 in one TypeScript source with a generated style sheet, the Nunito font with its license, and decisions D22 to D30. No screen changes yet.
+- The tokens of design 5.0 in one TypeScript source with a generated style sheet, the Nunito font with its license, and decisions D22 to D30.
 - The 17 icons and 11 illustrations of design 5.0, light and dark.
 - The components of design 5.0 on native controls, and a public design kit page at `design-kit/` that shows each of them, checked in every browser.
 - The scenes of design 5.0, drawn with CSS alone in an area of any size.
+- A visible Back control on every step between Welcome and the completed plan, which does what the browser's Back does.
+- Pictures for every step, which leave when the content needs the room.
 - The screen plan of design 5.0, a pure function that decides the picture, the title, and the buttons for any window.
-- Two rules in the boundary guard: the design system and the scaffold stay independent of the application, and the style sheets of the design system use tokens only.
+- Two rules in the boundary guard: the design system and the scaffold stay independent of the application, and their style sheets use tokens only.
+
+### Changed
+
+- The buttons stay at the bottom while the content scrolls above them; beside a picture they follow a short content.
+- A wide window shows the picture and the title on one half and the controls on the other, and a tall one shows the picture across the top.
 
 ## [0.0.2] — 2026-12-19
 

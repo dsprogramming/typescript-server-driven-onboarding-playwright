@@ -11,7 +11,7 @@
  * - BOUND-5: a source file outside the known layers;
  * - BOUND-6: a view-model import of navigation, coordinator, flow, session, or loader;
  * - BOUND-7: an import from a part of src/ui that has to stay independent, the design system or the scaffold;
- * - BOUND-8: a raw color, size, or duration in a design-system style sheet, or a custom property that nothing defines.
+ * - BOUND-8: a raw color, size, or duration in a style sheet of the design system or the scaffold, or a custom property that nothing defines.
  *
  * Run `node scripts/check-boundaries.mjs --self-test` to prove that every class is detected
  * and that a clean tree produces no findings.
@@ -248,9 +248,9 @@ function checkRuntimeDependencies(root) {
 const blank = (text) => text.replace(/[^\n]/g, ' ');
 
 function checkDesignSystemStyles(root) {
-  const inDesignSystem = (file) => displayPath(root, file).startsWith(DESIGN_SYSTEM);
+  const isStyled = (file) => INDEPENDENT_PARTS.some(({ part }) => displayPath(root, file).startsWith(part));
   const sheets = sourceFiles(root, ['.css'])
-    .filter(inDesignSystem)
+    .filter(isStyled)
     .map((file) => ({
       path: displayPath(root, file),
       css: readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, blank),
@@ -263,7 +263,7 @@ function checkDesignSystemStyles(root) {
     }
   }
   // A component may also set a property on its element.
-  for (const file of sourceFiles(root).filter(inDesignSystem)) {
+  for (const file of sourceFiles(root).filter(isStyled)) {
     for (const [, name] of readFileSync(file, 'utf8').matchAll(/['"](--[\w-]+)['"]/g)) {
       defined.add(name);
     }
@@ -484,6 +484,7 @@ function selfTest() {
       'src/stranded/thing.ts': 'export const thing = 1;\n',
       'src/ui/design-system/bad-import.ts': "import { value } from '../value';\nexport { value };\n",
       'src/ui/scaffold/bad-import.ts': "import { value } from '../../domain/value';\nexport { value };\n",
+      'src/ui/scaffold/bad-size.css': '.screen { padding: 24px; }\n',
       'src/ui/design-system/bad-color.css': '.card { color: #abc; }\n',
       'src/ui/design-system/bad-size.css': '@media (min-width: 1px) {\n  .card { margin: 0 12px; }\n}\n',
       'src/ui/design-system/bad-duration.css': '.card { transition: color 0.2s; }\n',
@@ -501,6 +502,7 @@ function selfTest() {
     for (const [path, line] of [
       [`${DESIGN_SYSTEM}bad-import.ts`, 1],
       [`${SCAFFOLD}bad-import.ts`, 1],
+      [`${SCAFFOLD}bad-size.css`, 1],
       [`${DESIGN_SYSTEM}bad-color.css`, 1],
       [`${DESIGN_SYSTEM}bad-size.css`, 2],
       [`${DESIGN_SYSTEM}bad-duration.css`, 1],

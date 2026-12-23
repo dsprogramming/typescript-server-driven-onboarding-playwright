@@ -1,8 +1,10 @@
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton } from '../design-system/Button';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
+import { primaryButton } from '../design-system/components/ActionButton';
 import { selectionMark } from '../design-system/SelectionMark';
+import type { ScreenPicture } from '../scaffold/ScreenPicture';
 import type { ChoiceViewModel } from '../viewModels/ChoiceViewModel';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export interface ChoiceViewOptions<Option> {
   readonly screen: string;
@@ -10,11 +12,14 @@ export interface ChoiceViewOptions<Option> {
   readonly subtitle: string;
   readonly viewModel: ChoiceViewModel<Option>;
   readonly label: (option: Option) => string;
+  /** The picture for an answer, or for no answer yet. */
+  readonly picture: (selected: Option | null) => ScreenPicture;
+  readonly onBack: () => void;
 }
 
 export function choiceView<Option>(
   options: ChoiceViewOptions<Option>,
-): HTMLElement {
+): OnboardingScreen {
   const continueButton = primaryButton({
     title: 'Continue',
     testId: AccessibilityID.primaryAction,
@@ -46,6 +51,7 @@ export function choiceView<Option>(
         : -1;
     input.addEventListener('change', () => {
       options.viewModel.select(option);
+      scaffold.setPicture(options.picture(option));
       for (const radio of group.querySelectorAll<HTMLInputElement>(
         'input[type="radio"]',
       )) {
@@ -66,15 +72,16 @@ export function choiceView<Option>(
     group.append(label);
   });
 
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(continueButton);
+  const buttons = [continueButton];
 
-  return onboardingScaffold({
+  const scaffold = onboardingScaffold({
     screen: options.screen,
     title: options.title,
     subtitle: options.subtitle,
+    picture: options.picture(options.viewModel.selected),
+    onBack: options.onBack,
     content: group,
-    footer,
+    buttons,
   });
+  return scaffold;
 }

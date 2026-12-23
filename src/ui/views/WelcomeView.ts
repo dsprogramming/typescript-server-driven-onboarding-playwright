@@ -1,7 +1,10 @@
 import { AccessibilityID } from '../accessibility/AccessibilityID';
-import { primaryButton } from '../design-system/Button';
+import { Illustration } from '../design-system/artwork/Illustration';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { primaryButton } from '../design-system/components/ActionButton';
 import { icon, type IconName } from '../design-system/Icon';
-import { onboardingScaffold } from '../design-system/OnboardingScaffold';
+import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
+import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export interface WelcomeViewOptions {
   readonly onContinue: () => void;
@@ -25,7 +28,7 @@ const benefits: readonly {
   },
 ];
 
-export function welcomeView(options: WelcomeViewOptions): HTMLElement {
+export function welcomeView(options: WelcomeViewOptions): OnboardingScreen {
   const list = document.createElement('ul');
   list.className = 'benefit-list';
 
@@ -44,22 +47,29 @@ export function welcomeView(options: WelcomeViewOptions): HTMLElement {
     list.append(item);
   }
 
-  const footer = document.createElement('div');
-  footer.className = 'button-stack';
-  footer.append(
+  const buttons = [
     primaryButton({
       title: 'Build my plan',
       testId: AccessibilityID.primaryAction,
       onClick: options.onContinue,
     }),
-  );
+  ];
 
   return onboardingScaffold({
     screen: AccessibilityID.screen.welcome,
     title: 'Plan your delivery week',
     subtitle:
       'Choose how and where you want to work. You can adjust the plan before finishing.',
+    picture: {
+      scene: SceneSubject.movingParcel,
+      inColumn: {
+        kind: 'illustration',
+        illustration: Illustration.welcome,
+        placement: 'acrossTop',
+      },
+    },
+    density: 'compact',
     content: list,
-    footer,
+    buttons,
   });
 }

@@ -87,6 +87,10 @@ Screens never call `history` themselves.
 The adapter reports the state now on top, including its index, so the coordinator can align its cursor.
 Because browser history does not retain the old view objects the way a UIKit stack does, the coordinator rebuilds the screen for the shown step and hands it to a separate screen presenter.
 That presenter is the only DOM-facing seam the coordinator needs.
+It puts the screen into the document, starts it with an `AbortSignal` that it ends at the next screen, and moves the focus to the heading.
+
+Every step is drawn by one scaffold in `src/ui/scaffold`: it measures the window and the content, a pure function makes the plan, and the scaffold applies it before the browser paints.
+The dependencies go one way: the views use the scaffold, and the scaffold uses the design system.
 The complete design, including reload, Start over, completion, Forward, and Plan another week, is decision D3 in [PLAN.md](PLAN.md#d3--browser-history-navigation).
 
 The views communicate with the coordinator through an output callback and a navigation request callback.

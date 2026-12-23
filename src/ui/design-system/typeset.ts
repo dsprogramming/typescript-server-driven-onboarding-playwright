@@ -69,13 +69,17 @@ function fit(label: HTMLElement, rule: FitRule, textSize: TextSize): void {
   label.toggleAttribute(WRAPS_ATTRIBUTE, true);
 }
 
+/** The text size the person chose in the browser, read from the document. */
+export function documentTextSize(): TextSize {
+  return textSizeOf(
+    Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
+  );
+}
+
 /** Records the text size on the document and fits every label under `root`. It reads and writes layout at once, so nothing is painted in between. */
 export function typeset(root: ParentNode): void {
-  const documentElement = document.documentElement;
-  const textSize = textSizeOf(
-    Number.parseFloat(getComputedStyle(documentElement).fontSize),
-  );
-  documentElement.dataset.textSize = textSize;
+  const textSize = documentTextSize();
+  document.documentElement.dataset.textSize = textSize;
   for (const label of root.querySelectorAll<HTMLElement>(`.${FITTED_CLASS}`)) {
     const rule = fitRules.get(label);
     if (rule !== undefined) fit(label, rule, textSize);
