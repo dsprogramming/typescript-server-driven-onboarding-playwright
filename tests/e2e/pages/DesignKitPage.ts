@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { DesignKitID } from '../../../src/composition/designKit/DesignKitID';
+import { DesignKitID, type KitTheme } from '../../../src/composition/designKit/DesignKitID';
 
 /** The public page with every component in every state. */
 export class DesignKitPage {
@@ -28,6 +28,11 @@ export class DesignKitPage {
 
   card(group: 'single' | 'multiple', index: number): Locator {
     return this.part(DesignKitID.option(group, index));
+  }
+
+  /** The native radio button of the theme switch. */
+  theme(theme: KitTheme): Locator {
+    return this.part(DesignKitID.theme(theme)).locator('input');
   }
 
   /** The native radio button or checkbox inside a card. */

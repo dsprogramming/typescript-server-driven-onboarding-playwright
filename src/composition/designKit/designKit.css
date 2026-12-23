@@ -1,4 +1,75 @@
 /* The page around the samples. The samples themselves are styled by the design system alone. */
+:root {
+  /* The bar stays at the top, so a focused control must not stop under it. */
+  scroll-padding-top: 84px;
+}
+
+/* The bar is a neighbor of the page content, so it stays in view next to every sample. */
+.kit-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 8px var(--space-screenEdge);
+  background: var(--color-background);
+}
+
+.kit-theme {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--color-card);
+}
+
+.kit-theme__choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 84px;
+  min-height: var(--size-minimumTouchTarget);
+  padding-inline: 16px;
+  border-radius: 22px;
+  font: var(--text-smallLabel);
+  cursor: pointer;
+}
+
+.kit-theme__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.kit-theme__choice:has(:checked) {
+  background: var(--color-buttonPrimary);
+  color: var(--color-buttonPrimaryText);
+}
+
+.kit-theme__choice:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--focus-gap);
+}
+
+/* Large text needs the whole window for the samples. */
+:root[data-text-size="accessibility"] .kit-bar {
+  position: static;
+}
+
+@media (forced-colors: active) {
+  .kit-theme__choice:has(:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
 .kit {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 342px), 1fr));

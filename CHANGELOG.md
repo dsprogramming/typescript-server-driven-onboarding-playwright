@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A theme switch on the design kit page, which shows every sample in light or dark without a change of the system setting.
+
 ## [0.1.0] — 2026-12-23
 
 The whole flow has the appearance and the layout of design 5.0; the rules, the words, and the test identifiers are those of 0.0.2.
