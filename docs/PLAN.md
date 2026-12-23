@@ -370,8 +370,10 @@ The application starts after its style sheets, because Safari runs a module with
 
 ### D29 — Site icon, first paint, launch, and fold
 
-The site icon is the parcel on `launchBackground`.
-A browser has no launch screen: the first paint is the `background` color, and the loading screen follows.
+The site icon is the parcel on `launchBackground`, one SVG file with a light and a dark version, without the cheeks and the light in the eyes, which are lost at the size of a tab.
+The icon for a home screen is the light iOS app icon at 180 x 180, because iOS shows neither an SVG icon nor transparency there.
+A browser has no launch screen: the page names its color schemes before any style arrives, so a dark window does not start white, and the loading screen follows on `background`.
+The bar of the browser takes `background` too, and a test compares every one of these colors with the tokens.
 A partly folded screen is not handled, because only some browsers report it; the split arrangement already keeps 36 clear on both sides of the middle. See TD9.
 
 ### D30 — Additions to the design
@@ -433,7 +435,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 7 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | Implemented |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work
