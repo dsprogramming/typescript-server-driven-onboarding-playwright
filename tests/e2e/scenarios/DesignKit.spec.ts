@@ -1,24 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect } from '@playwright/test';
 import { DesignKitID } from '../../../src/composition/designKit/DesignKitID';
 import { size } from '../../../src/ui/design-system/tokens/tokens';
-import { DesignKitPage } from '../pages/DesignKitPage';
+import { expect, test } from '../base/DesignKitTest';
 
 const WCAG_21_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-
-const test = base.extend<{ readonly kit: DesignKitPage }>({
-  kit: async ({ page }, use) => {
-    const problems: string[] = [];
-    page.on('console', (message) => {
-      if (message.type() === 'error') problems.push(message.text());
-    });
-    page.on('pageerror', (error) => problems.push(error.message));
-    const kit = new DesignKitPage(page);
-    await kit.open();
-    await use(kit);
-    expect(problems, 'the page must not break a rule of its policy').toEqual([]);
-  },
-});
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`every component passes the WCAG 2.1 AA axe audit in ${colorScheme}`, async ({ kit }) => {

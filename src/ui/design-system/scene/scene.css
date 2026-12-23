@@ -1,0 +1,164 @@
+/*
+ * Every number of the design is multiplied by one unit, which the area decides.
+ * The unit is read inside the scene, so its container units measure the scene itself.
+ */
+.scene {
+  position: relative;
+  display: block;
+  container-type: size;
+  background: var(--color-sceneSky);
+  overflow: hidden;
+}
+
+.scene > * {
+  --unit: min(
+    100cqw / var(--scene-width),
+    100cqh / var(--scene-height)
+  );
+  --road-unit: var(--unit);
+  --road-height: calc(var(--scene-road) * var(--unit));
+  position: absolute;
+}
+
+.scene--behindTitle > * {
+  --unit: var(--sceneBehindTitle-unit);
+  --road-unit: calc(var(--unit) / 2);
+  --road-height: var(--sceneBehindTitle-road);
+}
+
+/* The sun stays clear of whatever covers the edges of the scene. */
+.scene__sun {
+  inset-block-start: max(
+    var(--scene-sunInset) * var(--unit),
+    var(--scene-inset-top, 0px)
+  );
+  inset-inline-end: max(
+    var(--scene-sunInset) * var(--unit),
+    var(--scene-inset-end, 0px)
+  );
+  width: calc(var(--scene-sky-width) * var(--unit));
+  height: calc(var(--scene-sky-height) * var(--unit));
+}
+
+/* One strip stands in the middle and repeats to both sides. */
+.scene__town {
+  --strip: var(--unit);
+  inset-inline: 0;
+  inset-block-end: var(--road-height);
+  width: auto;
+  height: calc(var(--scene-skyline-height) * var(--strip));
+  background-position: center bottom;
+  background-repeat: repeat-x;
+  background-size: calc(var(--scene-skyline-width) * var(--strip)) 100%;
+}
+
+.scene__town[data-alone] {
+  --strip: calc(var(--scene-townAlone) * var(--unit));
+}
+
+.scene--behindTitle .scene__town {
+  opacity: var(--sceneBehindTitle-townOpacity);
+}
+
+/* The strip of the road on which the subject stands. */
+.scene__stage {
+  inset-inline: 0;
+  inset-block-end: var(--road-height);
+  display: flex;
+  justify-content: center;
+}
+
+.scene--behindTitle .scene__stage {
+  inset-inline: auto var(--sceneBehindTitle-subjectEnd);
+  width: var(--sceneBehindTitle-subject);
+}
+
+.scene__subject {
+  position: relative;
+  flex: none;
+  width: calc(var(--subject-width) * var(--unit));
+  height: calc(var(--subject-height) * var(--unit));
+}
+
+.scene__subject .illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The arc stands around the middle of the upper edge of the subject. */
+.scene__bubble {
+  --bubble-size: calc(var(--scene-bubble) * var(--unit));
+  position: absolute;
+  inset-block-start: calc(
+    -1 * sin(var(--bubble-angle)) * var(--scene-bubbleArcHeight) * var(--unit) -
+      var(--bubble-size) / 2
+  );
+  inset-inline-start: calc(
+    50% - cos(var(--bubble-angle)) * var(--scene-bubbleArcWidth) * var(--unit) -
+      var(--bubble-size) / 2
+  );
+  display: grid;
+  place-content: center;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border-radius: 50%;
+  background: var(--color-sceneBubble);
+  color: var(--color-icon);
+}
+
+.scene__bubble .icon {
+  width: calc(var(--scene-bubbleIcon) * var(--unit));
+  height: calc(var(--scene-bubbleIcon) * var(--unit));
+}
+
+.scene__road {
+  --line: calc(var(--scene-roadMarking) * var(--road-unit));
+  --dash: calc(var(--scene-roadDash) * var(--road-unit));
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: var(--road-height);
+  background: var(--color-sceneRoad);
+}
+
+/* Dashes with round ends: a straight part, and half a circle on both sides of it. */
+.scene__road::after {
+  --end: calc(var(--line) / 2);
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - var(--end));
+  height: var(--line);
+  background-image:
+    radial-gradient(
+      circle at var(--end) 50%,
+      var(--color-sceneRoadMarking) var(--end),
+      transparent var(--end)
+    ),
+    radial-gradient(
+      circle at calc(var(--end) + var(--dash)) 50%,
+      var(--color-sceneRoadMarking) var(--end),
+      transparent var(--end)
+    ),
+    linear-gradient(
+      to right,
+      transparent var(--end),
+      var(--color-sceneRoadMarking) var(--end) calc(var(--end) + var(--dash)),
+      transparent calc(var(--end) + var(--dash))
+    );
+  background-position: calc(-1 * var(--end)) 0;
+  background-repeat: repeat-x;
+  background-size: calc(2 * var(--dash)) 100%;
+  content: "";
+}
+
+/* The picture is decoration in its own colors; behind a title the words need the plain background of the system. */
+@media (forced-colors: active) {
+  .scene--whole {
+    forced-color-adjust: none;
+  }
+
+  .scene--behindTitle {
+    display: none;
+  }
+}

@@ -146,3 +146,31 @@ export const focusRing = {
   width: 3,
   gap: 2,
 } as const satisfies Record<string, number>;
+
+/** The numbers of a scene drawn in an area of 390 x 314. A larger or a smaller area multiplies all of them. */
+export const scene = {
+  width: 390,
+  height: 314,
+  sunInset: 36,
+  road: 64,
+  roadMarking: 4,
+  /** The length of a dash, and of the gap after it. */
+  roadDash: 36,
+  /** How much larger the town is when nothing stands in front of it. */
+  townAlone: 1.35,
+  bubble: 64,
+  bubbleIcon: 36,
+  bubbleArcWidth: 118,
+  bubbleArcHeight: 62,
+} as const satisfies Record<string, number>;
+
+/** The fixed sizes of the low scene behind a title. */
+export const sceneBehindTitle = {
+  /** What multiplies the numbers of a scene. */
+  unit: 0.5,
+  road: 10,
+  /** The strip that has the subject in its middle, and its distance from the end edge. */
+  subject: 150,
+  subjectEnd: 8,
+  townOpacity: 0.45,
+} as const satisfies Record<string, number>;

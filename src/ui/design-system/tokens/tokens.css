@@ -105,6 +105,26 @@
   --iconCircle-small-icon: 21px;
   --focus-width: 3px;
   --focus-gap: 2px;
+  --scene-width: 390;
+  --scene-height: 314;
+  --scene-sunInset: 36;
+  --scene-road: 64;
+  --scene-roadMarking: 4;
+  --scene-roadDash: 36;
+  --scene-townAlone: 1.35;
+  --scene-bubble: 64;
+  --scene-bubbleIcon: 36;
+  --scene-bubbleArcWidth: 118;
+  --scene-bubbleArcHeight: 62;
+  --scene-skyline-width: 390;
+  --scene-skyline-height: 116;
+  --scene-sky-width: 180;
+  --scene-sky-height: 80;
+  --sceneBehindTitle-unit: 0.5px;
+  --sceneBehindTitle-road: 10px;
+  --sceneBehindTitle-subject: 150px;
+  --sceneBehindTitle-subjectEnd: 8px;
+  --sceneBehindTitle-townOpacity: 0.45;
   --motion-selection: 0.15s;
   --motion-pressedOpacity: 0.8;
 }

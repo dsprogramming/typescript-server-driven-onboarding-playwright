@@ -10,8 +10,8 @@ Behavior at architectural and product boundaries is.
 
 | Layer | Framework | Where | How it runs | Current size |
 |---|---|---|---|---|
-| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 354 tests; domain, data, navigation, view models, design tokens, font, and artwork, presentation copy, the capacity-input seam, composition, and release notes |
-| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 31 tests in 7 spec files, in 4 projects (124 runs): 21 of the flow and 10 of the design kit |
+| Domain, data, and UI logic | Vitest | `tests/unit` | `npm run test:unit`, in Node | 361 tests; domain, data, navigation, view models, design tokens, font, and artwork, presentation copy, the capacity-input seam, composition, and release notes |
+| End-to-end flow | Playwright | `tests/e2e` | `npm run test:e2e`, which builds first | 38 tests in 8 spec files, in 4 projects (152 runs): 21 of the flow and 17 of the design kit |
 | Architecture boundaries | Node script | `scripts/check-boundaries.mjs` | `npm run check:boundaries`, with `--self-test` | 9 rule classes |
 | Claude Code hooks | Node script | `scripts/test-hooks.mjs` | `npm run test:hooks`, first in `npm run verify` | 25 checks |
 

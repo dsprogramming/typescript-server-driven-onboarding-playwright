@@ -88,6 +88,19 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }
 
+.kit__samples--scenes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 342px), 1fr));
+}
+
+.kit__sample .scene {
+  height: 224px;
+  border-radius: var(--radius-card);
+}
+
+.kit__sample .scene--behindTitle {
+  height: 150px;
+}
+
 .kit__sample {
   display: flex;
   flex-direction: column;
@@ -107,13 +120,13 @@
   border-radius: 16px;
 }
 
-.kit__sample .icon {
+.kit__sample > .icon {
   width: 34px;
   height: 34px;
   color: var(--color-icon);
 }
 
-.kit__sample .illustration {
+.kit__sample > .illustration {
   max-width: 100%;
 }
 

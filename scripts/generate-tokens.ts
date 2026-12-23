@@ -1,12 +1,15 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { Illustration } from '../src/ui/design-system/artwork/Illustration.ts';
 import {
   color,
   focusRing,
   iconCircle,
   motion,
   radius,
+  scene,
+  sceneBehindTitle,
   size,
   spacing,
   textStyle,
@@ -37,6 +40,23 @@ function lengths(
     `${prefix}-${name}`,
     px(value),
   ]);
+}
+
+/** The numbers of a scene have no unit, because the area decides how large one unit is. */
+function scenes(): Declaration[] {
+  const { townOpacity, ...lengthsBehindTitle } = sceneBehindTitle;
+  const { sceneSkyline, sceneSky } = Illustration;
+  return [
+    ...Object.entries({
+      ...scene,
+      'skyline-width': sceneSkyline.width,
+      'skyline-height': sceneSkyline.height,
+      'sky-width': sceneSky.width,
+      'sky-height': sceneSky.height,
+    }).map(([name, value]): Declaration => [`scene-${name}`, String(value)]),
+    ...lengths('sceneBehindTitle', lengthsBehindTitle),
+    ['sceneBehindTitle-townOpacity', String(townOpacity)],
+  ];
 }
 
 function textStyles(): Declaration[] {
@@ -74,6 +94,7 @@ export function tokensCss(): string {
     ...lengths('size', size),
     ...iconCircles(),
     ...lengths('focus', focusRing),
+    ...scenes(),
     ['motion-selection', `${String(motion.selectionSeconds)}s`],
     ['motion-pressedOpacity', String(motion.pressedOpacity)],
   ];

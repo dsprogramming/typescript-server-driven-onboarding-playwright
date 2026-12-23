@@ -320,7 +320,10 @@ It adds no test identifier; tests find it by its role and name.
 
 A scene is drawn with CSS alone: container units give the scale, and `sin()` and `cos()` place the icons on their arc.
 This differs from the pure geometry function of the Android port, because the browser can scale the drawing itself, without a script when the window changes.
+The town is one background image that repeats from the middle, so it covers any width without counting strips.
+The script only builds the parts and gives each bubble its angle; the numbers of the design are tokens without a unit, which the scale of the scene multiplies.
 Browser tests check where the parts stand in a wide, a tall, and a low area.
+With forced colors a whole scene keeps its own colors, and the one behind a title goes away, because the words there need the background of the system.
 
 ### D27 — Screen plan and its limits
 
@@ -395,6 +398,7 @@ Tests substitute sections through Playwright request interception, never through
 | Contrast, names, roles, and landmarks regress | Axe WCAG 2.1 AA audit of every screen in the Playwright suite |
 | An agent guardrail that stopped guarding | Hook self-tests in `npm run verify` |
 | A component that loses its keyboard use, its size, or its text | Design kit scenarios in every browser, with an axe audit in light and dark |
+| A part of a scene in the wrong place | Position tests of the scene in four areas, in every browser |
 | A raw color or size, or a style that names a token nobody defines | Boundary guard, BOUND-8 |
 | A missing or wrong picture, or one that stays light in dark | Artwork tests against the table of the design |
 | A token that differs from the design, or a style sheet that differs from the tokens | Token tests against the design tables, contrast tests, and a test of the generated file |
@@ -415,7 +419,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 3 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 4 of 8 |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work

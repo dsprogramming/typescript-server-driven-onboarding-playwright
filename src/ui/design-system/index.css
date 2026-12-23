@@ -17,4 +17,5 @@
 @import "./components/infoCard.css" layer(design-system);
 @import "./components/highlightCard.css" layer(design-system);
 @import "./components/noteText.css" layer(design-system);
+@import "./scene/scene.css" layer(design-system);
 @import "./components/forcedColors.css" layer(design-system);

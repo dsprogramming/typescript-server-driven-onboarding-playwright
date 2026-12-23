@@ -1,5 +1,6 @@
 /** The identifiers of the parts of the design kit page, shared with its browser tests. */
 export const DesignKitID = {
+  scenes: 'designKit.scenes',
   colors: 'designKit.colors',
   typography: 'designKit.typography',
   measures: 'designKit.measures',
@@ -11,6 +12,7 @@ export const DesignKitID = {
   multipleChoice: 'designKit.multipleChoice',
   fields: 'designKit.fields',
   cards: 'designKit.cards',
+  scene: (name: string): string => `designKit.scene.${name}`,
   option: (group: 'single' | 'multiple', index: number): string =>
     `designKit.${group}.option.${String(index)}`,
 } as const;

@@ -16,6 +16,8 @@ import {
 } from '../../ui/design-system/components/InfoCard';
 import { noteText } from '../../ui/design-system/components/NoteText';
 import { selectionGroup } from '../../ui/design-system/components/SelectionGroup';
+import { scene } from '../../ui/design-system/scene/Scene';
+import { SceneSubject } from '../../ui/design-system/scene/SceneSubject';
 import { decoration, element } from '../../ui/design-system/element';
 import {
   color,
@@ -262,6 +264,43 @@ function cards(): HTMLElement {
   ]);
 }
 
+function scenes(): HTMLElement {
+  const items = [Icon.phone, Icon.helmet, Icon.vest];
+  const whole: Readonly<Record<string, SceneSubject>> = {
+    movingParcel: SceneSubject.movingParcel,
+    parcel: SceneSubject.parcelWith(items),
+    vehicle: SceneSubject.car,
+    town: SceneSubject.town,
+    clock: SceneSubject.clock,
+    ready: SceneSubject.ready,
+  };
+  const drawn = (
+    name: string,
+    subject: SceneSubject,
+    place: 'whole' | 'behindTitle',
+  ): HTMLElement => {
+    const drawing = scene({ subject, place, showsSun: true }).element;
+    drawing.setAttribute('data-testid', DesignKitID.scene(name));
+    return sample(name, drawing);
+  };
+  return section(
+    DesignKitID.scenes,
+    'Scenes',
+    [
+      samples(
+        [
+          ...Object.entries(whole).map(([name, subject]) =>
+            drawn(name, subject, 'whole'),
+          ),
+          drawn('behindTitle', SceneSubject.parcelWith([Icon.bicycle]), 'behindTitle'),
+        ],
+        ' kit__samples--scenes',
+      ),
+    ],
+    ' kit__section--wide',
+  );
+}
+
 export function designKitSections(): HTMLElement[] {
   return [
     element('header', {
@@ -278,6 +317,7 @@ export function designKitSections(): HTMLElement[] {
     ...choices(),
     fields(),
     cards(),
+    scenes(),
     typography(),
     measures(),
     colors(),
