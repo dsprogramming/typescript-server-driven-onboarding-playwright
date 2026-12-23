@@ -156,8 +156,8 @@ gh run view <run-id> --log-failed
 
 ## 4. Release
 
-**Current release:** [`v0.0.2`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.2), published on 2026-12-19.
-Its notes come from the `[0.0.2]` section of [CHANGELOG.md](../CHANGELOG.md).
+**Current release:** [`v0.1.0`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.1.0), tagged on 2026-12-23.
+Its notes come from the `[0.1.0]` section of [CHANGELOG.md](../CHANGELOG.md).
 
 ### Checklist
 
@@ -186,11 +186,11 @@ gh run watch <ci-run-id>
 After CI is green, create and push the annotated tag:
 
 ```bash
-git tag -a v0.0.2 -m "RouteReady for the web 0.0.2"
+git tag -a v0.1.0 -m "RouteReady for the web 0.1.0"
 ```
 
 ```bash
-git push origin v0.0.2
+git push origin v0.1.0
 ```
 
 The tag triggers `deploy.yml`, which reruns both gates, deploys the tagged site, and creates the GitHub release from the matching changelog section.
@@ -206,7 +206,7 @@ gh workflow run deploy.yml --ref main
 To check the release after it is created:
 
 ```bash
-gh release view v0.0.2
+gh release view v0.1.0
 ```
 
 ## 5. Evidence for v0.0.1

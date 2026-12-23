@@ -1,6 +1,6 @@
 {
   "name": "routeready-web",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "private": true,
   "description": "A one-to-one TypeScript port of the RouteReady iOS onboarding example, covered end to end with Playwright.",
   "license": "MIT",
