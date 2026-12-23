@@ -145,6 +145,7 @@ The executable part is checked by `npm run check:boundaries`; judgement calls re
 - a view model under `src/ui/viewModels/` does not import navigation, the coordinator, the flow, the session, or a definition loader;
 - a file under `src/ui/design-system/` imports nothing from outside that folder, and one under `src/ui/scaffold/` imports only the design system and its own folder;
 - a style sheet there holds no raw color, size, or duration, and names no custom property that nothing defines;
+- a file under `src/ui/views/` creates and styles no element and writes no raw color or size, because a view only composes components;
 - source files live under a known layer, the start-up file, or an ambient declaration.
 
 The guard has a self-test that builds a deliberately broken tree and proves each class is detected.

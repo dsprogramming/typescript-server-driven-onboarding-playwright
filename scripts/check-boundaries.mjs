@@ -12,6 +12,7 @@
  * - BOUND-6: a view-model import of navigation, coordinator, flow, session, or loader;
  * - BOUND-7: an import from a part of src/ui that has to stay independent, the design system or the scaffold;
  * - BOUND-8: a raw color, size, or duration in a style sheet of the design system or the scaffold, or a custom property that nothing defines.
+ * - BOUND-9: a view that creates or styles an element itself, or writes a raw color or size, instead of naming a component.
  *
  * Run `node scripts/check-boundaries.mjs --self-test` to prove that every class is detected
  * and that a clean tree produces no findings.
@@ -110,6 +111,10 @@ const VIEW_MODEL_FORBIDDEN_TARGETS = [
 
 const DESIGN_SYSTEM = 'src/ui/design-system/';
 const SCAFFOLD = 'src/ui/scaffold/';
+const VIEWS = 'src/ui/views/';
+
+/** What a view would need to build a part of the page by hand. */
+const HANDMADE = new Set(['createElement', 'createElementNS', 'innerHTML', 'style', 'className', 'classList', 'setAttribute', 'append']);
 
 /** The parts of src/ui that know no domain, step, or screen, and what each of them may import. */
 const INDEPENDENT_PARTS = [
@@ -412,6 +417,13 @@ export function collectFindings(root) {
         );
       }
 
+      if (relativePath.startsWith(VIEWS)) {
+        if (ts.isPropertyAccessExpression(node) && HANDMADE.has(node.name.text)) {
+          report('BOUND-9', node.name, `A view only composes; "${node.name.text}" belongs in a component of the design system.`);
+        } else if (isStringLiteralNode(node) && new RegExp(RAW_VALUE.source, 'i').test(node.text)) {
+          report('BOUND-9', node, `"${node.text}" is a raw value; a component takes it from a token.`);
+        }
+      }
       ts.forEachChild(node, visit);
     };
     visit(sourceFile);
@@ -442,6 +454,7 @@ function selfTest() {
       'src/ui/viewModels/clean.ts': "import { value } from '../../domain/value';\nexport const model = value;\n",
       'src/ui/design-system/tokens/tokens.css': ':root { --space: 12px; --color: #FFFFFF; }\n',
       'src/ui/design-system/card.ts': "export const property = '--card-width';\n",
+      'src/ui/views/GoodView.ts': "import { plan } from '../scaffold/plan';\nexport const view = { title: 'Plan', plan };\n",
       'src/ui/scaffold/plan.ts': "import { property } from '../design-system/card';\nexport const plan = property;\n",
       'src/ui/design-system/card.css': [
         '/* 12px in a comment */',
@@ -483,6 +496,8 @@ function selfTest() {
       'src/ui/viewModels/bad-ownership.ts': "import { flow } from '../../domain/flow/OnboardingFlow';\nexport const model = flow;\n",
       'src/stranded/thing.ts': 'export const thing = 1;\n',
       'src/ui/design-system/bad-import.ts': "import { value } from '../value';\nexport { value };\n",
+      'src/ui/views/BadElementView.ts': "export const view = document.createElement('p');\n",
+      'src/ui/views/BadValueView.ts': "export const gap = '24px';\n",
       'src/ui/scaffold/bad-import.ts': "import { value } from '../../domain/value';\nexport { value };\n",
       'src/ui/scaffold/bad-size.css': '.screen { padding: 24px; }\n',
       'src/ui/design-system/bad-color.css': '.card { color: #abc; }\n',
@@ -493,7 +508,7 @@ function selfTest() {
 
     const brokenFindings = collectFindings(brokenRoot);
     const codes = new Set(brokenFindings.map((finding) => finding.code));
-    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5', 'BOUND-6', 'BOUND-7', 'BOUND-8']) {
+    for (const expected of ['BOUND-0', 'BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5', 'BOUND-6', 'BOUND-7', 'BOUND-8', 'BOUND-9']) {
       if (!codes.has(expected)) {
         failures.push(`rule ${expected} was not detected in the deliberately broken tree`);
       }
@@ -502,6 +517,8 @@ function selfTest() {
     for (const [path, line] of [
       [`${DESIGN_SYSTEM}bad-import.ts`, 1],
       [`${SCAFFOLD}bad-import.ts`, 1],
+      [`${VIEWS}BadElementView.ts`, 1],
+      [`${VIEWS}BadValueView.ts`, 1],
       [`${SCAFFOLD}bad-size.css`, 1],
       [`${DESIGN_SYSTEM}bad-color.css`, 1],
       [`${DESIGN_SYSTEM}bad-size.css`, 2],
@@ -525,7 +542,7 @@ function selfTest() {
     return 1;
   }
 
-  console.log('Boundary self-test passed: nine rule classes detected, clean tree clear.');
+  console.log('Boundary self-test passed: ten rule classes detected, clean tree clear.');
   return 0;
 }
 

@@ -37,7 +37,7 @@ export type OnboardingCompletionScreenBuilder<Content> = (
 export interface OnboardingCoordinatorOptions<Content> {
   readonly history: NavigationHistory;
   readonly presenter: ScreenPresenter<Content>;
-  readonly loadOnboarding: LoadOnboardingUseCase;
+  readonly loadOnboarding: Pick<LoadOnboardingUseCase, 'load'>;
   readonly makeLoadingScreen: OnboardingLoadingScreenBuilder<Content>;
   readonly makeScreen: OnboardingScreenBuilder<Content>;
   readonly makeCompletionScreen: OnboardingCompletionScreenBuilder<Content>;
@@ -55,7 +55,7 @@ export class OnboardingCoordinator<Content = unknown>
 {
   readonly #history: NavigationHistory;
   readonly #presenter: ScreenPresenter<Content>;
-  readonly #loadOnboarding: LoadOnboardingUseCase;
+  readonly #loadOnboarding: Pick<LoadOnboardingUseCase, 'load'>;
   readonly #makeLoadingScreen: OnboardingLoadingScreenBuilder<Content>;
   readonly #makeScreen: OnboardingScreenBuilder<Content>;
   readonly #makeCompletionScreen: OnboardingCompletionScreenBuilder<Content>;

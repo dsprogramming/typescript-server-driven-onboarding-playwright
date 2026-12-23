@@ -179,11 +179,12 @@ class Scaffold implements OnboardingScaffold {
   }
 
   start(signal: AbortSignal): void {
-    const place = (): void => {
+    const update = (): void => {
       this.#place();
+      this.#revealFocus();
     };
-    // The window reports a new size or safe area; the other two report new words, a new text size, or a new font.
-    const observer = new ResizeObserver(place);
+    // The window reports a new size or safe area; the other two report new words or a new text size.
+    const observer = new ResizeObserver(update);
     for (const part of [this.#window, this.#column, this.#footer]) {
       observer.observe(part);
     }
@@ -191,14 +192,8 @@ class Scaffold implements OnboardingScaffold {
       observer.disconnect();
       this.#isStarted = false;
     });
-    document.fonts.addEventListener('loadingdone', place, { signal });
-
-    const placeAndReveal = (): void => {
-      this.#place();
-      this.#revealFocus();
-    };
     for (const event of ['resize', 'scroll'] as const) {
-      window.visualViewport?.addEventListener(event, placeAndReveal, { signal });
+      window.visualViewport?.addEventListener(event, update, { signal });
     }
 
     this.#isStarted = true;

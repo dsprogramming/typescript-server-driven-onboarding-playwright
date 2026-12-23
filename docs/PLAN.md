@@ -365,6 +365,8 @@ The Android port lets the keyboard cover them there; here they stay reachable wi
 
 Loading waits up to one second for the font, in parallel with the configuration.
 If the font is later than that, the visible screen keeps the system font and the next one uses Nunito, so a late font never moves a screen.
+The style sheet therefore names the system font first, and an attribute of the root element that is set only together with a new screen adds Nunito.
+The application starts after its style sheets, because Safari runs a module without waiting for them, and a screen that is measured without its styles gets a wrong plan.
 
 ### D29 — Site icon, first paint, launch, and fold
 
@@ -411,7 +413,7 @@ Tests substitute sections through Playwright request interception, never through
 | A component that loses its keyboard use, its size, or its text | Design kit scenarios in every browser, with an axe audit in light and dark |
 | A picture, a title, or buttons that take the wrong place in some window | The cases of the iOS `ScreenPlanTests` and a test on both sides of every limit |
 | A part of a scene in the wrong place | Position tests of the scene in four areas, in every browser |
-| A raw color or size, or a style that names a token nobody defines | Boundary guard, BOUND-8 |
+| A raw color or size, or a style that names a token nobody defines | Boundary guard, BOUND-8 for style sheets and BOUND-9 for views |
 | A missing or wrong picture, or one that stays light in dark | Artwork tests against the table of the design |
 | A token that differs from the design, or a style sheet that differs from the tokens | Token tests against the design tables, contrast tests, and a test of the generated file |
 
@@ -431,7 +433,7 @@ Coverage percentage is not a target; behavior at architectural and product bound
 | 7 | Accessibility and resilience: 200-percent zoom, 320-pixel viewport, keyboard, focus | Implemented |
 | 8 | GitHub Pages deployment on tags and manual dispatch | Implemented |
 | 9 | Documentation pass, README with demo and report links, CHANGELOG, release check | Implemented |
-| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 6 of 8 |
+| 10 | Design 5.0: tokens and font, artwork, components, scenes, screen plan, scaffold, screens, site icon; one commit per step | In progress: step 7 of 8 |
 | 11 | Design 5.0 polish: every arrangement, light and dark, large text, zoom, 320 pixels, keyboard, step transition, README screenshots | Planned |
 
 ## 5. Deferred work

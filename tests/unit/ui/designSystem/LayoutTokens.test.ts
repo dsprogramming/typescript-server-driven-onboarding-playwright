@@ -93,6 +93,8 @@ describe('Typography and sizes', () => {
       summaryRow: 50,
       selectionMark: 26,
       backIcon: 24,
+      spinner: 34,
+      spinnerLine: 3,
       selectionBorder: 2,
       divider: 1,
     });
@@ -104,7 +106,11 @@ describe('Typography and sizes', () => {
   });
 
   it('matches the feedback for a selection and a press', () => {
-    expect(motion).toEqual({ selectionSeconds: 0.15, pressedOpacity: 0.8 });
+    expect(motion).toEqual({
+      selectionSeconds: 0.15,
+      pressedOpacity: 0.8,
+      spinSeconds: 0.8,
+    });
   });
 
   it('makes a button a full capsule at its lowest height', () => {

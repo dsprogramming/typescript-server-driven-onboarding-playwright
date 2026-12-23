@@ -4,16 +4,20 @@ import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
 export class DomScreenPresenter implements ScreenPresenter<OnboardingScreen> {
   readonly #root: HTMLElement;
+  readonly #prepare: () => void;
   /** Ends everything the visible screen has started. */
   #shown = new AbortController();
 
-  constructor(root: HTMLElement) {
+  /** `prepare` runs before a screen appears, while no visible text can move. */
+  constructor(root: HTMLElement, prepare: () => void) {
     this.#root = root;
+    this.#prepare = prepare;
   }
 
   show({ content }: NavigationScreen<OnboardingScreen>): void {
     this.#shown.abort();
     this.#shown = new AbortController();
+    this.#prepare();
     this.#root.replaceChildren(content.element);
     content.start(this.#shown.signal);
     // The screen stands at its top already, and a jump to the heading would move the scene above it.

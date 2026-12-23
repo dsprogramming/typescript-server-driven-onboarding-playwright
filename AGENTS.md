@@ -11,7 +11,7 @@ It is published as a static site on GitHub Pages and covered end to end by Playw
 
 Blocks 0 to 9 are implemented: the complete domain, data, UI, and composition layers exist, all 16 iOS scenarios plus the browser-only flows run in Chromium, Firefox, WebKit, and a phone viewport, and the app is live on GitHub Pages.
 Release v0.0.2 is tagged and published.
-Block 10, design 5.0, is in progress: steps 1 to 6 of 8, the tokens, the font, the artwork, the components, the scenes, the design kit page, the screen plan, and the scaffold, are implemented; the content of the screens still has its earlier look.
+Block 10, design 5.0, is in progress: steps 1 to 7 of 8, the tokens, the font, the artwork, the components, the scenes, the design kit page, the screen plan, the scaffold, and every screen, are implemented; the site icon is next.
 Update this section as each block lands.
 
 `PORTING-BRIEF.md` is the local, ignored kickoff brief. After Block 0 it is history; the tracked documents listed below are authoritative.
@@ -65,6 +65,7 @@ The shared Claude Code policy is the `sandbox` block in `.claude/settings.json`;
 - `domain` imports no other layer, no package, no DOM, and no Node API; `data` imports `domain` and its own files only; `ui` never imports `data` or `composition`; `composition` is the only place that wires concrete pieces together; `src/main.ts` is start-up only.
 - `src/ui/design-system` imports nothing from outside itself, and its style sheets use tokens only, with no raw color, size, or duration.
 - `src/ui/scaffold` imports the design system and itself only.
+- `src/ui/views` only composes components: a view creates and styles no element and writes no raw color or size.
 - Raw wire identifiers stay in `data`.
 - View models own no navigation and no flow state.
 - Browser navigation is owned by the history adapter and coordinator described in decision D3. Callbacks from screens that are no longer active are inert.

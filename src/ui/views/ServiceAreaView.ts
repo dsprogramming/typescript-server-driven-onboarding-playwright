@@ -1,10 +1,11 @@
+import type { ServiceArea } from '../../domain/models/ServiceArea';
 import { AccessibilityID } from '../accessibility/AccessibilityID';
 import { Illustration } from '../design-system/artwork/Illustration';
 import { SceneSubject } from '../design-system/scene/SceneSubject';
-import type { ServiceArea } from '../../domain/models/ServiceArea';
+import { serviceAreaIcon } from '../presentation/serviceAreaIcon';
 import { serviceAreaTitle } from '../presentation/serviceAreaTitle';
-import type { ChoiceViewModel } from '../viewModels/ChoiceViewModel';
 import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
+import type { ChoiceViewModel } from '../viewModels/ChoiceViewModel';
 import { choiceView } from './ChoiceView';
 
 export function serviceAreaView(
@@ -18,6 +19,7 @@ export function serviceAreaView(
       'Pick the environment where you would prefer to receive delivery offers.',
     viewModel,
     label: serviceAreaTitle,
+    icon: serviceAreaIcon,
     picture: () => ({
       scene: SceneSubject.town,
       inColumn: {

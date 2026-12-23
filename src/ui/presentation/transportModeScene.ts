@@ -1,14 +1,15 @@
 import { TransportMode } from '../../domain/models/TransportMode';
-import { Icon } from '../design-system/artwork/Icon';
 import { SceneSubject } from '../design-system/scene/SceneSubject';
+import { transportModeIcon } from './transportModeIcon';
 
-/** The design draws only the car, so the parcel carries the icon of the other two. */
-export function transportModeScene(mode: TransportMode): SceneSubject {
+/** The design draws only the car, so the parcel carries the icon of the other two, and nothing before a choice. */
+export function transportModeScene(mode: TransportMode | null): SceneSubject {
   switch (mode) {
+    case null:
+      return SceneSubject.parcelWith([]);
     case TransportMode.Bicycle:
-      return SceneSubject.parcelWith([Icon.bicycle]);
     case TransportMode.Scooter:
-      return SceneSubject.parcelWith([Icon.scooter]);
+      return SceneSubject.parcelWith([transportModeIcon(mode)]);
     case TransportMode.Car:
       return SceneSubject.car;
   }

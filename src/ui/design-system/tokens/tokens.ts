@@ -121,6 +121,9 @@ export const size = {
   selectionMark: 26,
   /** The design leaves Back to the system bar of iOS, so this is the grid its icon is drawn on. */
   backIcon: 24,
+  /** The design names the parts of the loading screen and gives them no size. */
+  spinner: 34,
+  spinnerLine: 3,
   selectionBorder: 2,
   divider: 1,
 } as const satisfies Record<string, number>;
@@ -139,6 +142,7 @@ export type IconCircleSize = keyof typeof iconCircle;
 export const motion = {
   selectionSeconds: 0.15,
   pressedOpacity: 0.8,
+  spinSeconds: 0.8,
 } as const satisfies Record<string, number>;
 
 /** The keyboard focus ring. The design leaves it to the platform, and the web has to draw its own. */

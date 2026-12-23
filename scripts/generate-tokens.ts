@@ -97,6 +97,7 @@ export function tokensCss(): string {
     ...scenes(),
     ['motion-selection', `${String(motion.selectionSeconds)}s`],
     ['motion-pressedOpacity', String(motion.pressedOpacity)],
+    ['motion-spin', `${String(motion.spinSeconds)}s`],
   ];
   return `/* Generated from tokens.ts by \`npm run generate:tokens\`. Do not edit. */
 

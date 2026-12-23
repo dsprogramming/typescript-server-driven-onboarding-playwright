@@ -1,3 +1,3 @@
 import { startApplication } from './composition/AppComposition';
 
-startApplication();
+await startApplication();

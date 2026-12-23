@@ -1,8 +1,9 @@
 import { AccessibilityID } from '../accessibility/AccessibilityID';
+import { Icon } from '../design-system/artwork/Icon';
 import { Illustration } from '../design-system/artwork/Illustration';
-import { SceneSubject } from '../design-system/scene/SceneSubject';
 import { primaryButton } from '../design-system/components/ActionButton';
-import { icon, type IconName } from '../design-system/Icon';
+import { featureCard } from '../design-system/components/InfoCard';
+import { SceneSubject } from '../design-system/scene/SceneSubject';
 import { onboardingScaffold } from '../scaffold/OnboardingScaffold';
 import type { OnboardingScreen } from '../scaffold/OnboardingScreen';
 
@@ -10,51 +11,7 @@ export interface WelcomeViewOptions {
   readonly onContinue: () => void;
 }
 
-const benefits: readonly {
-  readonly icon: IconName;
-  readonly text: string;
-}[] = [
-  {
-    icon: 'sliders',
-    text: 'A setup driven by a versioned configuration',
-  },
-  {
-    icon: 'personCheck',
-    text: 'No account or personal details required',
-  },
-  {
-    icon: 'map',
-    text: 'A practical weekly capacity estimate',
-  },
-];
-
 export function welcomeView(options: WelcomeViewOptions): OnboardingScreen {
-  const list = document.createElement('ul');
-  list.className = 'benefit-list';
-
-  for (const benefit of benefits) {
-    const item = document.createElement('li');
-    item.className = 'benefit';
-
-    const glyph = document.createElement('span');
-    glyph.className = 'benefit__icon';
-    glyph.append(icon(benefit.icon));
-
-    const text = document.createElement('span');
-    text.textContent = benefit.text;
-
-    item.append(glyph, text);
-    list.append(item);
-  }
-
-  const buttons = [
-    primaryButton({
-      title: 'Build my plan',
-      testId: AccessibilityID.primaryAction,
-      onClick: options.onContinue,
-    }),
-  ];
-
   return onboardingScaffold({
     screen: AccessibilityID.screen.welcome,
     title: 'Plan your delivery week',
@@ -69,7 +26,23 @@ export function welcomeView(options: WelcomeViewOptions): OnboardingScreen {
       },
     },
     density: 'compact',
-    content: list,
-    buttons,
+    content: featureCard([
+      {
+        title: 'A setup driven by a versioned configuration',
+        icon: Icon.sliders,
+      },
+      {
+        title: 'No account or personal details required',
+        icon: Icon.privacy,
+      },
+      { title: 'A practical weekly capacity estimate', icon: Icon.map },
+    ]),
+    buttons: [
+      primaryButton({
+        title: 'Build my plan',
+        testId: AccessibilityID.primaryAction,
+        onClick: options.onContinue,
+      }),
+    ],
   });
 }

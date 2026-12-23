@@ -95,6 +95,8 @@
   --size-summaryRow: 50px;
   --size-selectionMark: 26px;
   --size-backIcon: 24px;
+  --size-spinner: 34px;
+  --size-spinnerLine: 3px;
   --size-selectionBorder: 2px;
   --size-divider: 1px;
   --iconCircle-large: 60px;
@@ -127,6 +129,7 @@
   --sceneBehindTitle-townOpacity: 0.45;
   --motion-selection: 0.15s;
   --motion-pressedOpacity: 0.8;
+  --motion-spin: 0.8s;
 }
 
 @media (prefers-color-scheme: dark) {
