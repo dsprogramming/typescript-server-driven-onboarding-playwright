@@ -75,7 +75,7 @@ The same specification also has an [Android port in Kotlin and Jetpack Compose](
 | Specification | [iOS repository at tag `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2), commit [`928daea`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/928daea36764587d212706dd91d17451ac7dbf2e) |
 | Behavior contract | [iOS `docs/TESTING.md` at `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/docs/TESTING.md): behavior IDs, scenarios, and coverage |
 | Product and architecture | [iOS `README.md` at `v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/blob/v0.0.2/README.md) |
-| Web implementation | This repository at [`v0.0.2`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.2) |
+| Web implementation | This repository at [`v0.1.0`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.1.0) |
 
 What carries over unchanged:
 
@@ -345,15 +345,15 @@ CI runs headless; the HTML report, with its traces, screenshots, and videos, is 
 
 This is the one place the counts are kept; the [CI badge](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/actions/workflows/ci.yml) shows the live status.
 
-| Layer | Framework | Size | Result at `v0.0.2` |
+| Layer | Framework | Size | Result at `v0.1.0` |
 |---|---|---|---|
 | End-to-end flow | Playwright | 67 tests in 12 spec files × 4 projects = **266 runs**; one test needs a report that only Chromium gives | Passing |
 | Domain, data, and UI logic | Vitest | **499 tests** | Passing |
-| Architecture boundaries | Node script | 9 rule classes, each proven by a self-test | Passing; real tree clear |
+| Architecture boundaries | Node script | 10 rule classes, each proven by a self-test | Passing; real tree clear |
 | Claude Code hooks | Node script | 25 checks | Passing |
 | Production build | Vite | 1 build | Passing |
 
-Release [`v0.0.2`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.0.2) was published on 2026-12-19 only after its tag run passed every gate.
+Release [`v0.1.0`](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright/releases/tag/v0.1.0) is published only by a tag run that passes every gate.
 The CI runs, the deployment history, and the release runbook are in [docs/DELIVERY.md](docs/DELIVERY.md).
 
 Coverage percentage is deliberately not a target ([D12](docs/PLAN.md#d12--testing)): the behavior table is the measure.

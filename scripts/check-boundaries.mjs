@@ -2,7 +2,7 @@
 /**
  * Checks the source architecture that the compiler cannot see.
  *
- * It reports nine rule codes:
+ * It reports ten rule codes:
  * - BOUND-0: a runtime dependency in package.json;
  * - BOUND-1: a package import from src;
  * - BOUND-2: an import that crosses the layer graph in docs/ARCHITECTURE.md;
