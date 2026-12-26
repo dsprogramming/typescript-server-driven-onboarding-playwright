@@ -69,6 +69,7 @@ This repository ports it to the browser in strict TypeScript, with Playwright, a
 The web port is built and tested against those documents; a later iOS commit is not part of the specification.
 Only the appearance and the layout are newer: they follow design 5.0 at iOS commit [`ee457a2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/ee457a22bb0d49bc995907800dbf8112efa4bbe0), as [decision D22](docs/PLAN.md#d22--design-source) records.
 The same specification also has an [Android port in Kotlin and Jetpack Compose](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro).
+The two mobile apps are tested together by one [Appium suite in six languages](https://github.com/dsprogramming/appium-multiplatform-e2e), and adding the web to it is in progress.
 
 | Role | Exact reference |
 |---|---|
