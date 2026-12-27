@@ -24,6 +24,12 @@ Same rules, same copy, same test identifiers, same configuration files: a second
 
 </div>
 
+<!-- product-map:start, written by product/map.mjs of server-driven-app-contracts -->
+> 🌍 **One product on every platform:** [iOS](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code) · [Android](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro) · **Web (this repository)** · [macOS](https://github.com/dsprogramming/macos-cpp-appkit-server-driven-onboarding) 🚧 · Windows, Linux and a server 📋<br/>
+> **What they share:** [one contract](https://github.com/dsprogramming/server-driven-app-contracts) · [one Appium suite](https://github.com/dsprogramming/appium-multiplatform-e2e) in Java, Kotlin, Python, TypeScript, Ruby and C# · [the Mobile Team Handbook](https://github.com/dsprogramming/mobile-team-handbook)<br/>
+> **[See the whole product →](https://github.com/dsprogramming/server-driven-app-contracts#-the-whole-product)**
+<!-- product-map:end -->
+
 | Transport | Equipment | Weekly hours | The plan |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/images/transport.png" width="190" alt="Transport step with Bicycle selected"> | <img src="docs/images/equipment.png" width="190" alt="Equipment step with all four bicycle items confirmed"> | <img src="docs/images/weekly-hours.png" width="190" alt="Weekly availability step with 20 hours entered"> | <img src="docs/images/summary.png" width="190" alt="Delivery plan showing an estimate of 48 stops for a bicycle in the city center"> |
@@ -69,7 +75,7 @@ This repository ports it to the browser in strict TypeScript, with Playwright, a
 The web port is built and tested against those documents; a later iOS commit is not part of the specification.
 Only the appearance and the layout are newer: they follow design 5.0 at iOS commit [`ee457a2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/commit/ee457a22bb0d49bc995907800dbf8112efa4bbe0), as [decision D22](docs/PLAN.md#d22--design-source) records.
 The same specification also has an [Android port in Kotlin and Jetpack Compose](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro).
-The two mobile apps are tested together by one [Appium suite in six languages](https://github.com/dsprogramming/appium-multiplatform-e2e), and adding the web to it is in progress.
+One [Appium suite](https://github.com/dsprogramming/appium-multiplatform-e2e), written in Java, Kotlin, Python, TypeScript, Ruby and C#, runs the same 16 user journeys on this app, on iOS and on Android.
 
 | Role | Exact reference |
 |---|---|
